@@ -23,7 +23,7 @@ Listed alphabetically.
 | **F1** | One number combining precision and recall for line items: 2 × P × R ÷ (P + R). |
 | **Fine-tuning** | Training an existing model further on your own examples, so it becomes better at your task. |
 | **Fuzzy match (95% similar)** | Text counts as correct if it is at least 95% similar to the label. |
-| **Git, GitHub** | Git keeps the history of every change to the project's files. GitHub stores that history online (`github.com/mohit6603/ccp`). |
+| **Git, GitHub** | Git keeps the history of every change to the project's files. GitHub stores that history online (`github.com/mohit6603/receipt-text-extraction-fine-tune`). |
 | **GPU** | The graphics processor. It does many calculations at once, so it runs AI models fast. |
 | **Gradient** | For each trainable number, the direction (bigger or smaller) that would reduce the error. |
 | **Gradient accumulation** | Adding up the gradients of several examples (here 4) before making one update. It saves memory. |

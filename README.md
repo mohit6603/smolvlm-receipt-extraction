@@ -51,7 +51,7 @@ The fine-tuned model scores **96.22% overall accuracy** on the 370 test receipts
 ## Where everything is
 
 ```
-Clean Dataset/                       (on GitHub: mohit6603/ccp)
+Clean Dataset/                       (on GitHub: mohit6603/receipt-text-extraction-fine-tune)
 ├── README.md
 ├── requirements.txt                 exact Python packages used (Apple Silicon Mac)
 ├── train/receipt_images/            600 input images (receiptN.jpg)
@@ -119,8 +119,8 @@ Versions used:
 `requirements.txt` pins every package at the exact version used. On 2026-11-01 a brand-new environment was built from it. It had the same 75 packages, reproduced the scores exactly, and gave a byte-identical model answer.
 
 ```bash
-git clone https://github.com/mohit6603/ccp.git
-cd ccp
+git clone https://github.com/mohit6603/receipt-text-extraction-fine-tune.git
+cd receipt-text-extraction-fine-tune
 python3.13 -m venv .venv
 .venv/bin/pip install -r requirements.txt
 

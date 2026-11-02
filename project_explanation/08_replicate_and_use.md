@@ -15,8 +15,8 @@ Why the difference: the model runs on **MLX**. MLX uses the fast graphics proces
 ## 8.2 Setup on an Apple Silicon Mac
 
 ```bash
-git clone https://github.com/mohit6603/ccp.git
-cd ccp
+git clone https://github.com/mohit6603/receipt-text-extraction-fine-tune.git
+cd receipt-text-extraction-fine-tune
 python3.13 -m venv .venv
 .venv/bin/pip install -r requirements.txt
 ```
@@ -47,8 +47,8 @@ sudo apt update
 sudo apt install python3.13 python3.13-venv git
 
 # 2. The project
-git clone https://github.com/mohit6603/ccp.git
-cd ccp
+git clone https://github.com/mohit6603/receipt-text-extraction-fine-tune.git
+cd receipt-text-extraction-fine-tune
 python3.13 -m venv .venv
 .venv/bin/pip install -r requirements.txt      # picks the CPU version of MLX automatically
 ```
