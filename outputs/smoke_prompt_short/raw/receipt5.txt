@@ -1,0 +1,17 @@
+ {
+    "company": "TAN WOON YANZIN",
+    "date": "4.3.2020",
+    "address": [
+        "43300 SERI KEMBANGAN, SELANGOR",
+        "TERESCO PUTRA NILAI"
+    ],
+    "tax_number": "07956700084",
+    "service_price": [
+        "07.956700084",
+        "11.23"
+    ],
+    "service_price_tax_amount": "3.11",
+    "service_price_tax_price": "7.45",
+    "service_price_tax_price_tax_price": "7.45",
+    "service_price_tax_price_tax_price_tax_price": "7.45"
+}

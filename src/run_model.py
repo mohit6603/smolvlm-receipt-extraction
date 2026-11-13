@@ -1,101 +1,78 @@
-"""Run Qwen3-VL-4B (MLX, on this Mac) on receipt images -> one JSON file per image.
+"""Run SmolVLM-256M-Instruct (PyTorch + transformers on the Apple GPU via MPS) on receipt images -> one JSON per image.
 
 Usage (from the project folder):
-    .venv/bin/python src/run_model.py --split train --run train_baseline
-    .venv/bin/python src/run_model.py --split train --run trial_5 --limit 5
-    .venv/bin/python src/run_model.py --split test --run test_final --adapter models/lora_v1/epoch2 --prompt-file src/prompt_ft.txt
-    .venv/bin/python src/run_model.py --images-dir ~/Desktop/new_receipts --run new_receipts --adapter models/lora_v1/epoch2 --prompt-file src/prompt_ft.txt
+    .venv/bin/python src/run_model.py --split train --names-file splits/dev100.txt --run dev100_prompt_short
+    .venv/bin/python src/run_model.py --split train --names-file splits/dev100.txt --run dev100_ft --model models/ft/NAME/epoch2
+    .venv/bin/python src/run_model.py --split train --names-file splits/dev100.txt --run dev100_lora --adapter models/ft/NAME/epoch2
+    .venv/bin/python src/run_model.py --images-dir ~/Desktop/new_receipts --run new_receipts --model models/ft/NAME/epoch2
+    add --device cpu for a CPU-only run (speed check)
 
-Output layout (file names match the input image names):
-    outputs/<run>/receiptN.json      parsed, schema-checked, cleaned prediction (written only when valid;
-                                     --no-clean skips clean_values, as in train_baseline)
-    outputs/<run>/raw/receiptN.txt   raw model text for every image
-    outputs/<run>/timing.csv         seconds, tokens and validity per image
-    outputs/<run>/run_config.json    everything needed to reproduce the run
+Writes outputs/<run>/:
+    receiptN.json     parsed, checked and cleaned prediction (only when the answer is valid)
+    raw/receiptN.txt  raw model text (always)
+    timing.csv        name, seconds, image_size, image_tokens, prompt_tokens (image + text), output_tokens,
+                      hit_max_tokens, peak_memory_gb, valid, error
+    run_config.json   every setting needed to reproduce the run
 
-The run is resumable: images that already have a raw file are skipped.
-Labels are never read by this script.
+Resumable: images that already have raw/receiptN.txt are skipped. If any setting differs from the saved
+run_config.json, the script stops and asks for a new run name. Labels are never read by this script.
+
+Valid answer: one JSON object (markdown code fences may be stripped; nothing is repaired) whose keys are among the
+8 label keys, with line_items null or a list of objects whose keys are among the 4 item keys. Missing keys become
+null (cleanup rule 1); any other key makes the answer invalid. Invalid answers get no .json file.
 """
 import argparse
 import csv
-import hashlib
 import json
 import platform
 import re
+import resource
+import subprocess
+import sys
+import threading
 import time
 from datetime import datetime
 from importlib.metadata import version
 from pathlib import Path
 
-from PIL import Image, ImageOps
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from common import (BASE_MODEL, IMAGE_TYPES, ITEM_KEYS, KEYS, ROOT, load_image, load_processor, messages,  # noqa: E402
+                    natural_key, sha256_file)
 
-KEYS = ["company", "date", "address", "tax_number", "line_items", "total", "tax_amount", "service_charge"]
-ITEM_KEYS = ["description", "quantity", "unit_price", "amount"]
-PATCH = 32  # Qwen3-VL: 16 px patch x 2x2 merge = one image token per 32x32 px
-IMAGE_TYPES = {".jpg", ".jpeg", ".png", ".webp", ".bmp", ".tif", ".tiff"}  # for --images-dir
-
-Image.MAX_IMAGE_PIXELS = None  # some receipts are 4961x7016
+AMOUNT_KEYS = ("total", "tax_amount", "service_charge")
 
 
-def natural_key(p):
-    return [int(t) if t.isdigit() else t for t in re.split(r"(\d+)", p.stem)]
-
-
-def load_image(path, max_pixels):
-    """Upright RGB image, scaled down (never up) to at most max_pixels, sides multiples of 32."""
-    img = ImageOps.exif_transpose(Image.open(path)).convert("RGB")
-    w, h = img.size
-    scale = min(1.0, (max_pixels / (w * h)) ** 0.5)
-    w2 = max(PATCH, int(w * scale / PATCH) * PATCH)
-    h2 = max(PATCH, int(h * scale / PATCH) * PATCH)
-    return img.resize((w2, h2), Image.BICUBIC) if (w2, h2) != (w, h) else img
-
-
-def check_adapter(model, path):
-    """Stop unless every tensor of the adapter file is in the model with its saved values
-    (mlx-vlm loads adapters with strict=False, which would silently skip a name that does not match)."""
-    import mlx.core as mx
-    from mlx.utils import tree_flatten
-
-    saved = mx.load(str(path))
-    params = dict(tree_flatten(model.parameters()))
-    bad = [k for k, v in saved.items() if k not in params or params[k].shape != v.shape
-           or not mx.allclose(params[k], v, rtol=1e-2, atol=1e-6).item()]
-    if bad:
-        raise SystemExit(f"adapter not loaded: {len(bad)} of {len(saved)} tensors missing or different, e.g. {bad[0]}")
-    print(f"adapter check: all {len(saved)} tensors of {path} are in the model", flush=True)
-
-
-def parse_output(text, clean=False):
-    """Return (dict, None) for a valid answer, else (None, reason).
-    clean=False: strict, no repair (train_baseline). clean=True: missing keys become null and
-    clean_values() fixes formatting only (see its docstring)."""
+# ---------------------------------------------------------------- output check and cleanup
+def parse_output(text, clean=True):
+    """Return (prediction, None) for a valid answer, else (None, reason)."""
     s = re.sub(r"^```(?:json)?\s*|\s*```$", "", text.strip())
     try:
         d = json.loads(s)
     except json.JSONDecodeError as e:
-        return None, f"json_error: {e}"
-    if clean and isinstance(d, dict):
-        d = {k: d.get(k) for k in KEYS}
-        if isinstance(d["line_items"], list):
-            d["line_items"] = [{k: i.get(k) for k in ITEM_KEYS} if isinstance(i, dict) else i for i in d["line_items"]]
-    if not isinstance(d, dict) or set(d) != set(KEYS):
-        return None, "schema_error: keys"
-    items = d["line_items"]
-    if items is not None and not (isinstance(items, list) and all(isinstance(i, dict) and set(i) == set(ITEM_KEYS) for i in items)):
-        return None, "schema_error: line_items"
-    out = {k: d[k] for k in KEYS}
+        return None, f"json_error: {e.msg} at char {e.pos}"
+    if not isinstance(d, dict):
+        return None, "schema_error: not a JSON object"
+    if set(d) - set(KEYS):
+        return None, f"schema_error: unknown keys {sorted(set(d) - set(KEYS))}"
+    items = d.get("line_items")
     if items is not None:
-        out["line_items"] = [{k: i[k] for k in ITEM_KEYS} for i in items]
+        if not isinstance(items, list) or not all(isinstance(i, dict) for i in items):
+            return None, "schema_error: line_items is not a list of objects"
+        bad = set().union(*(set(i) - set(ITEM_KEYS) for i in items)) if items else set()
+        if bad:
+            return None, f"schema_error: unknown item keys {sorted(bad)}"
+        items = [{k: i.get(k) for k in ITEM_KEYS} for i in items]
+    out = {k: d.get(k) for k in KEYS}  # rule 1: a missing key is null
+    out["line_items"] = items
     return (clean_values(out) if clean else out), None
 
 
 def _null(v):
-    return v is None or (isinstance(v, str) and v.strip().lower() in ("", "null", "none"))
+    return v is None or (isinstance(v, str) and v.strip().lower() == "null")
 
 
 def _amount(v):
-    """'RM6.69' -> '6.69', '4.00SR' -> '4.00', '$8.20' -> '8.20', '1,234.50' -> '1234.50'; anything else unchanged."""
+    """Rule 2: 'RM6.69' -> '6.69', '4.00SR' -> '4.00', '$8.20' -> '8.20', '1,234.50' -> '1234.50'; else unchanged."""
     if _null(v):
         return None
     s = str(v).strip()
@@ -104,9 +81,13 @@ def _amount(v):
 
 
 def clean_values(d):
-    """Formatting-only cleanup, the same for every receipt; never reads labels. No train label contains
-    any of the removed text (currency, tax flags, 'GST REG #' prefixes, '(123456-X)' registration numbers,
-    '@ price' or '##' in item names), so this only removes formatting the labels never use."""
+    """Formatting-only cleanup, the same for every receipt; never reads labels.
+    Rule 1: a missing key or the string "null" becomes null.
+    Rule 2: amounts lose currency symbols (RM, MYR, $), tax letters (SR, ZR, one letter) and thousands commas.
+    Rule 3: tax_number loses label text before the number ("GST REG #") and a closing bracket after it.
+    Rule 4: company loses a bracketed registration number after the name ("(123456-X)").
+    Rule 5: item descriptions lose "@ price" (from "@" to the end) and "##".
+    src/check_cleanup.py shows that no train label contains any text these rules remove."""
     out = {}
     for k in KEYS:
         v = d[k]
@@ -114,122 +95,199 @@ def clean_values(d):
             out[k] = v
         elif _null(v):
             out[k] = None
-        elif k in ("total", "tax_amount", "service_charge"):
+        elif k in AMOUNT_KEYS:
             out[k] = _amount(v)
+        elif k == "company" and isinstance(v, str):
+            out[k] = re.sub(r"\s*\(\s*\d{3,}[-\s]?[A-Z]?\s*\)", "", v).strip() or v
+        elif k == "tax_number" and isinstance(v, str) and re.search(r"\d", v):
+            out[k] = re.sub(r"\s*\)$", "", re.sub(r"^\D+", "", v.strip()))
         else:
-            s = re.sub(r"\s+", " ", str(v)).strip()
-            if k == "company":
-                s = re.sub(r"\s*\(\s*\d{3,}[-\s]?[A-Z]?\s*\)", "", s).strip()
-            if k == "tax_number" and re.search(r"\d", s):
-                s = re.sub(r"^\D+", "", s)
-                s = re.sub(r"\s*\)$", "", s)
-            out[k] = s
+            out[k] = v
     if isinstance(out["line_items"], list):
         items = []
         for it in out["line_items"]:
-            desc = None if _null(it["description"]) else str(it["description"])
-            if desc:
-                stripped = re.sub(r"\s*@.*$", "", desc).replace("##", "").strip()
-                desc = stripped or desc
-            q = it["quantity"]
-            if isinstance(q, str):
-                q = None if _null(q) else (int(float(q)) if re.fullmatch(r"-?\d+(\.0+)?", q.strip()) else
-                                           float(q) if re.fullmatch(r"-?\d*\.\d+", q.strip()) else q)
-            items.append({"description": desc, "quantity": q,
+            desc = None if _null(it["description"]) else it["description"]
+            if isinstance(desc, str):
+                desc = re.sub(r"\s*@.*$", "", desc).replace("##", "").strip() or desc
+            items.append({"description": desc, "quantity": None if _null(it["quantity"]) else it["quantity"],
                           "unit_price": _amount(it["unit_price"]), "amount": _amount(it["amount"])})
         out["line_items"] = items
     return out
 
 
+# ---------------------------------------------------------------- model loading and checks
+def check_saved_tensors(state, saved, what):
+    """Stop unless every saved tensor is in the model under the same name with the saved values."""
+    bad = [k for k, v in saved.items()
+           if k not in state or state[k].shape != v.shape or not bool((state[k].cpu() == v.to(state[k].dtype)).all())]
+    if bad:
+        raise SystemExit(f"{what} not loaded: {len(bad)} of {len(saved)} tensors missing or different, e.g. {bad[0]}")
+    print(f"weight check: all {len(saved)} saved tensors of {what} are in the model with their saved values", flush=True)
+
+
+def load_model(model_dir, adapter_dir, device, dtype):
+    import torch
+    from safetensors.torch import load_file
+    from transformers import AutoModelForImageTextToText
+
+    model = AutoModelForImageTextToText.from_pretrained(model_dir, dtype=dtype)
+    saved = {}
+    for f in sorted(Path(model_dir).glob("*.safetensors")):
+        saved.update(load_file(f))
+    check_saved_tensors(model.state_dict(), saved, model_dir)
+    if adapter_dir:
+        from peft import PeftModel
+
+        model = PeftModel.from_pretrained(model, adapter_dir)
+        state = {k.replace(".default.", ".").replace(".modules_to_save.", "."): v for k, v in model.state_dict().items()}
+        check_saved_tensors(state, load_file(Path(adapter_dir) / "adapter_model.safetensors"), adapter_dir)
+    torch.manual_seed(0)
+    return model.to(device).eval()
+
+
+def run_with_peak_memory(device, fn):
+    """Run fn(); return (result, peak memory in GB). MPS has no peak counter, so its driver memory is
+    sampled every 10 ms. On CPU this is the process's peak resident memory."""
+    import torch
+
+    if device != "mps":
+        result = fn()
+        return result, resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1e9  # bytes on macOS
+    peak = [torch.mps.driver_allocated_memory()]
+    stop = threading.Event()
+
+    def sample():
+        while not stop.wait(0.01):
+            peak[0] = max(peak[0], torch.mps.driver_allocated_memory())
+
+    t = threading.Thread(target=sample, daemon=True)
+    t.start()
+    try:
+        result = fn()
+    finally:
+        stop.set()
+        t.join()
+    return result, max(peak[0], torch.mps.driver_allocated_memory()) / 1e9
+
+
+def machine():
+    chip = subprocess.run(["sysctl", "-n", "machdep.cpu.brand_string"], capture_output=True, text=True).stdout.strip()
+    mem = subprocess.run(["sysctl", "-n", "hw.memsize"], capture_output=True, text=True).stdout.strip()
+    return {"platform": platform.platform(), "chip": chip, "memory_gb": int(mem) / 2**30 if mem else None}
+
+
+# ---------------------------------------------------------------- main
 def main():
-    ap = argparse.ArgumentParser()
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     source = ap.add_mutually_exclusive_group(required=True)
     source.add_argument("--split", choices=["train", "test"])
-    source.add_argument("--images-dir", help="any folder of receipt images, no labels needed, e.g. ~/Desktop/new_receipts")
-    ap.add_argument("--run", required=True, help="run name, e.g. train_baseline -> outputs/train_baseline/")
-    ap.add_argument("--model", default="models/Qwen3-VL-4B-Instruct-8bit")
-    ap.add_argument("--adapter", help="fine-tuned LoRA adapter folder, e.g. models/lora_v1")
-    ap.add_argument("--prompt-file", default="src/prompt_v1.txt")
-    ap.add_argument("--max-pixels", type=int, default=1024 * PATCH * PATCH, help="default: about 1024 image tokens")
-    ap.add_argument("--max-tokens", type=int, default=2048)
-    ap.add_argument("--names", nargs="*", help="only these receipts, e.g. receipt2 receipt7")
-    ap.add_argument("--names-file", help="only the receipts listed in this file, e.g. src/dev100.txt")
-    ap.add_argument("--limit", type=int, help="only the first N receipts (natural order)")
-    ap.add_argument("--no-clean", action="store_true", help="strict parsing without clean_values() (as in train_baseline)")
+    source.add_argument("--images-dir", help="any folder of receipt images (no labels needed)")
+    ap.add_argument("--run", required=True, help="run name -> outputs/<run>/")
+    ap.add_argument("--model", default=BASE_MODEL, help="base model or a fully fine-tuned model folder")
+    ap.add_argument("--adapter", help="LoRA adapter folder (PEFT) on top of --model")
+    ap.add_argument("--prompt-file", default="src/prompt_short.txt")
+    ap.add_argument("--longest-edge", type=int, default=2048, help="processor resize target, a multiple of 512")
+    ap.add_argument("--max-tokens", type=int, default=934, help="1.5 x the longest train label (623 tokens)")
+    ap.add_argument("--names", nargs="*", help="only these receipts")
+    ap.add_argument("--names-file", help="only the receipts listed in this file, e.g. splits/dev100.txt")
+    ap.add_argument("--limit", type=int, help="only the first N selected receipts (natural order)")
+    ap.add_argument("--device", default="mps", choices=["mps", "cpu"])
+    ap.add_argument("--dtype", default="bfloat16", choices=["bfloat16", "float16"])
     args = ap.parse_args()
+    if args.longest_edge % 512:
+        ap.error("--longest-edge must be a multiple of 512")
 
-    root = Path(__file__).resolve().parents[1]
-    out = root / "outputs" / args.run
+    out = ROOT / "outputs" / args.run
     (out / "raw").mkdir(parents=True, exist_ok=True)
-    prompt = (root / args.prompt_file).read_text().strip()
+    prompt = (ROOT / args.prompt_file).read_text().strip()
 
     if args.images_dir:
         folder = Path(args.images_dir).expanduser().resolve()
         images = sorted((p for p in folder.iterdir() if p.suffix.lower() in IMAGE_TYPES), key=natural_key)
     else:
         folder = None
-        images = sorted((root / args.split / "receipt_images").glob("*.jpg"), key=natural_key)
-    if args.names_file:
-        args.names = (args.names or []) + (root / args.names_file).read_text().split()
-    if args.names:
-        images = [p for p in images if p.stem in set(args.names)]
+        images = sorted((ROOT / args.split / "receipt_images").glob("*.jpg"), key=natural_key)
+    names = set(args.names or []) | set((ROOT / args.names_file).read_text().split() if args.names_file else [])
+    if names:
+        images = [p for p in images if p.stem in names]
     if args.limit:
         images = images[: args.limit]
 
-    cfg_path = out / "run_config.json"
+    model_dir = (ROOT / args.model).resolve()
+    adapter_dir = (ROOT / args.adapter).resolve() if args.adapter else None
+    import torch
+    import transformers
+
     cfg = {
         "split": args.split, "images_dir": str(folder) if folder else None,
-        "model": args.model, "adapter": args.adapter, "prompt_file": args.prompt_file,
-        "prompt_sha256": hashlib.sha256(prompt.encode()).hexdigest(),
-        "max_pixels": args.max_pixels, "max_tokens": args.max_tokens,
-        "decoding": "greedy (temperature 0)", "runtime": "mlx-vlm on Apple Silicon",
-        "machine": platform.platform(), "mlx": version("mlx"), "mlx_vlm": version("mlx-vlm"),
-        "postprocess": "none (strict)" if args.no_clean else "clean_values",
+        "model": args.model, "model_sha256": sha256_file(model_dir / "model.safetensors"),
+        "adapter": args.adapter,
+        "adapter_sha256": sha256_file(adapter_dir / "adapter_model.safetensors") if adapter_dir else None,
+        "prompt_file": args.prompt_file, "prompt": prompt,
+        "prompt_sha256": __import__("hashlib").sha256(prompt.encode()).hexdigest(),
+        "longest_edge": args.longest_edge, "image_processor": "Idefics3 PIL backend (LANCZOS), 512x512 tiles + global image",
+        "max_tokens": args.max_tokens, "decoding": "greedy (do_sample=False, num_beams=1)",
+        "device": args.device, "dtype": args.dtype,
+        "runtime": "PyTorch + transformers", "cleanup": "clean_values rules 1-5 (src/run_model.py)",
+        "versions": {"python": platform.python_version(), "torch": torch.__version__,
+                     "transformers": transformers.__version__, "peft": version("peft"), "pillow": version("pillow")},
+        "machine": machine(),
     }
-    if cfg_path.exists():  # resuming: settings must not change mid-run
+    cfg_path = out / "run_config.json"
+    if cfg_path.exists():  # resuming: no setting may change mid-run
         old = json.loads(cfg_path.read_text())
         changed = [k for k in cfg if old.get(k) != cfg[k]]
         if changed:
-            raise SystemExit(f"run_config differs from the existing run in {changed}; use a new --run name")
+            raise SystemExit(f"settings differ from the saved run_config.json in {changed}; use a new --run name")
     else:
         cfg["started"] = datetime.now().isoformat(timespec="seconds")
-        cfg_path.write_text(json.dumps(cfg, indent=2))
+        cfg_path.write_text(json.dumps(cfg, indent=2, ensure_ascii=False) + "\n")
 
     todo = [p for p in images if not (out / "raw" / f"{p.stem}.txt").exists()]
     print(f"{len(images)} images selected, {len(todo)} to run", flush=True)
     if not todo:
         return
 
-    from mlx_vlm import generate, load
-    from mlx_vlm.prompt_utils import apply_chat_template
-
-    model, processor = load(str(root / args.model), adapter_path=str(root / args.adapter) if args.adapter else None)
-    if args.adapter:
-        check_adapter(model, root / args.adapter / "adapters.safetensors")
-    chat = apply_chat_template(processor, model.config, prompt, num_images=1)
+    dtype = getattr(torch, args.dtype)
+    model = load_model(model_dir, adapter_dir, args.device, dtype)
+    processor = load_processor()
+    chat = processor.apply_chat_template(messages(prompt), add_generation_prompt=True)
+    eos = processor.tokenizer.convert_tokens_to_ids("<end_of_utterance>")
 
     timing_path = out / "timing.csv"
     new_file = not timing_path.exists()
     with open(timing_path, "a", newline="") as tf:
         tw = csv.writer(tf)
         if new_file:
-            tw.writerow(["name", "seconds", "image_size", "prompt_tokens", "output_tokens", "peak_memory_gb", "valid", "error"])
+            tw.writerow(["name", "seconds", "image_size", "image_tokens", "prompt_tokens", "output_tokens",
+                         "hit_max_tokens", "peak_memory_gb", "valid", "error"])
         for n, p in enumerate(todo, 1):
             t0 = time.time()
-            img = load_image(p, args.max_pixels)
-            res = generate(model, processor, chat, image=[img], max_tokens=args.max_tokens, temperature=0.0, verbose=False)
-            text = res.text
+            img = load_image(p)
+            inputs = processor(text=chat, images=[img], size={"longest_edge": args.longest_edge}, return_tensors="pt")
+            inputs["pixel_values"] = inputs["pixel_values"].to(dtype)
+            inputs = inputs.to(args.device)
+
+            def generate():
+                with torch.inference_mode():
+                    return model.generate(**inputs, max_new_tokens=args.max_tokens, do_sample=False, num_beams=1)
+
+            seq, peak_gb = run_with_peak_memory(args.device, generate)
+            new = seq[0, inputs["input_ids"].shape[1]:].cpu()
+            text = processor.tokenizer.decode(new, skip_special_tokens=True)
             (out / "raw" / f"{p.stem}.txt").write_text(text)
-            parsed, err = parse_output(text, clean=not args.no_clean)
+            parsed, err = parse_output(text)
             if parsed is not None:
                 (out / f"{p.stem}.json").write_text(json.dumps(parsed, indent=4, ensure_ascii=False) + "\n")
-            if err is None and res.generation_tokens >= args.max_tokens:
-                err = "hit max_tokens"
+            hit = len(new) >= args.max_tokens and int(new[-1]) != eos
+            if hit:
+                err = "hit max_tokens" + (f"; {err}" if err else "")
             dt = time.time() - t0
-            tw.writerow([p.stem, f"{dt:.1f}", f"{img.size[0]}x{img.size[1]}", res.prompt_tokens,
-                         res.generation_tokens, f"{res.peak_memory:.2f}", parsed is not None, err or ""])
+            n_img = int((inputs["input_ids"] == processor.image_token_id).sum())
+            tw.writerow([p.stem, f"{dt:.2f}", f"{img.size[0]}x{img.size[1]}", n_img, inputs["input_ids"].shape[1],
+                         len(new), hit, f"{peak_gb:.2f}", parsed is not None, err or ""])
             tf.flush()
-            print(f"[{n}/{len(todo)}] {p.stem} {dt:.1f}s valid={parsed is not None} {err or ''}", flush=True)
+            print(f"[{n}/{len(todo)}] {p.stem} {dt:.1f}s out={len(new)} valid={parsed is not None} {err or ''}", flush=True)
 
 
 if __name__ == "__main__":

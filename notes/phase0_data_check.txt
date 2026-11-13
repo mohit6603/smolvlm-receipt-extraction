@@ -1,0 +1,19 @@
+
+== train ==
+images: 600 (expected 600); labels: 600 (expected 600)
+image size: median 864x1694, largest receipt894 4961x7016, smallest receipt6 463x605
+label schema: 600 of 600 pass
+
+== test ==
+images: 370 (expected 370); labels: 370 (expected 370)
+image size: median 806x1733, largest receipt937 4961x7016, smallest receipt622 463x776
+labels not opened (test labels stay closed until Phase 4)
+
+== splits ==
+dev100: 100 receipts, first ['receipt2', 'receipt13', 'receipt21']
+reference/dev100.txt matches the rule
+receipt443: not in dev100
+receipt729: in dev100
+receipt796: not in dev100
+finetune_train: 498 (expected 498); finetune_val: 99 (expected 99)
+written: splits/dev100.txt, splits/finetune_train.txt, splits/finetune_val.txt

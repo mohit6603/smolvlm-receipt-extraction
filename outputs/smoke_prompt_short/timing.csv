@@ -1,0 +1,6 @@
+name,seconds,image_size,image_tokens,prompt_tokens,output_tokens,hit_max_tokens,peak_memory_gb,valid,error
+receipt5,2.70,463x1026,576,644,197,False,1.40,False,"schema_error: unknown keys ['service_price', 'service_price_tax_amount', 'service_price_tax_price', 'service_price_tax_price_tax_price', 'service_price_tax_price_tax_price_tax_price']"
+receipt6,4.61,463x605,1088,1172,306,False,1.45,False,"schema_error: unknown keys ['cash_bill', 'total_amount', 'total_amount_cash']"
+receipt9,8.83,992x1403,832,908,934,True,1.48,False,hit max_tokens; json_error: Unterminated string starting at at char 2816
+receipt10,2.31,604x1716,576,644,208,False,1.48,False,"json_error: Expecting ',' delimiter at char 500"
+receipt11,8.29,873x1656,832,908,934,True,1.48,False,hit max_tokens; json_error: Unterminated string starting at at char 492

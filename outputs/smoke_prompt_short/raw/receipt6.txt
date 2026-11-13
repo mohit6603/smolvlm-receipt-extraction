@@ -1,0 +1,26 @@
+ {
+    "company": "TAN CHAY YEO TRADING",
+    "date": "09/01/2019",
+    "address": [
+        "81100 JOHOR BAHRU JOHOR",
+        "07-355 2616"
+    ],
+    "cash_bill": {
+        "cash_bill_number": "01-143008",
+        "cash_bill_price": "01:14:3008",
+        "cash_bill_price_amount": "31.00",
+        "cash_bill_service_charge": "15.50",
+        "cash_bill_service_price": "31.00",
+        "cash_bill_service_price_change": "70.00"
+    },
+    "total_amount": {
+        "total_amount_price": "31.00",
+        "cash_received_price": "101.00",
+        "cash_received_price_change": "70.00",
+        "total_amount_price": "31.00"
+    },
+    "total_amount_cash": {
+        "total_amount_price": "31.00",
+        "cash_received_price": "101.00"
+    }
+}

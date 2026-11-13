@@ -1,0 +1,7 @@
+rule 1: a value is the string 'null': 0 train labels
+rule 2: an amount has a currency symbol, letter or comma: 0 train labels
+rule 3: a tax_number starts with a non-digit or ends with ')': 0 train labels
+rule 4: a company has a bracketed registration number: 0 train labels
+rule 5: an item description has '@' or '##': 0 train labels
+clean_values changes 0 of 600 train labels
+ALL RULES SAFE

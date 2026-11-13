@@ -1,0 +1,95 @@
+ {
+    "company": "Perniagaan Zheng Hui",
+    "date": "12/02/2018",
+    "address": [
+        {
+            "company_name": "CS0000825526",
+            "service_number": "03-30-30",
+            "service_date": "12/02/2018",
+            "service_price": "0.00",
+            "service_price_amount": "0.00"
+        },
+        {
+            "company_name": "USER",
+            "service_price": "16.00",
+            "service_price_amount": "15.00"
+        },
+        {
+            "company_name": "SR1",
+            "service_price": "16.00",
+            "service_price_amount": "15.00"
+        },
+        {
+            "company_name": "SR1/PROTECTION",
+            "service_price": "16.00",
+            "service_price_amount": "15.00"
+        },
+        {
+            "company_name": "SR1/TRASR",
+            "service_price": "16.00",
+            "service_price_amount": "15.00"
+        },
+        {
+            "company_name": "SR1/TRASR/ACETONE",
+            "service_price": "16.00",
+            "service_price_amount": "15.00"
+        },
+        {
+            "company_name": "SR1/TRASR/ACETONE",
+            "service_price": "16.00",
+            "service_price_amount": "15.00"
+        },
+        {
+            "company_name": "SR1/TRASR/ACETONE",
+            "service_price": "16.00",
+            "service_price_amount": "15.00"
+        },
+        {
+            "company_name": "SR1/TRASR/ACETONE",
+            "service_price": "16.00",
+            "service_price_amount": "15.00"
+        },
+        {
+            "company_name": "SR1/TRASR/ACETONE",
+            "service_price": "16.00",
+            "service_price_amount": "15.00"
+        },
+        {
+            "company_name": "SR1/TRASR/ACETONE",
+            "service_price": "16.00",
+            "service_price_amount": "15.00"
+        },
+        {
+            "company_name": "SR1/TRASR/ACETONE",
+            "service_price": "16.00",
+            "service_price_amount": "15.00"
+        },
+        {
+            "company_name": "SR1/TRASR/ACETONE",
+            "service_price": "16.00",
+            "service_price_amount": "15.00"
+        },
+        {
+            "company_name": "SR1/TRASR/ACETONE",
+            "service_price": "16.00",
+            "service_price_amount": "15.00"
+        },
+        {
+            "company_name": "SR1/TRASR/ACETONE",
+            "service_price": "16.00",
+            "service_price_amount": "15.00"
+        },
+        {
+            "company_name": "SR1/TRASR/ACETONE",
+            "service_price": "16.00",
+            "service_price_amount": "15.00"
+        },
+        {
+            "company_name": "SR1/TRASR/ACETONE",
+            "service_price": "16.00",
+            "service_price_amount": "15.00"
+        },
+        {
+            "company_name": "SR1/TRASR/ACETONE",
+            "service_price": "16.00",
+            "service_price
