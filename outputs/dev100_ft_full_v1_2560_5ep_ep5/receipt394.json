@@ -1,0 +1,35 @@
+{
+    "company": "FOUR QUARTERS SUN BHD",
+    "date": "06/07/16",
+    "address": "NO.1286 JLN SS21/356 DAMANSARA UTAMA PETALING JAYA",
+    "tax_number": "001716617216",
+    "line_items": [
+        {
+            "description": "SMORES PIE",
+            "quantity": 1,
+            "unit_price": null,
+            "amount": "10.50"
+        },
+        {
+            "description": "CHOCOLATE MINT PIE",
+            "quantity": 1,
+            "unit_price": null,
+            "amount": "12.50"
+        },
+        {
+            "description": "THE MASHACRE + SODA",
+            "quantity": 1,
+            "unit_price": null,
+            "amount": "20.90"
+        },
+        {
+            "description": "LIME SILENCE Soda",
+            "quantity": 1,
+            "unit_price": null,
+            "amount": "43.90"
+        }
+    ],
+    "total": "43.90",
+    "tax_amount": "2.48",
+    "service_charge": null
+}

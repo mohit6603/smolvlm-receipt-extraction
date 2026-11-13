@@ -1,0 +1,17 @@
+{
+    "company": "TQ FOR SHOPPING WITH MYNEWS.COM",
+    "date": "28/06/2018",
+    "address": "PUSAT DAGANGAN PHLEO DAMANSARA UNIT 105, BLACK A, PUSAT DAGANANG PHLEO DAMANSARA, NO. 9, JALAN 16/11,46350,PETALING JAYA,SELANGOR",
+    "tax_number": "000709361664",
+    "line_items": [
+        {
+            "description": "GP GREENCELLE EXTRA HEAVY DUTY AAA 4+2",
+            "quantity": 1,
+            "unit_price": "6.00",
+            "amount": "6.00"
+        }
+    ],
+    "total": "44.00",
+    "tax_amount": "0.00",
+    "service_charge": null
+}

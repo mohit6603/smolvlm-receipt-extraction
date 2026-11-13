@@ -1,0 +1,1 @@
+ {"company":"TAMAN PERINDUSTRIAN BUKIT SERDANG","date":"07/12/2017","address":"NO. 42, JALAN PRS 14/11, TAMAN PERINDUSTRIAN BUKIT SERDANG, 43300 BERJAKANG, SELANGOR","tax_number":"00163156224","line_items":[{"description":"13451 100ML PAINT REMOVER(X.TE)-KTH","quantity":1,"unit_price":"10.00","amount":"9.43"}],"total":"9.43","tax_amount":"0.57","service_charge":null}

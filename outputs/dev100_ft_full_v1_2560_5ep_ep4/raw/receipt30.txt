@@ -1,0 +1,1 @@
+ {"company":"AEON CO. (M) BHD","date":"03/03/2016","address":"3RD FLR, AEON TAMAN MALURI SC JLN EJAJAK, TAMAN MALURI CHERAS, 55100 KUALA LUMPUR","tax_number":"00201793468","line_items":[{"description":"AMBROSALKYE","quantity":null,"unit_price":null,"amount":"75.00"}],"total":"75.00","tax_amount":"4.25","service_charge":null}

@@ -1,0 +1,1 @@
+ {"company":"HOT MASTER HARDWARE & ELECTRICAL","date":"22/12/2017","address":"NO.113G & 115G, JALAN SETIA GEMILANG U13/EC DANDAR SETIA ALAM, 40170 BANDAR SETIA ALAM, SELANGOR.","tax_number":"00163751168","address_line_1":"CS 67832","date":"22/12/2017","address_line_2":"24MM77Y MONE TAPE","total":"15.90","tax_amount":"0.90","service_charge":null}

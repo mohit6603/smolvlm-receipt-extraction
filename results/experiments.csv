@@ -10,3 +10,6 @@ dev100_ft_full_v1_ep3,"full fine-tune of language model + connector (vision froz
 dev100_ft_full_v1_2560_ep1,"full fine-tune (vision frozen), lr 2e-5, longest edge 2560 (train and inference), epoch 1 of 3",74.14,72.00,22.45,96.00,1.99,2.59,3,2,100
 dev100_ft_full_v1_2560_ep2,"full fine-tune (vision frozen), lr 2e-5, longest edge 2560 (train and inference), epoch 2 of 3",77.14,74.71,37.43,97.00,2.35,2.59,1,1,100
 dev100_ft_full_v1_2560_ep3,"full fine-tune (vision frozen), lr 2e-5, longest edge 2560 (train and inference), epoch 3 of 3",80.00,77.43,40.43,98.00,2.29,2.57,0,0,100
+dev100_ft_full_v1_2560_5ep_ep3,"full fine-tune (vision frozen), lr 2e-5, longest edge 2560, 5-epoch schedule, epoch 3 of 5",82.43,80.57,46.15,98.00,1.73,2.55,0,0,100
+dev100_ft_full_v1_2560_5ep_ep4,"full fine-tune (vision frozen), lr 2e-5, longest edge 2560, 5-epoch schedule, epoch 4 of 5",82.29,80.43,46.45,98.00,1.77,2.55,0,0,100
+dev100_ft_full_v1_2560_5ep_ep5,"full fine-tune (vision frozen), lr 2e-5, longest edge 2560, 5-epoch schedule, epoch 5 of 5",80.57,78.71,48.00,96.00,1.79,2.57,0,0,100

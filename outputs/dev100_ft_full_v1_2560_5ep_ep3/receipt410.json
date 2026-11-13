@@ -1,0 +1,17 @@
+{
+    "company": "SKCA HARDWARE & TIMBER SDN. BHD",
+    "date": "01-NOV-2017",
+    "address": "LOT 204 & 205, JALAN BATU 12 1/4TH BHD.",
+    "tax_number": "001828540416",
+    "line_items": [
+        {
+            "description": "BLACK RAIN SHOKE 41*(08) RAIN S 13.00",
+            "quantity": 2,
+            "unit_price": "43.00",
+            "amount": "13.00"
+        }
+    ],
+    "total": "133.96",
+    "tax_amount": "8.04",
+    "service_charge": null
+}

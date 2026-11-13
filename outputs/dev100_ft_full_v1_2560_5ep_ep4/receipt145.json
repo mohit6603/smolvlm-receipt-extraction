@@ -1,0 +1,53 @@
+{
+    "company": "PAPPARICH BMC",
+    "date": "24 MAR 18",
+    "address": "JALAN TEMENGGUNG 23/9 BANDAR MAHKOTA CHERAS 43200 SELANGOR DARUL EHSAN, MALAYSIA",
+    "tax_number": "000164270080",
+    "line_items": [
+        {
+            "description": "D28 MILO DINA(I)",
+            "quantity": 1,
+            "unit_price": null,
+            "amount": "7.45"
+        },
+        {
+            "description": "RO3 N'LEMAK+FC E",
+            "quantity": 2,
+            "unit_price": null,
+            "amount": "35.66"
+        },
+        {
+            "description": "N22 SPRG NOL+SU+CR E",
+            "quantity": 1,
+            "unit_price": null,
+            "amount": "9.34"
+        },
+        {
+            "description": "B02 HALF BL EGG E",
+            "quantity": 1,
+            "unit_price": null,
+            "amount": "4.53"
+        },
+        {
+            "description": "D19 CHAM (I) E",
+            "quantity": 2,
+            "unit_price": null,
+            "amount": "5.57"
+        },
+        {
+            "description": "10% SRV CHG",
+            "quantity": 6,
+            "unit_price": null,
+            "amount": "62.55"
+        },
+        {
+            "description": "6% GST",
+            "quantity": 4,
+            "unit_price": null,
+            "amount": "4.13"
+        }
+    ],
+    "total": "72.95",
+    "tax_amount": "0.00",
+    "service_charge": null
+}
