@@ -98,13 +98,27 @@ def to_device(batch):
     return {k: v.to(DEVICE) for k, v in batch.items()}
 
 
+def answer_loss(model, batch):
+    """Mean cross-entropy over the answer tokens, the same value as model(**batch).loss.
+    LoRA runs use the transformers loss. Full fine-tuning computes vocabulary scores (logits) only at the answer
+    positions instead of at every position (up to about 1,900), which saves about 0.7 GB at longest edge 2560."""
+    if hasattr(model, "peft_config"):
+        return model(**batch).loss
+    labels = batch["labels"][0, 1:]
+    inputs = {k: v for k, v in batch.items() if k != "labels"}
+    hidden = model.model(**inputs).last_hidden_state[0, :-1]
+    keep = labels != -100
+    logits = model.lm_head(hidden[keep]).float()
+    return torch.nn.functional.cross_entropy(logits, labels[keep])
+
+
 def val_loss(model, data):
     """Mean of the per-receipt answer losses on the validation receipts."""
     model.eval()
     losses = []
     with torch.no_grad(), torch.autocast(DEVICE, dtype=torch.bfloat16):
         for batch in DataLoader(data, batch_size=1, collate_fn=first, num_workers=2):
-            losses.append(model(**to_device(batch)).loss.item())
+            losses.append(answer_loss(model, to_device(batch)).item())
             torch.mps.empty_cache()
     model.train()
     return sum(losses) / len(losses)
@@ -179,17 +193,26 @@ def main():
         "machine": platform.platform(),
     })
     cfg_path = out / "train_config.json"
+    state = json.loads((out / "last" / "state.json").read_text()) if args.resume else \
+        {"epoch": 1, "examples_done": 0, "step": 0, "elapsed_s": 0.0}
     if args.resume:
         old = json.loads(cfg_path.read_text())
-        changed = [k for k in cfg if old.get(k) != cfg[k] and k != "max_steps"]
+        # The memory cap (mps_memory) may change on resume: it decides when memory is refused, not what is computed.
+        changed = [k for k in cfg if old.get(k) != cfg[k] and k not in ("max_steps", "mps_memory")]
         if changed:
             raise SystemExit(f"settings differ from {cfg_path} in {changed}; cannot resume")
+        if old.get("mps_memory") != cfg["mps_memory"]:
+            cfg["mps_memory_history"] = old.get("mps_memory_history", []) + [
+                f"{old['mps_memory']} until step {state['step']}"]
+        # Drop log rows written after the safety copy we resume from (they were not kept).
+        rows = list(csv.reader(open(out / "train_log.csv")))
+        kept = [rows[0]] + [r for r in rows[1:] if int(r[2]) <= state["step"]]
+        with open(out / "train_log.csv", "w", newline="") as fh:
+            csv.writer(fh).writerows(kept)
+        print(f"resuming at step {state['step']}; dropped {len(rows) - len(kept)} log rows after it", flush=True)
     elif (out / "train_log.csv").exists():
         raise SystemExit(f"{out} already has a training run; use --resume or a new --out")
     cfg_path.write_text(json.dumps(cfg, indent=2) + "\n")
-
-    state = json.loads((out / "last" / "state.json").read_text()) if args.resume else \
-        {"epoch": 1, "examples_done": 0, "step": 0, "elapsed_s": 0.0}
     if args.method == "full":
         model = AutoModelForImageTextToText.from_pretrained(out / "last" if args.resume else ROOT / BASE_MODEL,
                                                             dtype=torch.float32)
@@ -248,7 +271,7 @@ def main():
         for i, batch in enumerate(loader, start=start):
             group = min(args.grad_accum, n - (i // args.grad_accum) * args.grad_accum)
             with torch.autocast(DEVICE, dtype=torch.bfloat16):
-                loss = model(**to_device(batch)).loss
+                loss = answer_loss(model, to_device(batch))
             (loss / group).backward()
             losses.append(loss.item())
             del loss, batch

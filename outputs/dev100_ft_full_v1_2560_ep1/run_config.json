@@ -1,0 +1,32 @@
+{
+  "split": "train",
+  "images_dir": null,
+  "model": "models/ft/full_v1_2560/epoch1",
+  "model_sha256": "0bcc5856ed8e4202a2d6d89e7b23fd7f4b59de428fa3ff1a7a9cbfe70520eb90",
+  "adapter": null,
+  "adapter_sha256": null,
+  "prompt_file": "src/prompt_short.txt",
+  "prompt": "Extract the information from this receipt as one JSON object with the keys company, date, address, tax_number, line_items, total, tax_amount, service_charge.",
+  "prompt_sha256": "c9570f57176bc67dcce84897ccd9c4cb4f2fbd2ac523e4296e635204a8c0d894",
+  "longest_edge": 2560,
+  "image_processor": "Idefics3 PIL backend (LANCZOS), 512x512 tiles + global image",
+  "max_tokens": 934,
+  "decoding": "greedy (do_sample=False, num_beams=1)",
+  "device": "mps",
+  "dtype": "bfloat16",
+  "runtime": "PyTorch + transformers",
+  "cleanup": "clean_values rules 1-5 (src/run_model.py)",
+  "versions": {
+    "python": "3.13.13",
+    "torch": "2.15.0",
+    "transformers": "5.22.2",
+    "peft": "0.21.2",
+    "pillow": "13.0.0"
+  },
+  "machine": {
+    "platform": "macOS-27.2-arm64-arm-64bit-Mach-O",
+    "chip": "Apple M5",
+    "memory_gb": 16.0
+  },
+  "started": "2026-11-13T19:30:24"
+}

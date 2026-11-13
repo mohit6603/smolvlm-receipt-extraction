@@ -1,0 +1,23 @@
+{
+    "company": "AEDON CO. (M) BHD",
+    "date": "03/03/2016",
+    "address": "3RD FLR, AEDON TAMAN MALURI SC J.LN JEJAKA, TAMAN MALURI CHERAS, 55100 KUALA LUMPUR",
+    "tax_number": "0020179346B8",
+    "line_items": [
+        {
+            "description": "AMBROSALKI",
+            "quantity": 1,
+            "unit_price": "75.00",
+            "amount": "75.00"
+        },
+        {
+            "description": "PJYALATHA",
+            "quantity": 1,
+            "unit_price": "25.00",
+            "amount": "25.00"
+        }
+    ],
+    "total": "75.00",
+    "tax_amount": "25.00",
+    "service_charge": null
+}

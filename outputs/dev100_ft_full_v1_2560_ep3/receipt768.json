@@ -1,0 +1,29 @@
+{
+    "company": "MEIL LET RESTAURANT",
+    "date": "09/26/2017",
+    "address": "NO 2. JALAN BULAN BM U5/BM, SEASYEN U5, 40150 SHAH ALAM, SELANGOR",
+    "tax_number": "0010 9273 4976",
+    "line_items": [
+        {
+            "description": "PORK LEG VINEGAR(S)",
+            "quantity": 1,
+            "unit_price": null,
+            "amount": "20.00"
+        },
+        {
+            "description": "TALA-IA - JIU PAI STEAM (M)",
+            "quantity": 4,
+            "unit_price": null,
+            "amount": "4.00"
+        },
+        {
+            "description": "WATER / IEA",
+            "quantity": 2,
+            "unit_price": null,
+            "amount": "2.00"
+        }
+    ],
+    "total": "68.90",
+    "tax_amount": "3.90",
+    "service_charge": null
+}

@@ -1,0 +1,17 @@
+{
+    "company": "BHPETROL PERMAS JAYA 2",
+    "date": "03-04-2018",
+    "address": "LOT PTD 101051 JALAN PERMAS 10/10 81750 MASAI, JOHOR",
+    "tax_number": "26971",
+    "line_items": [
+        {
+            "description": "U/PRICE",
+            "quantity": 1,
+            "unit_price": "1.000",
+            "amount": "50.00"
+        }
+    ],
+    "total": "50.00",
+    "tax_amount": "2828",
+    "service_charge": null
+}

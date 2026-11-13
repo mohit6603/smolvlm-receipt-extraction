@@ -1,0 +1,23 @@
+{
+    "company": "AECON CO. (M) BHD",
+    "date": "09/02/2018",
+    "address": "3RD FLR, AEON TAMAN MALURI SC JLN JEJAKA, TAMAN MALURI CHERAS, 55100 KUALA LUMPUR",
+    "tax_number": "00020173946890",
+    "line_items": [
+        {
+            "description": "STERILE FILTRAT",
+            "quantity": 5.9,
+            "unit_price": null,
+            "amount": "5.90"
+        },
+        {
+            "description": "GST",
+            "quantity": 5.57,
+            "unit_price": null,
+            "amount": "0.33"
+        }
+    ],
+    "total": "5.57",
+    "tax_amount": "0.33",
+    "service_charge": null
+}

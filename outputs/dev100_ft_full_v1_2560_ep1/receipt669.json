@@ -1,0 +1,29 @@
+{
+    "company": "TAMAN PERINDUSTRIAN BUKIT SERDANG",
+    "date": "07/12/2017",
+    "address": "NO. 42, JALAN PRS 14/11, TAMAN PERINDUSTRIAN BUKIT SERDANG, 43300 BERIT KEMBANGAN",
+    "tax_number": "00163156224",
+    "line_items": [
+        {
+            "description": "13451",
+            "quantity": 1,
+            "unit_price": "10.00",
+            "amount": "10.00"
+        },
+        {
+            "description": "500ML PAINT REMOVER(M.TEA)-KTH",
+            "quantity": 1,
+            "unit_price": "10.00",
+            "amount": "10.00"
+        },
+        {
+            "description": "SALESPERSON",
+            "quantity": 1,
+            "unit_price": "0.57",
+            "amount": "0.57"
+        }
+    ],
+    "total": "9.43",
+    "tax_amount": "0.57",
+    "service_charge": null
+}

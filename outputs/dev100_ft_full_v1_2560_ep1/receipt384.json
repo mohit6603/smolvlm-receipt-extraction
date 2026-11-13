@@ -1,0 +1,23 @@
+{
+    "company": "GUARDIAN HEALTH AND BEAUTY SDN BHD",
+    "date": "11/02/16",
+    "address": "LOT F/2A.4, LEVEL 20 FIRST WORLD PLAZA, FIRST WORLD",
+    "tax_number": "000898974816",
+    "line_items": [
+        {
+            "description": "2X 2.20",
+            "quantity": 2,
+            "unit_price": "4.40",
+            "amount": "4.40"
+        },
+        {
+            "description": "GDN WATER 500ML",
+            "quantity": 1,
+            "unit_price": "1.84",
+            "amount": "1.84"
+        }
+    ],
+    "total": "2.56",
+    "tax_amount": "0.14",
+    "service_charge": null
+}

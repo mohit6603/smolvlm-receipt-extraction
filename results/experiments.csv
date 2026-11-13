@@ -7,3 +7,6 @@ dev100_ft_lora_v1_ep3,"LoRA r16 a32 lr1e-4 (Qwen settings), epoch 3 of 3",68.14,
 dev100_ft_full_v1_ep1,"full fine-tune of language model + connector (vision frozen), lr 2e-5, epoch 1 of 3",72.00,69.43,20.36,95.00,1.65,1.48,2,1,100
 dev100_ft_full_v1_ep2,"full fine-tune of language model + connector (vision frozen), lr 2e-5, epoch 2 of 3",77.14,74.57,23.49,98.00,1.69,1.45,0,0,100
 dev100_ft_full_v1_ep3,"full fine-tune of language model + connector (vision frozen), lr 2e-5, epoch 3 of 3",75.71,73.43,28.95,96.00,1.73,1.45,0,0,100
+dev100_ft_full_v1_2560_ep1,"full fine-tune (vision frozen), lr 2e-5, longest edge 2560 (train and inference), epoch 1 of 3",74.14,72.00,22.45,96.00,1.99,2.59,3,2,100
+dev100_ft_full_v1_2560_ep2,"full fine-tune (vision frozen), lr 2e-5, longest edge 2560 (train and inference), epoch 2 of 3",77.14,74.71,37.43,97.00,2.35,2.59,1,1,100
+dev100_ft_full_v1_2560_ep3,"full fine-tune (vision frozen), lr 2e-5, longest edge 2560 (train and inference), epoch 3 of 3",80.00,77.43,40.43,98.00,2.29,2.57,0,0,100

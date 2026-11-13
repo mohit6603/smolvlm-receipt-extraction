@@ -1,0 +1,29 @@
+{
+    "company": "POPULAR BOOK CO. (M) SDN BHD",
+    "date": "06/02/18",
+    "address": "NO. 8, JALAN 7/118B, DESANA TUNA RAZAK 56000 KUALA LUMPUR, MALAYSIA",
+    "tax_number": "0010291725",
+    "line_items": [
+        {
+            "description": "CORR. PEN ZLI-W",
+            "quantity": 7,
+            "unit_price": "7.65",
+            "amount": "7.65"
+        },
+        {
+            "description": "PB F/ RING FILE W/CLI",
+            "quantity": 6,
+            "unit_price": "6.99",
+            "amount": "6.99"
+        },
+        {
+            "description": "ROUNDING ADJ.",
+            "quantity": -1,
+            "unit_price": "0.01",
+            "amount": "14.65"
+        }
+    ],
+    "total": "0.83",
+    "tax_amount": "0.83",
+    "service_charge": null
+}

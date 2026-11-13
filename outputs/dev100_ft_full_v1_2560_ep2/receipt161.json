@@ -1,0 +1,23 @@
+{
+    "company": "99 SPEED MART S/B",
+    "date": "17-02-18",
+    "address": "LOT P.T. 2811, JALAN ANGSA, TAMAN BERKELEY 41150 KLANG, SELANGOR 1181-TMN SRI SINGAR",
+    "tax_number": "000181747712",
+    "line_items": [
+        {
+            "description": "CARLSBERG CAN 4*6*320ML",
+            "quantity": 17,
+            "unit_price": "106.50",
+            "amount": "106.50"
+        },
+        {
+            "description": "CARLSBERG SMHOOTH DRAWUG",
+            "quantity": null,
+            "unit_price": "200.94",
+            "amount": "12.06"
+        }
+    ],
+    "total": "213.00",
+    "tax_amount": "12.06",
+    "service_charge": null
+}

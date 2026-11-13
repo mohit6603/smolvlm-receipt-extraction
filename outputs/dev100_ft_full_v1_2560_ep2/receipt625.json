@@ -1,0 +1,29 @@
+{
+    "company": "GERBANG ALAF RESTAURANTS SDN BHD",
+    "date": "2018-01-18",
+    "address": "LEVEL 6, BANGUNAN TH, DAMANSARA UPTOWN3 NO.3, 39, JALAN SS21/39,47400 SELANGOR",
+    "tax_number": "000504664064",
+    "line_items": [
+        {
+            "description": "M FLYFRIES",
+            "quantity": 2,
+            "unit_price": "2.50",
+            "amount": "25.40"
+        },
+        {
+            "description": "M GRIGLICHBGR",
+            "quantity": 1,
+            "unit_price": "12.50",
+            "amount": "12.50"
+        },
+        {
+            "description": "M COKE",
+            "quantity": 1,
+            "unit_price": "1.00",
+            "amount": "1.00"
+        }
+    ],
+    "total": "38.90",
+    "tax_amount": "2.20",
+    "service_charge": null
+}

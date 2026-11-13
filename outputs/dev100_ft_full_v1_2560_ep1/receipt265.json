@@ -1,0 +1,41 @@
+{
+    "company": "99 SPEED MART S/B",
+    "date": "09:28PM",
+    "address": "LOT P.T. 2811, TOMORA PEPLE/FLEX, 41150 KLANG, SELANGOR 1214-JINJANG UTARA",
+    "tax_number": "000181747712",
+    "line_items": [
+        {
+            "description": "JASMINE SUPER 5 SPECIAL",
+            "quantity": 1,
+            "unit_price": "24.35",
+            "amount": "29.90"
+        },
+        {
+            "description": "GREENLINK BIOTECH BRKE",
+            "quantity": 1,
+            "unit_price": "8.40",
+            "amount": "8.40"
+        },
+        {
+            "description": "LIFEBUYCOF FRESH SO",
+            "quantity": 2,
+            "unit_price": "6.99",
+            "amount": "6.99"
+        },
+        {
+            "description": "PIPIT BLEACH 2#1KG TP",
+            "quantity": 2,
+            "unit_price": "130",
+            "amount": "9.00"
+        },
+        {
+            "description": "51 NESCAFE CLASSIC APPROPRIATE",
+            "quantity": 2,
+            "unit_price": "10.80",
+            "amount": "130"
+        }
+    ],
+    "total": "182.00",
+    "tax_amount": "2.02",
+    "service_charge": null
+}

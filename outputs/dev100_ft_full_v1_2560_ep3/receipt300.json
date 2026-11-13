@@ -1,0 +1,35 @@
+{
+    "company": "AEON CO. (M) BHD",
+    "date": "22/04/2018",
+    "address": "3RD FLR, AEON TAMAN MALURI SC JLN JEJAKA, TAMAN MALURI CHERAS, 551002017394688",
+    "tax_number": "002017394688",
+    "line_items": [
+        {
+            "description": "KIT KAT BAR",
+            "quantity": 1,
+            "unit_price": null,
+            "amount": "14.99"
+        },
+        {
+            "description": "BERYLS TOW",
+            "quantity": 1,
+            "unit_price": null,
+            "amount": "21.10"
+        },
+        {
+            "description": "VH BOX 180G SE",
+            "quantity": 1,
+            "unit_price": null,
+            "amount": "18.29"
+        },
+        {
+            "description": "VH BOX 180G RA",
+            "quantity": 1,
+            "unit_price": null,
+            "amount": "18.29"
+        }
+    ],
+    "total": "98.37",
+    "tax_amount": "5.57",
+    "service_charge": null
+}

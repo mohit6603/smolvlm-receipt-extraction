@@ -1,0 +1,9 @@
+train receipts: 600; images with an EXIF rotation tag: 0
+prompt file src/prompt_short.txt: 37 tokens
+label_tokens  median    190  p95    364  max    623 (receipt245)
+tiles         median     16  p95     21  max     21 (receipt6)
+image_tokens  median   1024  p95   1344  max   1344 (receipt6)
+input_tokens  median   1107  p95   1437  max   1437 (receipt6)
+suggested --max-tokens (1.5 x longest label 623): 934
+worst case seen: 1437 input + 934 output = 2371 of 8192
+written: notes/token_counts_2560.csv

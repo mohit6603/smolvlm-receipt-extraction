@@ -1,0 +1,17 @@
+{
+    "company": "RESTAURANT SIN BU",
+    "date": "09/03/2018",
+    "address": "K3-113, JL IBRAMAH SULTAN 80300 JOHOR BAHRU 0003-0018768867",
+    "tax_number": "0001",
+    "line_items": [
+        {
+            "description": "DTI 05",
+            "quantity": 10,
+            "unit_price": "149.00",
+            "amount": "149.00"
+        }
+    ],
+    "total": "170.00",
+    "tax_amount": "0.00",
+    "service_charge": null
+}

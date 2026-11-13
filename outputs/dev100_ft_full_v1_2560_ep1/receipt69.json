@@ -1,0 +1,23 @@
+{
+    "company": "LOT P.T. 2811, JALAN ANGSA, TAMAN BERKELEY",
+    "date": "05 02-18",
+    "address": "2508 YONCHUN LOKAM MNDRN S",
+    "tax_number": "000181747712",
+    "line_items": [
+        {
+            "description": "YONCHUN LOKAM MNDRN S",
+            "quantity": 12,
+            "unit_price": "12.50",
+            "amount": "62.50"
+        },
+        {
+            "description": "YONGCHUN LOKAM MNDRN S",
+            "quantity": 5,
+            "unit_price": "12.50",
+            "amount": "79.00"
+        }
+    ],
+    "total": "141.50",
+    "tax_amount": "0.50",
+    "service_charge": null
+}

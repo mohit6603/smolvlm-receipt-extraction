@@ -1,0 +1,1 @@
+ {"company":"AMEX INTERTREAD MARKETING SDN BND (52443-X)","date":"19/06/17","address":"150B, JALAN TUCKM, KG BARU SUBANG 40150 SHAH ALAM, SELANGOR: DARU EHSAN, MALAYSIA.","tax_number":"001201706190120","line_items":[{"description":"MILO ACTIGEN-E 3N1 18'33G","quantity":2,"unit_price":"2.00","amount":"23.80"}],"total":"23.80","tax_amount":"1.35","service_charge":null}
