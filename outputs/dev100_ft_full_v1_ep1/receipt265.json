@@ -1,0 +1,35 @@
+{
+    "company": "99 SPEED MART S/B",
+    "date": "09:28PM",
+    "address": "LOT P.T. 2811, JALAN ANGSA, TAMAN BERKELEY 41150 KLANG, SELANGOR 1214-JINJANG UTARA",
+    "tax_number": "000181747712",
+    "line_items": [
+        {
+            "description": "HELANG MINYAK MASAK SKG",
+            "quantity": 261,
+            "unit_price": "24.35",
+            "amount": "48.70"
+        },
+        {
+            "description": "JASMINE SUP S SPECIA",
+            "quantity": 8038,
+            "unit_price": "29.90",
+            "amount": "229.90"
+        },
+        {
+            "description": "GREENLINK BIOTE",
+            "quantity": 806,
+            "unit_price": "6.99",
+            "amount": "13.98"
+        },
+        {
+            "description": "LIFEBOUY COOL FRESH S",
+            "quantity": 2829,
+            "unit_price": "6.99",
+            "amount": "44.20"
+        }
+    ],
+    "total": "182.00",
+    "tax_amount": "2.02",
+    "service_charge": null
+}

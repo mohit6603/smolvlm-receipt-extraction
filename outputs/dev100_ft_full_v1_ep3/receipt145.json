@@ -1,0 +1,35 @@
+{
+    "company": "PAPPAR CHAN BMC",
+    "date": "24 MAR 18",
+    "address": "NO.19 & 21 JALAN TEMENGGUNG 23/9 BANDAR MAHKOTA CHERAS 43200 SELANGOR DARUH EHSAN, MALAYSIA",
+    "tax_number": "00.01.64.27",
+    "line_items": [
+        {
+            "description": "D28 MILO DINO(I) E",
+            "quantity": 1,
+            "unit_price": "7.45",
+            "amount": "7.45"
+        },
+        {
+            "description": "N22 SPRG NDL+SU+CR",
+            "quantity": 1,
+            "unit_price": "9.34",
+            "amount": "9.34"
+        },
+        {
+            "description": "B02 HALF BL EGGG E",
+            "quantity": 1,
+            "unit_price": "4.57",
+            "amount": "4.57"
+        },
+        {
+            "description": "119 DUCHAM (1) E",
+            "quantity": 5,
+            "unit_price": "5.57",
+            "amount": "5.57"
+        }
+    ],
+    "total": "72.95",
+    "tax_amount": "4.13",
+    "service_charge": null
+}

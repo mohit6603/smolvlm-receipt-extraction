@@ -1,0 +1,17 @@
+{
+    "company": "SKCA HARDWARE & TIMBER SDN.",
+    "date": "01-NOV-2017",
+    "address": "LOT 204 & 205, JALAN BATU 12 1/4 HARDWARE & TIMBER SDN, 205, JALAN BATU 12 1/4",
+    "tax_number": "001828540416",
+    "line_items": [
+        {
+            "description": "COLEX BLACK BASIC",
+            "quantity": 43.0,
+            "unit_price": "43.00",
+            "amount": "86.00"
+        }
+    ],
+    "total": "142.00",
+    "tax_amount": "8.04",
+    "service_charge": null
+}

@@ -1,0 +1,17 @@
+{
+    "company": "JALAN PERS 14/11",
+    "date": "07/12/2017",
+    "address": "NO. 42, JALAN PERS 14/11, TAMAN PERINDUSTRIAN BUKIT SERDANG, 43300 SERDANG, SELANGOR",
+    "tax_number": "001663156224",
+    "line_items": [
+        {
+            "description": "13451 1 1 10.00 10.00 SR:500ML PAINT REMOVER(M.E) - KTH",
+            "quantity": 1,
+            "unit_price": "7.43",
+            "amount": "9.43"
+        }
+    ],
+    "total": "9.43",
+    "tax_amount": "0.57",
+    "service_charge": null
+}

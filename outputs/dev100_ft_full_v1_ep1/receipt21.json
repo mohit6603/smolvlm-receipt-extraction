@@ -1,0 +1,23 @@
+{
+    "company": "FUYI MINI MARKET",
+    "date": "25/01/2018",
+    "address": "NO 43-45-47G, TAMAN SEJI, KUALA SELANGOR, 03-3279 1851, GST NO: 0016011310720",
+    "tax_number": "1C0576494",
+    "line_items": [
+        {
+            "description": "UOM D.P.C. 48X230ML",
+            "quantity": 1,
+            "unit_price": "48.49",
+            "amount": "9.00"
+        },
+        {
+            "description": "KOTA 8.49",
+            "quantity": 1,
+            "unit_price": "8.49",
+            "amount": "9.00"
+        }
+    ],
+    "total": "9.00",
+    "tax_amount": "0.51",
+    "service_charge": null
+}

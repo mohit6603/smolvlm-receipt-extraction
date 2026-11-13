@@ -1,0 +1,41 @@
+{
+    "company": "AEON CO. (M) BHD",
+    "date": "22/08/18",
+    "address": "3RD FLR, AEON TAMAN MALURI SC JLN JEJAKA, TAMAN MALURI CHERAS, 55100 KUALA LUMPUR",
+    "tax_number": "002017394688",
+    "line_items": [
+        {
+            "description": "KIT KAT BESH B BYS TOW",
+            "quantity": 1,
+            "unit_price": "9.99",
+            "amount": "14.99"
+        },
+        {
+            "description": "BERYTS TOW",
+            "quantity": 1,
+            "unit_price": "9.99",
+            "amount": "21.10"
+        },
+        {
+            "description": "BOX VH BOX 186 GE",
+            "quantity": 1,
+            "unit_price": "12.89",
+            "amount": "18.29"
+        },
+        {
+            "description": "BOX VH BOX 180 RG",
+            "quantity": 1,
+            "unit_price": "12.89",
+            "amount": "31.60"
+        },
+        {
+            "description": "LIDTR D125",
+            "quantity": 1,
+            "unit_price": "31.60",
+            "amount": "31.60"
+        }
+    ],
+    "total": "98.75",
+    "tax_amount": "5.75",
+    "service_charge": null
+}

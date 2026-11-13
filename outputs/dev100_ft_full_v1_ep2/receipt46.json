@@ -1,0 +1,17 @@
+{
+    "company": "K3-RESTAURANT SIN B",
+    "date": "09/03/2018",
+    "address": "113,JL IBRAHIM SULTAN JOHOR 80300 JOHOR",
+    "tax_number": "000007259",
+    "line_items": [
+        {
+            "description": "CASHH",
+            "quantity": 170,
+            "unit_price": "149.00",
+            "amount": "149.00"
+        }
+    ],
+    "total": "149.00",
+    "tax_amount": "0.00",
+    "service_charge": null
+}

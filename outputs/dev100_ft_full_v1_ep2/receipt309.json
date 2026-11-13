@@ -1,0 +1,95 @@
+{
+    "company": "AEON CO. (M) BHD",
+    "date": "11/04/2018",
+    "address": "3RD FLR, AEON TAMAN MALURI JLN JEKA, TAMAN MALURI CHERAS, 55100 KUALA LUMPUR CHERAS, 55100 KUALA LUMPUR",
+    "tax_number": "002017394686",
+    "line_items": [
+        {
+            "description": "FRANCE GREEN KI",
+            "quantity": null,
+            "unit_price": null,
+            "amount": "12.50"
+        },
+        {
+            "description": "T. CHERRY HONEY",
+            "quantity": null,
+            "unit_price": null,
+            "amount": "15.90"
+        },
+        {
+            "description": "SUSHI SET-PMC",
+            "quantity": null,
+            "unit_price": null,
+            "amount": "4.332"
+        },
+        {
+            "description": "JAMBU AIR MAUD",
+            "quantity": null,
+            "unit_price": null,
+            "amount": "2.50"
+        },
+        {
+            "description": "M/A BEAUTY",
+            "quantity": null,
+            "unit_price": null,
+            "amount": "8.00"
+        },
+        {
+            "description": "ZA M/A BEAUTY",
+            "quantity": null,
+            "unit_price": null,
+            "amount": "8.00"
+        },
+        {
+            "description": "CAVANDAN SHAWAN BANAN",
+            "quantity": null,
+            "unit_price": null,
+            "amount": "4.612"
+        },
+        {
+            "description": "CANDYVAN BANAN",
+            "quantity": null,
+            "unit_price": null,
+            "amount": "10.90"
+        },
+        {
+            "description": "BLUEYER",
+            "quantity": null,
+            "unit_price": null,
+            "amount": "3.90"
+        },
+        {
+            "description": "EGG KAN MAYO",
+            "quantity": null,
+            "unit_price": null,
+            "amount": "3.90"
+        },
+        {
+            "description": "COLESIAWAND SDI",
+            "quantity": null,
+            "unit_price": null,
+            "amount": "7.50"
+        },
+        {
+            "description": "WANDA FRIED",
+            "quantity": null,
+            "unit_price": null,
+            "amount": "7.50"
+        },
+        {
+            "description": "TANDA FRIED",
+            "quantity": null,
+            "unit_price": null,
+            "amount": "12.28"
+        },
+        {
+            "description": "TOTAL",
+            "quantity": null,
+            "unit_price": null,
+            "amount": "127.88"
+        }
+    ],
+    "total": "3.01",
+    "tax_amount": "0.00",
+    "service_charge": null
+}

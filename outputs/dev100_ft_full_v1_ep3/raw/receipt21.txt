@@ -1,0 +1,1 @@
+ {"company":"FUYI MINI MARKET","date":"03-3279 1851","address":"NO 43-45-47G, TAMAN SEJI, KUALA SELANGOR, 03-3279 1851, GST NO: 0016011310720","tax_number":"1C0576494","line_items":[{"description":"UOM DOP","quantity":1,"unit_price":"48X230ML","amount":"9.00"}],"total":"9.00","tax_amount":"0.51","service_charge":null}

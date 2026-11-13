@@ -1,0 +1,17 @@
+{
+    "company": "99 SPEED MART S/B",
+    "date": "03/29/17",
+    "address": "LOT P.T. 2811, JALAN ANGSA, TAMAN BERKELEY 41150 KLANG, SELANGOR 1413-SETIA ALAM 2",
+    "tax_number": "000181747712",
+    "line_items": [
+        {
+            "description": "PEDIASURE COMPLETE 505",
+            "quantity": null,
+            "unit_price": null,
+            "amount": "117.90"
+        }
+    ],
+    "total": "169.80",
+    "tax_amount": "9.61",
+    "service_charge": null
+}

@@ -1,0 +1,29 @@
+{
+    "company": "ONE ONE THREE SEAFOOD RESTAURANT SDN BHD",
+    "date": "28-05-2018",
+    "address": "NO.1, TAMAN SRI DENGKIL, JALAN AIR HITAM 43800 DENGKIL, SELANGOR.",
+    "tax_number": "000670224384",
+    "line_items": [
+        {
+            "description": "GUARDIAN, SELANGOR",
+            "quantity": 1,
+            "unit_price": "15.00",
+            "amount": "15.00"
+        },
+        {
+            "description": "MEELETTE ITEM",
+            "quantity": 1,
+            "unit_price": "8.00",
+            "amount": "8.00"
+        },
+        {
+            "description": "WHITE RICE",
+            "quantity": 1,
+            "unit_price": "5.00",
+            "amount": "5.00"
+        }
+    ],
+    "total": "112.35",
+    "tax_amount": "6.36",
+    "service_charge": null
+}

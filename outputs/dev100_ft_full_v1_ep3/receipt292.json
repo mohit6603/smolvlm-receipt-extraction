@@ -1,0 +1,47 @@
+{
+    "company": "PASAR MINI JIN SENG",
+    "date": "15/04/18",
+    "address": "379, JALAN PERMAS SATU, BANDAR BARU PERMAS JAYA 81750 PLENTONG, JOHOR",
+    "tax_number": "000150151616",
+    "line_items": [
+        {
+            "description": "KENKO BELROBA IKAN 200G",
+            "quantity": 1,
+            "unit_price": "2.40",
+            "amount": "23.40"
+        },
+        {
+            "description": "TOKU FILO 300G",
+            "quantity": 1,
+            "unit_price": "1.10",
+            "amount": "1.10"
+        },
+        {
+            "description": "VEGETABLES",
+            "quantity": 1,
+            "unit_price": "5.50",
+            "amount": "1.50"
+        },
+        {
+            "description": "MAS GOOD MELANDA NOOKA MELA KONA",
+            "quantity": 1,
+            "unit_price": "2.00",
+            "amount": "2.00"
+        },
+        {
+            "description": "VEGETABLES",
+            "quantity": 1,
+            "unit_price": "1.30",
+            "amount": "1.30"
+        },
+        {
+            "description": "MAS GOOD MELANDA NOOKA MELA KONA",
+            "quantity": 1,
+            "unit_price": "4.00",
+            "amount": "4.00"
+        }
+    ],
+    "total": "44.90",
+    "tax_amount": "0.38",
+    "service_charge": null
+}
