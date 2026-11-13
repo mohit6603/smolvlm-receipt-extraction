@@ -1,3 +1,6 @@
 run,what_changed,overall_pct,exact_pct,line_item_f1_pct,valid_json_pct,mean_seconds_per_receipt,peak_memory_gb,hit_max_tokens,looped,receipts
 dev100_base_prompt_short,"no fine-tuning, short prompt (a)",0.00,0.00,0.00,0.00,5.43,1.48,36,31,100
 dev100_base_prompt_fields,"no fine-tuning, field-definition prompt (b) = reference/prompt_v2.txt",0.29,0.29,0.00,2.00,9.68,1.61,94,91,100
+dev100_ft_lora_v1_ep1,"LoRA r16 a32 lr1e-4 (Qwen settings), epoch 1 of 3",44.00,43.00,8.70,70.00,3.64,1.50,23,19,100
+dev100_ft_lora_v1_ep2,"LoRA r16 a32 lr1e-4 (Qwen settings), epoch 2 of 3",65.43,63.86,14.39,92.00,2.89,1.50,1,1,100
+dev100_ft_lora_v1_ep3,"LoRA r16 a32 lr1e-4 (Qwen settings), epoch 3 of 3",68.14,66.00,13.51,95.00,2.53,1.46,0,0,100

@@ -1,0 +1,53 @@
+{
+    "company": "LAVENDER CONFECTIONERY & BAKERY S/B",
+    "date": "17/06/2018",
+    "address": "NO. 390, GALAME A112 TABERLE, CITY NO. 629, GALAME A112 TABERLE, NO. 11100 JOHOR BCHR, NO. 001872379400",
+    "tax_number": "001872379400",
+    "line_items": [
+        {
+            "description": "HOME SOFT TOAST",
+            "quantity": 1,
+            "unit_price": "3.30",
+            "amount": "3.30"
+        },
+        {
+            "description": "XAME GE GE",
+            "quantity": 2,
+            "unit_price": "5.40",
+            "amount": "5.40"
+        },
+        {
+            "description": "PARAMESE CHDED CHEESE CHEESE",
+            "quantity": 1,
+            "unit_price": "4.15",
+            "amount": "4.15"
+        },
+        {
+            "description": "TOAST CANE",
+            "quantity": 1,
+            "unit_price": "5.10",
+            "amount": "5.10"
+        },
+        {
+            "description": "EGG CHEESE BUN",
+            "quantity": 1,
+            "unit_price": "3.10",
+            "amount": "3.10"
+        },
+        {
+            "description": "TOTAL",
+            "quantity": 8,
+            "unit_price": "26.50",
+            "amount": "26.50"
+        },
+        {
+            "description": "CHANGE",
+            "quantity": 8,
+            "unit_price": "23.50",
+            "amount": "23.50"
+        }
+    ],
+    "total": "26.50",
+    "tax_amount": "0.00",
+    "service_charge": null
+}

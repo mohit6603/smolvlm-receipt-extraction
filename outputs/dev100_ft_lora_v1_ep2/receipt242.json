@@ -1,0 +1,59 @@
+{
+    "company": "GOLDEN ARCHES RESTAURANTS SDN BHD",
+    "date": "22/12/2016",
+    "address": "LEVEL 6, BANGUANTH, TH, DAMANSARA UPTOWN3, NO.3, JALAN SS21/39,4700 PETALING JAYA SELANGOR",
+    "tax_number": "000504664064",
+    "line_items": [
+        {
+            "description": "L FILEOFISH",
+            "quantity": 2,
+            "unit_price": "64-REG.",
+            "amount": "21.18"
+        },
+        {
+            "description": "L COKE",
+            "quantity": 2,
+            "unit_price": "64-REG.",
+            "amount": "21.18"
+        },
+        {
+            "description": "NO ICE",
+            "quantity": 1,
+            "unit_price": "64-REG.",
+            "amount": "20.70"
+        },
+        {
+            "description": "L FRIES",
+            "quantity": 1,
+            "unit_price": "64-REG.",
+            "amount": "7.10"
+        },
+        {
+            "description": "L 5NUGGETS",
+            "quantity": 1,
+            "unit_price": "64-REG.",
+            "amount": "1.00"
+        },
+        {
+            "description": "1 BARCECUE SAUCE",
+            "quantity": 1,
+            "unit_price": "64-REG.",
+            "amount": "1.00"
+        },
+        {
+            "description": "1 SMALL CONE",
+            "quantity": 1,
+            "unit_price": "64-REG.",
+            "amount": "29.28"
+        },
+        {
+            "description": "TOTAL INCLUDES 6% GST",
+            "quantity": null,
+            "unit_price": "64-REG.",
+            "amount": "20.70"
+        }
+    ],
+    "total": "29.30",
+    "tax_amount": "1.66",
+    "service_charge": null
+}

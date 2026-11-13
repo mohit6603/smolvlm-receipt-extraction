@@ -1,0 +1,1 @@
+ {"company":"ENW HARDWARE CENTRE (M) SDN. BHD.","date":"10/03/2018","address":"NO: G3, BIK G, Jln PJU 1A/3, Ara DAMANSARA, 47301 PETALING JAYA, SELANGOR DARUL EHSAN.","tax_number":"000155453440","line_items":[{"description":"2KGS. WOOD LACQUER THINNER","quantity":1,"unit_price":"19.00","amount":"19.00"}],"total":"34.00","tax_amount":"1.93","service_charge":null}

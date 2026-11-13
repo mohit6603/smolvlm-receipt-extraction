@@ -1,0 +1,29 @@
+{
+    "company": "GARDENIA BAKERIES (KL) SDN BHD",
+    "date": "18/09/2017",
+    "address": "LOT 3, JALAN PETALABUR 2.3/1, 40300 SHAH ALAM, SELANGOR.",
+    "tax_number": "000381399040",
+    "line_items": [
+        {
+            "description": "O.C. WHITE WHOLEMEAL",
+            "quantity": null,
+            "unit_price": null,
+            "amount": "2.13"
+        },
+        {
+            "description": "O.C JUMBO",
+            "quantity": null,
+            "unit_price": null,
+            "amount": "2.97"
+        },
+        {
+            "description": "DELICIA B/SCOTCH CR-CHOCT",
+            "quantity": null,
+            "unit_price": null,
+            "amount": "-9.62"
+        }
+    ],
+    "total": "14.64",
+    "tax_amount": "0.88",
+    "service_charge": null
+}

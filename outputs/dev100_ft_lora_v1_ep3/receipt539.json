@@ -1,0 +1,47 @@
+{
+    "company": "LAVENDER CONFECTIONERY & BAKERY S/B",
+    "date": "17/06/2018",
+    "address": "NO. 629, GATORA, 112 TABERIA, CITY, NO. 3, JALAN DESA TERRA, 11000 JOHOR BAHRU, TAMAN DESA",
+    "tax_number": "001872379904",
+    "line_items": [
+        {
+            "description": "HOME SOFT TOAST",
+            "quantity": 1,
+            "unit_price": "3.30",
+            "amount": "3.30"
+        },
+        {
+            "description": "XAME GE",
+            "quantity": 2,
+            "unit_price": "5.40",
+            "amount": "5.40"
+        },
+        {
+            "description": "PARAMESE CHDED CHEESE",
+            "quantity": 1,
+            "unit_price": "4.15",
+            "amount": "4.15"
+        },
+        {
+            "description": "TOAST CANE",
+            "quantity": 1,
+            "unit_price": "5.10",
+            "amount": "5.10"
+        },
+        {
+            "description": "EGG CHEESE BUN",
+            "quantity": 1,
+            "unit_price": "3.10",
+            "amount": "3.10"
+        },
+        {
+            "description": "TOTAL",
+            "quantity": 8,
+            "unit_price": "26.50",
+            "amount": "26.50"
+        }
+    ],
+    "total": null,
+    "tax_amount": "0.00",
+    "service_charge": null
+}

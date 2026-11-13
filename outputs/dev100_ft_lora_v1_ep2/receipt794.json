@@ -1,0 +1,23 @@
+{
+    "company": "ANEKA INTERTREDE MARKETING SDN BND",
+    "date": "19/06/17",
+    "address": "150B, JALAN TUDM,KG BARU GUBANG 40150 SHAH ALAM, MULBANG SELANGOR: DARU! EHSAN, MALSAYSIA.",
+    "tax_number": "00153276054",
+    "line_items": [
+        {
+            "description": "1",
+            "quantity": 2,
+            "unit_price": "19.06",
+            "amount": "23.80"
+        },
+        {
+            "description": "TENDER",
+            "quantity": 2,
+            "unit_price": "11.90",
+            "amount": "23.80"
+        }
+    ],
+    "total": "23.80",
+    "tax_amount": "1.35",
+    "service_charge": null
+}

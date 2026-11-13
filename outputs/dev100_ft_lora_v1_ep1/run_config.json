@@ -1,0 +1,32 @@
+{
+  "split": "train",
+  "images_dir": null,
+  "model": "models/SmolVLM-256M-Instruct",
+  "model_sha256": "74dea5904032e5ae99a2e0eef5179e6ac0f1dedc3ab0c7c2a5d4d387c843203e",
+  "adapter": "models/ft/lora_v1/epoch1",
+  "adapter_sha256": "2214c4e1e8806e110cc8fdf7a2346018891e28a410c81b5b482b4a83519c2a36",
+  "prompt_file": "src/prompt_short.txt",
+  "prompt": "Extract the information from this receipt as one JSON object with the keys company, date, address, tax_number, line_items, total, tax_amount, service_charge.",
+  "prompt_sha256": "c9570f57176bc67dcce84897ccd9c4cb4f2fbd2ac523e4296e635204a8c0d894",
+  "longest_edge": 2048,
+  "image_processor": "Idefics3 PIL backend (LANCZOS), 512x512 tiles + global image",
+  "max_tokens": 934,
+  "decoding": "greedy (do_sample=False, num_beams=1)",
+  "device": "mps",
+  "dtype": "bfloat16",
+  "runtime": "PyTorch + transformers",
+  "cleanup": "clean_values rules 1-5 (src/run_model.py)",
+  "versions": {
+    "python": "3.13.13",
+    "torch": "2.15.0",
+    "transformers": "5.22.2",
+    "peft": "0.21.2",
+    "pillow": "13.0.0"
+  },
+  "machine": {
+    "platform": "macOS-27.2-arm64-arm-64bit-Mach-O",
+    "chip": "Apple M5",
+    "memory_gb": 16.0
+  },
+  "started": "2026-11-13T14:53:52"
+}

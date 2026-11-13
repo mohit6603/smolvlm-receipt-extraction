@@ -1,0 +1,29 @@
+{
+    "company": "JALAN BULAN BM U5/BM",
+    "date": "03/02/2017",
+    "address": "NO 2. JALAN BULAN BM U5/BM, SEASYEN U5, 40150 SHAH ALAM, SELANGOR",
+    "tax_number": "00015258",
+    "line_items": [
+        {
+            "description": "PORK LEG VINEGAR(S)",
+            "quantity": 1,
+            "unit_price": "20.00",
+            "amount": "20.00"
+        },
+        {
+            "description": "TALAFA-JU PAH STEAM(M)",
+            "quantity": 4,
+            "unit_price": "4.00",
+            "amount": "4.00"
+        },
+        {
+            "description": "WATER/IEA",
+            "quantity": 4,
+            "unit_price": "2.00",
+            "amount": "2.00"
+        }
+    ],
+    "total": "68.90",
+    "tax_amount": "3.90",
+    "service_charge": null
+}

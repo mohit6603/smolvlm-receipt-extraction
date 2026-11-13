@@ -1,0 +1,1 @@
+ {"company":"GOLDEN ARCHES RESTAURANTS SDN BHD","date":"22/12/2016","address":"LEVEL 6, BANGUANTH, TH, DAMANSARA UPTOWN3, NO.3, JALAN SS21/39,4700 PETALING JAYA SELANGOR","tax_number":"000504664064","line_items":[{"description":"L FILEOFISH","quantity":2,"unit_price":"64","amount":"13:51:47"}],"total":"21.18","tax_amount":"1.66","service_charge":null}

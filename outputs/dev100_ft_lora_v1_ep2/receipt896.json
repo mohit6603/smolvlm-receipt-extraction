@@ -1,0 +1,17 @@
+{
+    "company": "UNIHAKKA INTERNATIONAL SDN BHD",
+    "date": "10 MAY 2018",
+    "address": "12,JALAN TAMPOI 7/4 KAWASAN PERINDUSTRIAN TAMPOI,81200 JOHOR BAHRU,JOHOR",
+    "tax_number": "000651695584",
+    "line_items": [
+        {
+            "description": "SR 10010000013-3-IMPORTED VEGGIES",
+            "quantity": 1,
+            "unit_price": "1.60",
+            "amount": "3.70"
+        }
+    ],
+    "total": "12.20",
+    "tax_amount": "0.69",
+    "service_charge": null
+}

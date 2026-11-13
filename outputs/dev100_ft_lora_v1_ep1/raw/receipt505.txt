@@ -1,0 +1,1 @@
+ {"company":"AIA HUAT HARWALK ENTERPRISE (SETA ALAM)","date":"13/11/2017","address":"NO. 17-G, JALAN SETIA INDAH (X) 13/X, SETA ALAM, SEKSYENU U13, 40170 SHAH ALAM, TEL.: 012-66517836","tax_number":"0003945287686","line_items":[{"description":"SHOCK","quantity":1,"unit_price":"16.00","amount":"16.00"}],"total":"16.00","tax_amount":"0.91","service_charge":null}

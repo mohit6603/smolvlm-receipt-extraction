@@ -1,0 +1,29 @@
+{
+    "company": "UNIHAKKA INTERNATIONAL SDN BHD",
+    "date": "14 JUN 2018",
+    "address": "12, TAMPOI, 81200 JOHOR BAHRU,JOHOR",
+    "tax_number": "000013-1",
+    "line_items": [
+        {
+            "description": "IMPORTED VEGGIES",
+            "quantity": 1,
+            "unit_price": "4.15",
+            "amount": "10.17"
+        },
+        {
+            "description": "SEAFOOD (M)",
+            "quantity": 1,
+            "unit_price": "4.52",
+            "amount": "4.52"
+        },
+        {
+            "description": "GST (0)",
+            "quantity": 1,
+            "unit_price": "0.02",
+            "amount": "0.02"
+        }
+    ],
+    "total": "10.15",
+    "tax_amount": "0.00",
+    "service_charge": null
+}

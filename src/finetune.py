@@ -1,147 +1,283 @@
-"""LoRA fine-tuning of Qwen3-VL-4B (8-bit MLX base) on finetune/train.jsonl, on this Mac.
+"""Fine-tuning of SmolVLM-256M-Instruct (PyTorch + transformers + PEFT on the Apple GPU via MPS).
 
 Usage (from the project folder, after src/make_finetune_data.py):
-    .venv/bin/python src/finetune.py --out models/lora_v1 --epochs 2
+    caffeinate -i .venv/bin/python src/finetune.py --out models/ft/lora_v1
+    caffeinate -i .venv/bin/python src/finetune.py --out models/ft/lora_v1 --resume    # continue after a stop
+    caffeinate -i .venv/bin/python src/finetune.py --out models/ft/full_v1 --method full --train-vision --lr 2e-5
 
-Writes  <out>/adapters.safetensors + adapter_config.json   final LoRA adapter (used by run_model.py --adapter)
-        <out>/epochN/                                      adapter after each epoch
-        <out>/last/                                        safety copy every 25 optimizer steps
-        <out>/train_log.csv                                loss per optimizer step, validation loss per epoch
-        <out>/train_config.json                            settings
+What is trained:
+    --method lora (default): LoRA adapters on every linear layer of the language model (q, k, v, o, gate, up and
+        down projections in all 30 layers). The vision encoder, the connector and the base weights stay frozen.
+    --method full: all weights of the language model and the connector. The vision encoder stays frozen unless
+        --train-vision is given.
+Loss: cross-entropy on the answer tokens only (the label JSON and its <end_of_utterance>), not on the image or prompt.
+Precision: fp32 weights with bf16 autocast. Batch size 1, --grad-accum examples per optimizer step, gradient clipping 1.0.
+Schedule (as in the Qwen3-VL-4B project): AdamW without weight decay, linear warmup from lr/10 to lr over --warmup
+optimizer steps, then cosine decay to lr/10 at the end of the last epoch.
 
-The loss is computed on the answer tokens only. To fit in 16 GB, the vocabulary projection is applied only
-at those positions instead of at every image and prompt position (same loss, far less memory).
+Writes <out>/:
+    train_config.json   every setting, the seed, versions and data sizes
+    train_log.csv       kind, epoch, step, loss, lr, elapsed_s, mps_gb: one "train" row per optimizer step (mean loss
+                        of its examples) and one "val" row before training and after every epoch (99 validation receipts)
+    epoch1/, epoch2/... the model after each epoch: a LoRA adapter (load with src/run_model.py --adapter <out>/epochN)
+                        or, with --method full, the whole model in fp32 (load with src/run_model.py --model <out>/epochN)
+    last/               safety copy every --save-every optimizer steps: weights, optimizer state and position (--resume)
 """
 import argparse
 import csv
 import json
 import math
+import os
+import platform
 import random
+import sys
 import time
+from importlib.metadata import version
 from pathlib import Path
 
-import mlx.core as mx
-import mlx.nn as nn
-import mlx.optimizers as optim
-import numpy as np
-from mlx.utils import tree_map
+os.environ.setdefault("TOKENIZERS_PARALLELISM", "false")
+# Memory: one step needs at most 5.7 GB (17-tile receipt), but PyTorch's MPS cache keeps every freed block, grows with
+# each new input size and by default may reach 1.7 x the GPU's recommended size (20 GiB on a 16 GB Mac), which made
+# macOS swap. The cache is emptied after every receipt, and the cap is 0.8 x the recommended size (9.5 GiB here),
+# so too much memory gives a clear error instead of swapping. The low watermark (default 1.4) must not exceed the cap.
+os.environ.setdefault("PYTORCH_MPS_HIGH_WATERMARK_RATIO", "0.8")
+os.environ.setdefault("PYTORCH_MPS_LOW_WATERMARK_RATIO", "0.6")
+import torch  # noqa: E402
+from torch.utils.data import DataLoader, Dataset  # noqa: E402
 
-from mlx_vlm import load
-from mlx_vlm.trainer.common.model import prepare_model_for_training
-from mlx_vlm.trainer.common.utils import enable_model_gradient_checkpointing
-from mlx_vlm.trainer.core import save_adapter
-from mlx_vlm.trainer.datasets.loading import load as load_rows
-from mlx_vlm.trainer.vlm.sft.dataset import VisionDataset
-from mlx_vlm.trainer.vlm.sft.runtime import _forward_vlm, collate_vlm_batch
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from common import BASE_MODEL, ROOT, load_image, load_processor, messages, sha256_file  # noqa: E402
+
+TARGET_MODULES = r".*text_model.*\.(q_proj|k_proj|v_proj|o_proj|gate_proj|up_proj|down_proj)$"
+DEVICE = "mps"
+
+
+class ReceiptData(Dataset):
+    """finetune/<split>.jsonl -> model inputs with labels (-100 everywhere except the answer tokens)."""
+
+    def __init__(self, path, longest_edge):
+        self.rows = [json.loads(line) for line in open(path, encoding="utf-8")]
+        self.longest_edge = longest_edge
+        self.proc = None  # created inside each data-loader worker
+
+    def __len__(self):
+        return len(self.rows)
+
+    def __getitem__(self, i):
+        if self.proc is None:
+            self.proc = load_processor()
+        r = self.rows[i]
+        text = self.proc.apply_chat_template(messages(r["prompt"], r["answer"]))
+        enc = self.proc(text=text, images=[load_image(ROOT / r["image"])], size={"longest_edge": self.longest_edge},
+                        return_tensors="pt")
+        ids = enc["input_ids"][0]
+        tail = self.proc.tokenizer(" " + r["answer"] + "<end_of_utterance>\n", add_special_tokens=False,
+                                   return_tensors="pt")["input_ids"][0]
+        if not torch.equal(ids[-len(tail):], tail):
+            raise ValueError(f"{r['name']}: the answer tokens are not at the end of the chat text")
+        labels = torch.full_like(ids, -100)
+        labels[len(ids) - len(tail):-1] = tail[:-1]  # answer + <end_of_utterance>, not the final newline
+        enc["labels"] = labels[None]
+        return dict(enc)
+
+
+def first(batch):
+    return batch[0]
+
+
+def lr_at(step, args, total):
+    """Learning rate for optimizer step `step` (0-based)."""
+    low = args.lr / 10
+    if step < args.warmup:
+        return low + (args.lr - low) * step / args.warmup
+    t = (step - args.warmup) / max(1, total - args.warmup)
+    return low + 0.5 * (args.lr - low) * (1 + math.cos(math.pi * min(1.0, t)))
+
+
+def to_device(batch):
+    return {k: v.to(DEVICE) for k, v in batch.items()}
+
+
+def val_loss(model, data):
+    """Mean of the per-receipt answer losses on the validation receipts."""
+    model.eval()
+    losses = []
+    with torch.no_grad(), torch.autocast(DEVICE, dtype=torch.bfloat16):
+        for batch in DataLoader(data, batch_size=1, collate_fn=first, num_workers=2):
+            losses.append(model(**to_device(batch)).loss.item())
+            torch.mps.empty_cache()
+    model.train()
+    return sum(losses) / len(losses)
+
+
+def save(model, path):
+    if hasattr(model, "peft_config"):
+        model.peft_config["default"].base_model_name_or_path = BASE_MODEL  # relative path, no local folder names
+    model.save_pretrained(path)  # LoRA: the adapter only; full: the whole model (fp32)
 
 
 def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--model", default="models/Qwen3-VL-4B-Instruct-8bit")
-    ap.add_argument("--data", default="finetune")
-    ap.add_argument("--out", required=True)
-    ap.add_argument("--epochs", type=int, default=2)
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--out", required=True, help="output folder, e.g. models/ft/lora_v1")
+    ap.add_argument("--train", default="finetune/train.jsonl")
+    ap.add_argument("--val", default="finetune/val.jsonl")
+    ap.add_argument("--epochs", type=int, default=3)
+    ap.add_argument("--method", choices=["lora", "full"], default="lora")
+    ap.add_argument("--train-vision", action="store_true", help="with --method full: also train the vision encoder")
+    ap.add_argument("--grad-checkpoint", action="store_true",
+                    help="with --method full: recompute activations in the backward pass (needed with --train-vision "
+                         "to stay under the memory cap: 7.4 GB peak instead of out of memory, about 2.5x slower)")
     ap.add_argument("--lr", type=float, default=1e-4)
     ap.add_argument("--warmup", type=int, default=10, help="optimizer steps of linear warmup")
-    ap.add_argument("--grad-accum", type=int, default=4)
+    ap.add_argument("--grad-accum", type=int, default=4, help="examples per optimizer step")
     ap.add_argument("--lora-rank", type=int, default=16)
     ap.add_argument("--lora-alpha", type=float, default=32.0)
-    ap.add_argument("--max-steps", type=int, help="stop after this many samples (trial runs)")
+    ap.add_argument("--lora-dropout", type=float, default=0.0)
+    ap.add_argument("--longest-edge", type=int, default=2048, help="processor resize target, same as inference")
     ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--save-every", type=int, default=25, help="optimizer steps between safety copies")
+    ap.add_argument("--max-steps", type=int, help="stop after this many optimizer steps (quick check only)")
+    ap.add_argument("--val-limit", type=int, help="use only the first N validation receipts (quick check only)")
+    ap.add_argument("--resume", action="store_true", help="continue from <out>/last")
     args = ap.parse_args()
+    if (args.train_vision or args.grad_checkpoint) and args.method != "full":
+        ap.error("--train-vision and --grad-checkpoint need --method full")
+    if args.method == "full":  # LoRA settings do not apply
+        args.lora_rank = args.lora_alpha = args.lora_dropout = None
 
-    root = Path(__file__).resolve().parents[1]
-    out = root / args.out
+    from peft import LoraConfig, PeftModel, get_peft_model
+    from transformers import AutoModelForImageTextToText
+    import transformers
+
+    out = ROOT / args.out
     out.mkdir(parents=True, exist_ok=True)
-    (out / "train_config.json").write_text(json.dumps(vars(args), indent=2))
     random.seed(args.seed)
-    mx.random.seed(args.seed)
-
-    model, processor = load(str(root / args.model))
-    prepare_model_for_training(model, train_type="lora", lora_rank=args.lora_rank, lora_alpha=args.lora_alpha)
-    enable_model_gradient_checkpointing(model)
-
-    # The language model returns hidden states; the vocabulary projection is applied in loss_fn
-    # only at answer positions.
-    embed = model.language_model.model.embed_tokens
-    project = embed.as_linear
-    embed.as_linear = lambda h: h
-
-    rows = load_rows(str(root / args.data))
-    opts = {"train_on_completions": True}
-    train_ds = VisionDataset(rows["train"], model.config, processor, config=opts, base_path=rows["train"].base_path)
-    valid_ds = VisionDataset(rows["valid"], model.config, processor, config=opts, base_path=rows["valid"].base_path)
-    image_token_id = model.config.image_token_id
-
-    def batch_of(ds, i):
-        return collate_vlm_batch([ds[i]], 4096, image_token_id=image_token_id)
-
-    def loss_fn(model, batch):
-        ids = batch["input_ids"]
-        mask = batch["attention_mask"][:, 1:] * batch["completion_mask"][:, 1:]
-        pos = mx.array(np.flatnonzero(np.array(mask[0])).astype(np.uint32))
-        hidden = _forward_vlm(model, ids[:, :-1], batch["attention_mask"][:, :-1], batch).logits
-        logits = project(hidden[0, pos]).astype(mx.float32)
-        return nn.losses.cross_entropy(logits, ids[0, 1:][pos], reduction="mean"), pos.size
-
-    steps_per_epoch = math.ceil(len(train_ds) / args.grad_accum)
+    torch.manual_seed(args.seed)
+    train_data = ReceiptData(ROOT / args.train, args.longest_edge)
+    val_data = ReceiptData(ROOT / args.val, args.longest_edge)
+    if args.val_limit:
+        val_data.rows = val_data.rows[: args.val_limit]
+    n = len(train_data)
+    steps_per_epoch = math.ceil(n / args.grad_accum)
     total = steps_per_epoch * args.epochs
-    schedule = optim.join_schedules(
-        [optim.linear_schedule(args.lr / 10, args.lr, args.warmup),
-         optim.cosine_decay(args.lr, max(1, total - args.warmup), args.lr / 10)], [args.warmup])
-    optimizer = optim.AdamW(learning_rate=schedule, weight_decay=0.0)
-    value_and_grad = nn.value_and_grad(model, lambda m, b: loss_fn(m, b)[0])
 
-    log = open(out / "train_log.csv", "a", newline="")
-    lw = csv.writer(log)
-    lw.writerow(["epoch", "opt_step", "samples", "train_loss", "answer_tokens", "lr", "seconds", "peak_memory_gb", "val_loss"])
-    print(f"train {len(train_ds)}, valid {len(valid_ds)}, {total} optimizer steps", flush=True)
+    cfg = {k: v for k, v in vars(args).items() if k != "resume"}
+    cfg.update({
+        "base_model": BASE_MODEL, "base_model_sha256": sha256_file(ROOT / BASE_MODEL / "model.safetensors"),
+        "target_modules": TARGET_MODULES if args.method == "lora" else None,
+        "trained": {"lora": "LoRA on the language model; vision encoder, connector, base frozen",
+                    "full": "language model and connector" + (" and vision encoder" if args.train_vision
+                                                              else "; vision encoder frozen")}[args.method],
+        "loss": "cross-entropy on answer tokens only", "precision": "fp32 weights, bf16 autocast", "batch_size": 1,
+        "optimizer": "AdamW, weight_decay 0, grad clip 1.0", "schedule": "linear warmup lr/10 -> lr, cosine decay to lr/10",
+        "mps_memory": "cache emptied after every receipt; PYTORCH_MPS_HIGH_WATERMARK_RATIO="
+                      + os.environ["PYTORCH_MPS_HIGH_WATERMARK_RATIO"] + ", PYTORCH_MPS_LOW_WATERMARK_RATIO="
+                      + os.environ["PYTORCH_MPS_LOW_WATERMARK_RATIO"],
+        "train_examples": n, "val_examples": len(val_data), "steps_per_epoch": steps_per_epoch, "total_steps": total,
+        "versions": {"python": platform.python_version(), "torch": torch.__version__,
+                     "transformers": transformers.__version__, "peft": version("peft")},
+        "machine": platform.platform(),
+    })
+    cfg_path = out / "train_config.json"
+    if args.resume:
+        old = json.loads(cfg_path.read_text())
+        changed = [k for k in cfg if old.get(k) != cfg[k] and k != "max_steps"]
+        if changed:
+            raise SystemExit(f"settings differ from {cfg_path} in {changed}; cannot resume")
+    elif (out / "train_log.csv").exists():
+        raise SystemExit(f"{out} already has a training run; use --resume or a new --out")
+    cfg_path.write_text(json.dumps(cfg, indent=2) + "\n")
 
-    seen, opt_step, t0 = 0, 0, time.time()
-    for epoch in range(1, args.epochs + 1):
-        order = list(range(len(train_ds)))
-        random.shuffle(order)
-        acc, acc_n, acc_loss, acc_tok = None, 0, 0.0, 0
-        for k, i in enumerate(order, 1):
-            batch = batch_of(train_ds, i)
-            (loss, grads) = value_and_grad(model, batch)
-            acc = grads if acc is None else tree_map(mx.add, acc, grads)
-            mx.eval(loss, acc)
-            acc_n += 1
-            acc_loss += loss.item()
-            acc_tok += int(batch["completion_mask"].sum().item())
-            seen += 1
-            if acc_n == args.grad_accum or k == len(order):
-                optimizer.update(model, tree_map(lambda g: g / acc_n, acc))
-                mx.eval(model.trainable_parameters(), optimizer.state)
-                opt_step += 1
-                lr = schedule(opt_step).item() if callable(schedule) else args.lr
-                lw.writerow([epoch, opt_step, seen, f"{acc_loss / acc_n:.4f}", acc_tok, f"{lr:.2e}",
-                             f"{time.time() - t0:.0f}", f"{mx.get_peak_memory() / 1e9:.2f}", ""])
-                log.flush()
-                print(f"epoch {epoch} step {opt_step}/{total} loss {acc_loss / acc_n:.4f} "
-                      f"elapsed {time.time() - t0:.0f}s peak {mx.get_peak_memory() / 1e9:.1f}GB", flush=True)
-                acc, acc_n, acc_loss, acc_tok = None, 0, 0.0, 0
-                mx.clear_cache()
-                if opt_step % 25 == 0:  # safety copy in case the run stops
-                    save_adapter(model, out / "last" / "adapters.safetensors")
-                    (out / "last" / "position.json").write_text(json.dumps({"epoch": epoch, "opt_step": opt_step, "samples": seen}))
-            if args.max_steps and seen >= args.max_steps:
-                break
-        if args.max_steps and seen >= args.max_steps:
-            save_adapter(model, out / "adapters.safetensors")
-            return
+    state = json.loads((out / "last" / "state.json").read_text()) if args.resume else \
+        {"epoch": 1, "examples_done": 0, "step": 0, "elapsed_s": 0.0}
+    if args.method == "full":
+        model = AutoModelForImageTextToText.from_pretrained(out / "last" if args.resume else ROOT / BASE_MODEL,
+                                                            dtype=torch.float32)
+        model.requires_grad_(True)
+        if not args.train_vision:
+            model.model.vision_model.requires_grad_(False)
+        if args.grad_checkpoint:
+            model.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})
+    else:
+        base = AutoModelForImageTextToText.from_pretrained(ROOT / BASE_MODEL, dtype=torch.float32)
+        if args.resume:
+            model = PeftModel.from_pretrained(base, out / "last", is_trainable=True)
+        else:
+            lora = LoraConfig(r=args.lora_rank, lora_alpha=args.lora_alpha, lora_dropout=args.lora_dropout,
+                              target_modules=TARGET_MODULES)
+            model = get_peft_model(base, lora)
+    model.to(DEVICE).train()
+    params = [p for p in model.parameters() if p.requires_grad]
+    print(f"trainable parameters: {sum(p.numel() for p in params) / 1e6:.2f} M; "
+          f"{n} examples, {steps_per_epoch} steps per epoch, {total} steps", flush=True)
+    opt = torch.optim.AdamW(params, lr=args.lr, weight_decay=0.0)
+    if args.resume:
+        opt.load_state_dict(torch.load(out / "last" / "optimizer.pt", map_location=DEVICE))
 
-        model.eval()
-        vl = [loss_fn(model, batch_of(valid_ds, j))[0].item() for j in range(len(valid_ds))]
-        model.train()
-        val = sum(vl) / len(vl)
-        lw.writerow([epoch, opt_step, seen, "", "", "", f"{time.time() - t0:.0f}", "", f"{val:.4f}"])
-        log.flush()
-        print(f"epoch {epoch} done: val_loss {val:.4f}", flush=True)
-        save_adapter(model, out / f"epoch{epoch}" / "adapters.safetensors")
-    save_adapter(model, out / "adapters.safetensors")
-    print("saved", out / "adapters.safetensors", flush=True)
+    log_path = out / "train_log.csv"
+    new_log = not log_path.exists()
+    log_fh = open(log_path, "a", newline="")
+    log = csv.writer(log_fh)
+    if new_log:
+        log.writerow(["kind", "epoch", "step", "loss", "lr", "elapsed_s", "mps_gb"])
+    t0 = time.time() - state["elapsed_s"]
+
+    def write(kind, epoch, step, loss, lr):
+        log.writerow([kind, epoch, step, f"{loss:.5f}", f"{lr:.3e}", f"{time.time() - t0:.0f}",
+                      f"{torch.mps.driver_allocated_memory() / 1e9:.2f}"])
+        log_fh.flush()
+
+    def checkpoint(epoch, done, step):
+        save(model, out / "last")
+        torch.save(opt.state_dict(), out / "last" / "optimizer.pt")
+        (out / "last" / "state.json").write_text(json.dumps(
+            {"epoch": epoch, "examples_done": done, "step": step, "elapsed_s": time.time() - t0}))
+
+    step = state["step"]
+    if step == 0 and state["examples_done"] == 0:
+        v = val_loss(model, val_data)
+        write("val", 0, 0, v, 0.0)
+        print(f"validation loss before training: {v:.4f}", flush=True)
+
+    for epoch in range(state["epoch"], args.epochs + 1):
+        order = list(range(n))
+        random.Random(args.seed + epoch).shuffle(order)
+        start = state["examples_done"] if epoch == state["epoch"] else 0
+        losses = []
+        loader = DataLoader(train_data, sampler=order[start:], batch_size=1, collate_fn=first, num_workers=2)
+        for i, batch in enumerate(loader, start=start):
+            group = min(args.grad_accum, n - (i // args.grad_accum) * args.grad_accum)
+            with torch.autocast(DEVICE, dtype=torch.bfloat16):
+                loss = model(**to_device(batch)).loss
+            (loss / group).backward()
+            losses.append(loss.item())
+            del loss, batch
+            torch.mps.empty_cache()  # give unused cached blocks back to macOS (see the note at the top)
+            if (i + 1) % args.grad_accum and i + 1 < n:
+                continue
+            lr = lr_at(step, args, total)
+            for g in opt.param_groups:
+                g["lr"] = lr
+            torch.nn.utils.clip_grad_norm_(params, 1.0)
+            opt.step()
+            opt.zero_grad(set_to_none=True)
+            step += 1
+            write("train", epoch, step, sum(losses) / len(losses), lr)
+            if step % 10 == 0:
+                print(f"epoch {epoch} step {step}/{total} loss {sum(losses) / len(losses):.4f} lr {lr:.2e} "
+                      f"{time.time() - t0:.0f}s", flush=True)
+            losses = []
+            if step % args.save_every == 0:
+                checkpoint(epoch, i + 1, step)
+            if args.max_steps and step >= args.max_steps:
+                checkpoint(epoch, i + 1, step)
+                print(f"stopped after --max-steps {args.max_steps}", flush=True)
+                return
+        save(model, out / f"epoch{epoch}")
+        checkpoint(epoch + 1, 0, step)
+        v = val_loss(model, val_data)
+        write("val", epoch, step, v, 0.0)
+        print(f"epoch {epoch} done: validation loss {v:.4f}, saved {args.out}/epoch{epoch}", flush=True)
 
 
 if __name__ == "__main__":

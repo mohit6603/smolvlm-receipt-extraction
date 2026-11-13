@@ -1,0 +1,23 @@
+{
+    "company": "MR. D.I.Y. (M) SDN BHD (COL REG 8860/1-D), LOT 1851-A & 1851-B, JALAN KPB 6, KAWASAN PERINDUSTRIAN BALAKONG, 43300 SERI KEMBANGAN, SELANGOR (GST ID No : 000306020352), I0I PUCHONG",
+    "date": null,
+    "address": "LOT 1851-A & 1851-B, JALAN KPB 6, KAWASAN PERINDUSTRIAN BALAKONG, 43300 SERI KEMBANGAN, SELANGOR (GST ID No : 000306020352), I0I PUCHONG",
+    "tax_number": null,
+    "line_items": [
+        {
+            "description": "PP WATER FILTER CARTRIDGE INDOOR 1S",
+            "quantity": 2,
+            "unit_price": "6.60",
+            "amount": "6.60"
+        },
+        {
+            "description": "GST 6% included in total",
+            "quantity": 3,
+            "unit_price": "0.37",
+            "amount": "0.37"
+        }
+    ],
+    "total": "6.60",
+    "tax_amount": "6.60",
+    "service_charge": null
+}

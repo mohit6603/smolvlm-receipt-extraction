@@ -1,0 +1,101 @@
+name,seconds,image_size,image_tokens,prompt_tokens,output_tokens,hit_max_tokens,peak_memory_gb,valid,error
+receipt2,2.45,439x1004,576,644,311,False,1.43,True,
+receipt13,6.30,747x1412,832,908,934,True,1.50,False,hit max_tokens; json_error: Unterminated string starting at at char 2285
+receipt21,2.09,953x1629,832,908,222,False,1.50,True,
+receipt30,6.38,1080x1527,832,908,934,True,1.50,False,hit max_tokens; json_error: Unterminated string starting at at char 1931
+receipt38,6.39,591x1711,576,644,934,True,1.50,False,hit max_tokens; json_error: Unterminated string starting at at char 2250
+receipt46,1.50,1080x1527,832,908,145,False,1.50,True,
+receipt55,1.82,1080x1528,832,908,191,False,1.50,True,
+receipt69,1.80,888x1718,832,908,195,False,1.50,True,
+receipt85,7.16,932x2067,576,644,934,True,1.50,False,hit max_tokens; json_error: Unterminated string starting at at char 2243
+receipt93,7.83,741x1509,576,644,934,True,1.50,False,hit max_tokens; json_error: Unterminated string starting at at char 2513
+receipt107,2.14,933x1697,832,908,225,False,1.50,True,
+receipt117,2.01,935x1970,576,644,235,False,1.50,False,"json_error: Expecting ',' delimiter at char 303"
+receipt126,2.62,935x1859,832,908,263,False,1.50,True,
+receipt135,1.89,932x1907,576,644,206,False,1.50,False,"json_error: Expecting ',' delimiter at char 379"
+receipt145,7.12,936x2283,576,644,934,True,1.50,False,hit max_tokens; json_error: Unterminated string starting at at char 2253
+receipt152,2.69,615x1491,576,644,312,False,1.50,True,
+receipt161,2.67,884x1610,832,908,267,False,1.50,True,
+receipt175,2.07,932x2132,576,644,212,False,1.50,True,
+receipt182,2.23,744x1335,832,908,204,False,1.50,True,
+receipt190,3.27,942x2020,576,644,371,False,1.50,False,"json_error: Expecting ',' delimiter at char 423"
+receipt199,3.38,714x1463,576,644,380,False,1.50,True,
+receipt207,7.77,698x1448,576,644,934,True,1.50,False,hit max_tokens; json_error: Unterminated string starting at at char 2038
+receipt213,3.13,841x1424,832,908,301,False,1.50,True,
+receipt230,3.57,850x2023,576,644,385,False,1.50,True,
+receipt242,2.29,729x1936,576,644,220,False,1.50,True,
+receipt259,3.64,708x1699,576,644,329,False,1.50,False,"json_error: Expecting ',' delimiter at char 597"
+receipt265,8.39,888x2269,576,644,934,True,1.50,False,"hit max_tokens; json_error: Expecting ',' delimiter at char 2174"
+receipt276,3.06,707x1230,832,908,262,False,1.50,True,
+receipt284,2.52,4961x7016,832,908,164,False,1.50,True,
+receipt292,10.19,4961x7016,832,908,934,True,1.50,False,hit max_tokens; json_error: Unterminated string starting at at char 2377
+receipt300,10.20,4953x6993,832,908,934,True,1.50,False,hit max_tokens; json_error: Unterminated string starting at at char 2075
+receipt309,9.50,4945x6981,832,908,934,True,1.50,False,hit max_tokens; json_error: Unterminated string starting at at char 2351
+receipt316,2.60,623x1207,832,908,170,False,1.50,True,
+receipt326,3.04,616x1192,832,908,258,False,1.50,True,
+receipt334,3.97,616x1196,832,908,334,False,1.50,True,
+receipt341,9.02,612x1254,576,644,934,True,1.50,False,hit max_tokens; json_error: Unterminated string starting at at char 141
+receipt351,3.74,616x1200,832,908,295,False,1.50,False,"json_error: Expecting ',' delimiter at char 553"
+receipt358,3.52,616x1182,832,908,280,False,1.50,True,
+receipt366,3.40,616x1200,832,908,293,False,1.50,True,
+receipt376,2.87,888x1681,832,908,215,False,1.50,True,
+receipt384,1.96,812x2214,576,644,162,False,1.50,True,
+receipt394,8.90,928x2068,576,644,934,True,1.50,False,hit max_tokens; json_error: Unterminated string starting at at char 2318
+receipt402,2.63,932x1432,832,908,187,False,1.50,True,
+receipt410,2.43,731x1324,832,908,141,False,1.50,True,
+receipt420,6.32,436x1488,576,644,934,True,1.47,False,"hit max_tokens; json_error: Expecting ',' delimiter at char 377"
+receipt427,1.94,4961x7016,832,908,181,False,1.47,True,
+receipt436,2.06,4961x7016,832,908,219,False,1.47,True,
+receipt444,2.17,741x1428,832,908,267,False,1.47,True,
+receipt452,2.57,621x1526,576,644,364,False,1.47,True,
+receipt459,6.47,4945x6981,832,908,934,True,1.50,False,hit max_tokens; json_error: Unterminated string starting at at char 2388
+receipt469,1.51,619x1475,576,644,179,False,1.50,True,
+receipt478,1.41,623x1471,576,644,167,False,1.50,True,
+receipt488,1.92,623x1719,576,644,249,False,1.50,True,
+receipt496,2.00,619x1479,576,644,257,False,1.50,True,
+receipt505,1.52,591x1783,576,644,185,False,1.50,True,
+receipt514,6.28,612x984,832,908,934,True,1.50,False,hit max_tokens; json_error: Unterminated string starting at at char 2168
+receipt525,6.52,4961x7016,832,908,934,True,1.50,False,hit max_tokens; json_error: Unterminated string starting at at char 2122
+receipt533,6.64,4961x7016,832,908,934,True,1.50,False,hit max_tokens; json_error: Unterminated string starting at at char 2160
+receipt539,3.12,4961x7016,832,908,370,False,1.50,True,
+receipt551,2.22,757x1204,832,908,260,False,1.50,True,
+receipt562,2.04,932x1659,832,908,227,False,1.50,False,"json_error: Expecting ',' delimiter at char 378"
+receipt576,2.00,936x1741,832,908,227,False,1.50,True,
+receipt583,1.86,748x1271,832,908,203,False,1.50,True,
+receipt595,2.04,932x2167,576,644,258,False,1.50,True,
+receipt606,1.79,928x2104,576,644,212,False,1.50,True,
+receipt615,6.38,790x1634,576,644,934,True,1.50,False,hit max_tokens; json_error: Unterminated string starting at at char 2330
+receipt625,6.41,608x1830,576,644,934,True,1.50,False,hit max_tokens; json_error: Unterminated string starting at at char 77
+receipt631,2.40,758x1559,576,644,304,False,1.50,True,
+receipt638,1.87,2481x3508,832,908,190,False,1.50,True,
+receipt648,2.72,1080x1528,832,908,321,False,1.50,True,
+receipt658,2.08,928x1771,832,908,216,False,1.50,True,
+receipt669,1.67,710x2030,576,644,188,False,1.50,True,
+receipt682,1.91,933x1837,832,908,200,False,1.50,True,
+receipt694,2.10,936x1976,576,644,255,False,1.50,True,
+receipt704,2.18,932x1781,832,908,243,False,1.50,True,
+receipt713,1.70,936x1892,576,644,195,False,1.50,False,"json_error: Expecting ',' delimiter at char 348"
+receipt721,1.77,928x2107,576,644,203,False,1.50,True,
+receipt729,3.06,746x1212,832,908,353,False,1.50,True,
+receipt742,2.71,709x1233,832,908,318,False,1.50,True,
+receipt753,2.26,792x1141,832,908,245,False,1.50,True,
+receipt768,2.11,724x1440,832,908,221,False,1.50,True,
+receipt779,1.96,698x1708,576,644,225,False,1.50,True,
+receipt794,2.10,745x1158,832,908,213,False,1.50,True,
+receipt801,2.14,4961x7016,832,908,183,False,1.50,True,
+receipt812,2.06,1654x2338,832,908,201,False,1.50,True,
+receipt820,7.31,612x1232,576,644,934,True,1.50,False,hit max_tokens; json_error: Unterminated string starting at at char 2250
+receipt832,3.67,621x1338,576,644,432,False,1.50,True,
+receipt838,3.27,616x1224,832,908,333,False,1.50,True,
+receipt851,2.56,880x1856,576,644,267,False,1.50,True,
+receipt862,2.72,884x1826,576,644,285,False,1.50,True,
+receipt870,8.57,968x1931,832,908,934,True,1.50,False,hit max_tokens; json_error: Expecting ':' delimiter at char 353
+receipt879,2.46,888x1644,832,908,203,False,1.50,True,
+receipt888,2.94,884x1667,832,908,251,False,1.50,True,
+receipt896,2.86,4961x7016,832,908,209,False,1.50,True,
+receipt905,2.66,625x1076,832,908,197,False,1.50,True,
+receipt913,3.05,4961x7016,832,908,233,False,1.50,True,
+receipt922,2.36,623x1475,576,644,196,False,1.50,True,
+receipt933,3.28,627x1199,832,908,252,False,1.50,True,
+receipt950,9.30,4961x7016,832,908,934,True,1.50,False,hit max_tokens; json_error: Unterminated string starting at at char 2440
+receipt960,2.86,794x1708,576,644,239,False,1.50,True,

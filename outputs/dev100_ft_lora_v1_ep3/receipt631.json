@@ -1,0 +1,17 @@
+{
+    "company": "99 SPEED MART S/B",
+    "date": "03/29/17",
+    "address": "LOT P.T. 2811, TAMAN BERLEY 41150 KANG, SELANGOR 1413-SETIA ALAM 2",
+    "tax_number": "000181747712",
+    "line_items": [
+        {
+            "description": "WILD OAT & WHEAT",
+            "quantity": 1,
+            "unit_price": "4.10",
+            "amount": "164.89"
+        }
+    ],
+    "total": "169.78",
+    "tax_amount": "9.61",
+    "service_charge": null
+}

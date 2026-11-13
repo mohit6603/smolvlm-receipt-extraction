@@ -1,0 +1,1 @@
+ {"company":"AEON CO. (M) BHD (126926-H)","date":"04/04/2018","address":"3RD FL, ACRON, MAYOR MALURI JNL 55, 55100 KUALA LUMPUR CHERAS, 55100 KUALA LUMPUR","tax_number":"002017394686","line_items":[{"description":"FRI-SAT 1:00000584197","quantity":null,"unit_price":"100000584197","amount":"7.00R2"}],"total":"3.01","tax_amount":"0.00","service_charge":null}

@@ -1,0 +1,17 @@
+{
+    "company": "SWC ENTERPRISE SDN BHD",
+    "date": "02/01/2018",
+    "address": "6 & 10, JALAN IJOK PERMAI 1, PASUAT MIGA IJOK PERMAI 1, 48000 IJOK, SEANGOR,",
+    "tax_number": "0002017808384",
+    "line_items": [
+        {
+            "description": "5X8 5000",
+            "quantity": 1,
+            "unit_price": "4.20",
+            "amount": "4.20"
+        }
+    ],
+    "total": "4.20",
+    "tax_amount": "0.24",
+    "service_charge": null
+}

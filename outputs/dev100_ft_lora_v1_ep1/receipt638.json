@@ -1,0 +1,23 @@
+{
+    "company": "SWC ENTERPRISE SDN BHD",
+    "date": "02/01/2018",
+    "address": "6 & 10, JALAN IJOK PUREM 1, PASUAT NIGAI IJOK PUREM 1, 48000 IJOK, SEANGLOR",
+    "tax_number": "0002017808384",
+    "line_items": [
+        {
+            "description": "X58 5000",
+            "quantity": 1,
+            "unit_price": "4.20",
+            "amount": "4.20"
+        },
+        {
+            "description": "X58 5000",
+            "quantity": 1,
+            "unit_price": "4.20",
+            "amount": "4.20"
+        }
+    ],
+    "total": "4.20",
+    "tax_amount": "0.24",
+    "service_charge": null
+}

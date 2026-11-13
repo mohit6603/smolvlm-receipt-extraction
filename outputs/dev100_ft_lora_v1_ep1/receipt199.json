@@ -1,0 +1,53 @@
+{
+    "company": "MR. D.I.Y.(M) SDN BHD",
+    "date": "4/20",
+    "address": "LOT 1851-A & 1851-B, JALAN KPB 6, KAWASAN PERINDUSTRIAN BALAKONG, 43300 SERI KEMBANANG, SELANGOR",
+    "tax_number": "000306020352",
+    "line_items": [
+        {
+            "description": "STUDENT SONS 3PCS BK",
+            "quantity": 1,
+            "unit_price": "9.50",
+            "amount": "9.50"
+        },
+        {
+            "description": "PLVC MAN PAPER 969",
+            "quantity": 1,
+            "unit_price": "22.90",
+            "amount": "22.90"
+        },
+        {
+            "description": "PACMAN MAN PAPER 969",
+            "quantity": 1,
+            "unit_price": "10.50",
+            "amount": "10.50"
+        },
+        {
+            "description": "WA36",
+            "quantity": 1,
+            "unit_price": "10.50",
+            "amount": "10.50"
+        },
+        {
+            "description": "9555950050184",
+            "quantity": 1,
+            "unit_price": "10.50",
+            "amount": "10.50"
+        },
+        {
+            "description": "OPERATOR TRAINEE CASHIER",
+            "quantity": 1,
+            "unit_price": "9555595005184",
+            "amount": "10.50"
+        },
+        {
+            "description": "CASH",
+            "quantity": 3,
+            "unit_price": "42.90",
+            "amount": "42.90"
+        }
+    ],
+    "total": "2.43",
+    "tax_amount": "7.10",
+    "service_charge": null
+}

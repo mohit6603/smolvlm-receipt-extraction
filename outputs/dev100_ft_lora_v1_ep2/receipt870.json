@@ -1,0 +1,17 @@
+{
+    "company": "LOT P.T. 33198, BATU 4",
+    "date": "19-08-16",
+    "address": "LOT P.T. 33198, BATU 4",
+    "tax_number": "000181747712",
+    "line_items": [
+        {
+            "description": "GARDENIA WHOLEMEAL 400",
+            "quantity": 1,
+            "unit_price": "2.77",
+            "amount": "1.60"
+        }
+    ],
+    "total": "1.60",
+    "tax_amount": "2.99",
+    "service_charge": null
+}

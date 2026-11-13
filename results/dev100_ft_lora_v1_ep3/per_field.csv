@@ -1,0 +1,9 @@
+field,exact_pct,overall_pct (spaces and punctuation ignored),fuzzy_pct,mean_similarity_when_both_present,label_null,label_value,correct_null,"hallucinated (label null, model gave value)","missed (label has value, model gave null)"
+company,68.00,68.00,76.00,0.921,0,100,0,0,0
+date,80.00,80.00,80.00,0.945,0,100,0,0,0
+address,17.00,32.00,54.00,0.893,0,100,0,0,0
+tax_number,62.00,62.00,68.00,0.942,4,96,0,4,1
+total,67.00,67.00,67.00,0.713,0,100,0,0,1
+tax_amount,75.00,75.00,75.00,0.824,3,97,0,3,1
+service_charge,93.00,93.00,93.00,,98,2,93,0,2
+line_items,10.00,10.00,10.00,,0,100,0,0,0

@@ -1,0 +1,29 @@
+{
+    "company": "AMEKA INTERTREDE MARKETING SDN BHD",
+    "date": "19/05/16",
+    "address": "LOT NO2, JALAN UTARID US/1/3, SEKSYEIN U.S. 40150 SHAH AM, SELANGOR DARUEL EHSAN, MAIAYSEL",
+    "tax_number": "001532760064",
+    "line_items": [
+        {
+            "description": "SAMURDA BUN 180G BLUEBERRY",
+            "quantity": 3,
+            "unit_price": "3.05",
+            "amount": "3.05"
+        },
+        {
+            "description": "SIEW PAK CHOY",
+            "quantity": 2,
+            "unit_price": "0.94",
+            "amount": "3.78"
+        },
+        {
+            "description": "GST ANALYSIS",
+            "quantity": 1,
+            "unit_price": "2.88",
+            "amount": "2.88"
+        }
+    ],
+    "total": "6.85",
+    "tax_amount": "0.17",
+    "service_charge": null
+}

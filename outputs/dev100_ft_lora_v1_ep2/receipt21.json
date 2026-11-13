@@ -1,0 +1,29 @@
+{
+    "company": "FUYI MINI MARKET",
+    "date": "03-3279 1851",
+    "address": "NO 43-45-47G, TAMAN SEJI, KUALA SELANGOR 03-3279 1851",
+    "tax_number": "001601310720",
+    "line_items": [
+        {
+            "description": "UOM DIP",
+            "quantity": 1,
+            "unit_price": "25.00",
+            "amount": "1.22"
+        },
+        {
+            "description": "COUNTER 1",
+            "quantity": 1,
+            "unit_price": "25.00",
+            "amount": "1.22"
+        },
+        {
+            "description": "COUNTER 1",
+            "quantity": 1,
+            "unit_price": "25.00",
+            "amount": "1.22"
+        }
+    ],
+    "total": "9.00",
+    "tax_amount": "0.51",
+    "service_charge": null
+}

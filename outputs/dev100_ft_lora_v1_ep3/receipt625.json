@@ -1,0 +1,17 @@
+{
+    "company": "GERBANG ALAF RESTAURANTS SDN BHD",
+    "date": "01/18/2018",
+    "address": "LEVEL 6, BANGUANTHA, UPTOWN3 NO.3, JALAN SS21/39,47400 PETALING JAYA SELANGOR",
+    "tax_number": "000504664064",
+    "line_items": [
+        {
+            "description": "M SPICYDELUX",
+            "quantity": 2,
+            "unit_price": "17.09:21",
+            "amount": "25.40"
+        }
+    ],
+    "total": "38.90",
+    "tax_amount": "11.10",
+    "service_charge": null
+}
