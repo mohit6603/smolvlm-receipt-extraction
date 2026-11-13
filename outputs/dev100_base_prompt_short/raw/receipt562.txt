@@ -1,0 +1,23 @@
+ {
+    "company": "Restoran Wan Sheng",
+    "date": "19/19",
+    "address": [
+        "43200 Cheers, Selangor",
+        "GST REG No: 0013357875200"
+    ],
+    "tax_number": "002043319-W",
+    "line_items": [
+        "Invoice",
+        "NINV No.: 1170190"
+    ],
+    "service_charge": {
+        "service_charge_price": "4.80",
+        "service_charge_price_tax": "4.80",
+        "service_charge_price_tax_amount": "4.80"
+    },
+    "total_price": {
+        "total_price_tax": "4.80",
+        "total_price_tax_amount": "4.80"
+    },
+    "total_quantity": "4"
+}

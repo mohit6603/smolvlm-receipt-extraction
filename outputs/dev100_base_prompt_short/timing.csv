@@ -1,0 +1,101 @@
+name,seconds,image_size,image_tokens,prompt_tokens,output_tokens,hit_max_tokens,peak_memory_gb,valid,error
+receipt2,7.90,439x1004,576,644,934,True,1.45,False,hit max_tokens; json_error: Unterminated string starting at at char 2479
+receipt13,8.00,747x1412,832,908,841,False,1.46,False,"schema_error: unknown keys ['menu', 'menu_items', 'sub_total', 'sub_total_price', 'total_price']"
+receipt21,3.92,953x1629,832,908,360,False,1.46,False,"schema_error: unknown keys ['cashprice', 'tax_price', 'total_price']"
+receipt30,8.44,1080x1527,832,908,934,True,1.48,False,hit max_tokens; json_error: Unterminated string starting at at char 2603
+receipt38,7.14,591x1711,576,644,735,False,1.48,False,"json_error: Expecting ',' delimiter at char 261"
+receipt46,9.02,1080x1527,832,908,934,True,1.48,False,hit max_tokens; json_error: Unterminated string starting at at char 173
+receipt55,3.45,1080x1528,832,908,326,False,1.48,False,"schema_error: unknown keys ['cashprice', 'changeprice', 'changeprice_price', 'items', 'total_price']"
+receipt69,6.55,888x1718,832,908,739,False,1.48,False,"schema_error: unknown keys ['service_price_price', 'service_price_price_amount', 'service_price_price_price', 'service_price_price_service_price_price', 'service_price_price_tax_price', 'service_price_service_price_service_price_price', 'service_price_service_price_service_price_service_price', 'service_price_service_price_service_price_service_price_service_price', 'service_price_service_price_service_price_service_price_service_price_service_price']"
+receipt85,7.66,932x2067,576,644,934,True,1.48,False,hit max_tokens; json_error: Expecting property name enclosed in double quotes at char 4392
+receipt93,3.44,741x1509,576,644,382,False,1.48,False,schema_error: unknown keys ['sub_total']
+receipt107,7.97,933x1697,832,908,934,True,1.48,False,hit max_tokens; json_error: Unterminated string starting at at char 2223
+receipt117,7.58,935x1970,576,644,934,True,1.48,False,hit max_tokens; json_error: Expecting ':' delimiter at char 502
+receipt126,3.97,935x1859,832,908,369,False,1.48,False,"schema_error: unknown keys ['cashprice', 'service_price', 'totalprice']"
+receipt135,3.11,932x1907,576,644,296,False,1.48,False,"schema_error: unknown keys ['tax_invoice', 'total_cash', 'total_price']"
+receipt145,11.46,936x2283,576,644,934,True,1.48,False,hit max_tokens; json_error: Unterminated string starting at at char 2385
+receipt152,8.08,615x1491,576,644,934,True,1.48,False,hit max_tokens; json_error: Unterminated string starting at at char 2474
+receipt161,3.37,884x1610,832,908,310,False,1.48,False,"schema_error: unknown keys ['gst_summary', 'total_sales']"
+receipt175,9.40,932x2132,576,644,934,True,1.48,False,hit max_tokens; json_error: Unterminated string starting at at char 2273
+receipt182,9.11,744x1335,832,908,934,True,1.48,False,hit max_tokens; json_error: Unterminated string starting at at char 312
+receipt190,7.99,942x2020,576,644,934,True,1.48,False,hit max_tokens; json_error: Unterminated string starting at at char 2351
+receipt199,2.63,714x1463,576,644,254,False,1.48,False,"schema_error: unknown keys ['student_socks_cnt', 'student_socks_cnt_1', 'student_socks_cnt_2', 'student_socks_cnt_3', 'student_socks_cnt_4', 'student_socks_cnt_5', 'student_socks_cnt_6']"
+receipt207,8.25,698x1448,576,644,934,True,1.48,False,hit max_tokens; json_error: Unterminated string starting at at char 1987
+receipt213,6.60,841x1424,832,908,707,False,1.48,False,json_error: Extra data at char 257
+receipt230,3.48,850x2023,576,644,391,False,1.48,False,"schema_error: unknown keys ['tax_price', 'total_price']"
+receipt242,7.60,729x1936,576,644,934,True,1.48,False,hit max_tokens; json_error: Unterminated string starting at at char 2221
+receipt259,7.46,708x1699,576,644,934,True,1.48,False,hit max_tokens; json_error: Unterminated string starting at at char 2180
+receipt265,7.74,888x2269,576,644,934,True,1.48,False,hit max_tokens; json_error: Unterminated string starting at at char 2259
+receipt276,2.99,707x1230,832,908,271,False,1.48,False,"schema_error: unknown keys ['phone', 'service_price', 'toll-free']"
+receipt284,8.54,4961x7016,832,908,934,True,1.48,False,hit max_tokens; json_error: Unterminated string starting at at char 2550
+receipt292,8.43,4961x7016,832,908,934,True,1.48,False,hit max_tokens; json_error: Unterminated string starting at at char 2742
+receipt300,6.60,4953x6993,832,908,699,False,1.48,False,"schema_error: unknown keys ['change_amount', 'sub_total', 'total_total_cash', 'total_total_price']"
+receipt309,8.34,4945x6981,832,908,934,True,1.48,False,hit max_tokens; json_error: Unterminated string starting at at char 2917
+receipt316,3.75,623x1207,832,908,366,False,1.48,False,schema_error: unknown keys ['service_charge_price']
+receipt326,8.14,616x1192,832,908,934,True,1.48,False,hit max_tokens; json_error: Unterminated string starting at at char 17
+receipt334,8.23,616x1196,832,908,934,True,1.48,False,"hit max_tokens; json_error: Expecting ',' delimiter at char 2610"
+receipt341,2.91,612x1254,576,644,298,False,1.48,False,"schema_error: unknown keys ['cash_invoice_no', 'fax', 'gst_id', 'gst_tax_id', 'invoice_date', 'invoice_price', 'phone', 'street', 'tax_price', 'total_price']"
+receipt351,5.99,616x1200,832,908,629,False,1.48,False,"schema_error: unknown keys ['cash_invoice_total', 'tax_invoice', 'total_payable', 'total_supplies']"
+receipt358,2.26,616x1182,832,908,172,False,1.48,False,"schema_error: unknown keys ['district', 'district_code', 'district_code_number', 'fax']"
+receipt366,8.31,616x1200,832,908,934,True,1.48,False,hit max_tokens; json_error: Unterminated string starting at at char 2237
+receipt376,3.26,888x1681,832,908,312,False,1.48,False,"schema_error: unknown keys ['cash', 'operator', 'service_dishes', 'tax']"
+receipt384,1.87,812x2214,576,644,163,False,1.48,False,"schema_error: unknown keys ['district', 'district_code', 'province', 'province_code', 'tax_code']"
+receipt394,2.97,928x2068,576,644,314,False,1.48,False,"schema_error: unknown keys ['cashier', 'order_no', 'sub_total', 'total_etc']"
+receipt402,9.10,932x1432,832,908,934,True,1.48,False,hit max_tokens; json_error: Expecting property name enclosed in double quotes at char 2737
+receipt410,9.01,731x1324,832,908,934,True,1.48,False,hit max_tokens; json_error: Expecting property name enclosed in double quotes at char 2754
+receipt420,5.63,436x1488,576,644,701,False,1.48,False,"json_error: Expecting ',' delimiter at char 777"
+receipt427,2.55,4961x7016,832,908,170,False,1.48,False,"schema_error: unknown keys ['service_charge_price', 'total_amount']"
+receipt436,4.78,4961x7016,832,908,374,False,1.48,False,"schema_error: unknown keys ['service_charge_amount', 'total_amount']"
+receipt444,3.82,741x1428,832,908,373,False,1.48,False,"schema_error: unknown keys ['items', 'tax_price', 'total_price']"
+receipt452,4.87,621x1526,576,644,555,False,1.48,False,"json_error: Expecting ',' delimiter at char 469"
+receipt459,8.61,4945x6981,832,908,934,True,1.48,False,hit max_tokens; json_error: Unterminated string starting at at char 2591
+receipt469,4.56,619x1475,576,644,506,False,1.48,False,"schema_error: unknown keys ['cash_cash_counter', 'cash_cash_counter_total', 'cash_sales_counter', 'cash_sales_counter_total', 'gst_id', 'gst_no', 'mobile', 'phone', 'tax_invoice', 'tel', 'total_price']"
+receipt478,1.56,623x1471,576,644,121,False,1.48,False,"schema_error: unknown keys ['mobile', 'phone', 'tel']"
+receipt488,3.49,623x1719,576,644,381,False,1.48,False,"schema_error: unknown keys ['mobile_access', 'tax_invoice', 'total_price']"
+receipt496,2.45,619x1479,576,644,241,False,1.48,False,"schema_error: unknown keys ['service_code', 'service_price', 'service_price_increase', 'service_price_increase_amount', 'service_price_increase_rate', 'service_price_increase_service_charge_amount', 'service_price_increase_service_charge_tax_amount', 'service_price_increase_service_price_tax_amount', 'service_price_increase_tax_rate', 'service_price_increase_tax_rate_amount']"
+receipt505,2.45,591x1783,576,644,246,False,1.48,False,json_error: Extra data at char 193
+receipt514,8.28,612x984,832,908,934,True,1.48,False,hit max_tokens; json_error: Unterminated string starting at at char 558
+receipt525,8.51,4961x7016,832,908,934,True,1.48,False,hit max_tokens; json_error: Unterminated string starting at at char 2273
+receipt533,2.68,4961x7016,832,908,178,False,1.48,False,schema_error: line_items is not a list of objects
+receipt539,2.49,4961x7016,832,908,169,False,1.48,False,schema_error: line_items is not a list of objects
+receipt551,2.84,757x1204,832,908,245,False,1.48,False,"schema_error: unknown keys ['service_price', 'service_price_tax', 'service_price_tax_price', 'tax_price']"
+receipt562,2.62,932x1659,832,908,224,False,1.48,False,"schema_error: unknown keys ['total_price', 'total_quantity']"
+receipt576,2.34,936x1741,832,908,168,False,1.48,False,"schema_error: unknown keys ['city', 'district', 'landline', 'mobile', 'province']"
+receipt583,8.12,748x1271,832,908,934,True,1.48,False,hit max_tokens; json_error: Unterminated string starting at at char 2358
+receipt595,2.50,932x2167,576,644,244,False,1.48,False,"schema_error: unknown keys ['cashier', 'order_number', 'tax_price', 'total_price']"
+receipt606,7.60,928x2104,576,644,934,True,1.48,False,hit max_tokens; json_error: Unterminated string starting at at char 2343
+receipt615,4.30,790x1634,576,644,486,False,1.48,False,"schema_error: unknown keys ['total_price', 'total_total_price']"
+receipt625,7.69,608x1830,576,644,934,True,1.48,False,hit max_tokens; json_error: Expecting value at char 1808
+receipt631,2.69,758x1559,576,644,278,False,1.48,False,"schema_error: unknown keys ['service_date', 'service_items', 'tax_price', 'total_price', 'total_price_at_service']"
+receipt638,1.71,2481x3508,832,908,92,False,1.48,False,schema_error: unknown keys ['cashier']
+receipt648,2.59,1080x1528,832,908,184,False,1.48,False,"schema_error: unknown keys ['service_charge_amount', 'service_charge_price']"
+receipt658,2.26,928x1771,832,908,165,False,1.48,False,"schema_error: unknown keys ['branch', 'district', 'district_code', 'tax_no']"
+receipt669,7.50,710x2030,576,644,934,True,1.48,False,hit max_tokens; json_error: Unterminated string starting at at char 2503
+receipt682,8.28,933x1837,832,908,934,True,1.48,False,hit max_tokens; json_error: Unterminated string starting at at char 2704
+receipt694,5.87,936x1976,576,644,703,False,1.48,False,"schema_error: unknown keys ['cashprice', 'discountprice', 'no', 'total_salesprice', 'total_salesprice_price', 'totalprice']"
+receipt704,4.30,932x1781,832,908,430,False,1.48,False,"schema_error: unknown keys ['tax_price', 'total_cash', 'total_price', 'total_total_price']"
+receipt713,2.66,936x1892,576,644,245,False,1.48,False,"json_error: Expecting ',' delimiter at char 144"
+receipt721,4.67,928x2107,576,644,516,False,1.48,False,"schema_error: unknown keys ['service_charge_price', 'service_charge_price_price', 'service_price', 'tax_price', 'total_discount', 'total_discount_price', 'total_price', 'total_sales', 'total_service_charge']"
+receipt729,4.82,746x1212,832,908,474,False,1.48,False,"schema_error: unknown keys ['cashprice', 'receipt_price', 'salesperson_contact', 'salesperson_service_time', 'total_cashprice', 'total_changeprice', 'total_discountprice', 'total_quantity', 'total_service_charge']"
+receipt742,4.06,709x1233,832,908,392,False,1.48,False,"schema_error: unknown keys ['items', 'total_incl']"
+receipt753,5.03,792x1141,832,908,520,False,1.48,False,"schema_error: unknown keys ['service_price', 'service_price_price', 'service_price_price_price', 'service_price_price_price_price', 'service_price_price_price_price_price', 'service_price_price_price_price_price_price', 'service_price_price_price_price_price_price_price', 'tax_price_invoice_number', 'tax_price_invoice_number_price', 'tax_price_invoice_price_price_price_price_price', 'tax_price_invoice_price_price_price_price_price_price']"
+receipt768,1.83,724x1440,832,908,96,False,1.48,False,json_error: Extra data at char 5
+receipt779,1.79,698x1708,576,644,157,False,1.48,False,"schema_error: unknown keys ['counter', 'date_time', 'invoice_no']"
+receipt794,4.02,745x1158,832,908,395,False,1.48,False,"json_error: Expecting ',' delimiter at char 279"
+receipt801,7.21,4961x7016,832,908,760,False,1.48,False,"schema_error: unknown keys ['cashprice', 'total_amount', 'total_service_charge']"
+receipt812,8.38,1654x2338,832,908,934,True,1.48,False,hit max_tokens; json_error: Unterminated string starting at at char 2417
+receipt820,2.04,612x1232,576,644,171,False,1.48,False,"schema_error: unknown keys ['cash_invoice_no', 'customer_id', 'fax', 'phone', 'street', 'tax_invoice_no']"
+receipt832,4.60,621x1338,576,644,540,False,1.48,False,"json_error: Expecting ',' delimiter at char 373"
+receipt838,6.63,616x1224,832,908,723,False,1.48,False,"schema_error: unknown keys ['cash_invoice', 'total_payable', 'total_supplies']"
+receipt851,4.39,880x1856,576,644,500,False,1.48,False,"schema_error: unknown keys ['total_price', 'total_price_amount']"
+receipt862,3.87,884x1826,576,644,443,False,1.48,False,schema_error: unknown keys ['total_incl']
+receipt870,8.30,968x1931,832,908,934,True,1.48,False,hit max_tokens; json_error: Unterminated string starting at at char 2922
+receipt879,3.67,888x1644,832,908,342,False,1.48,False,"schema_error: unknown keys ['service_price', 'service_price_change', 'service_price_change_amount', 'service_price_total', 'tax_price']"
+receipt888,8.31,884x1667,832,908,934,True,1.48,False,hit max_tokens; json_error: Unterminated string starting at at char 1857
+receipt896,8.53,4961x7016,832,908,934,True,1.48,False,hit max_tokens; json_error: Unterminated string starting at at char 2335
+receipt905,3.10,625x1076,832,908,268,False,1.48,False,"json_error: Expecting ',' delimiter at char 366"
+receipt913,8.70,4961x7016,832,908,934,True,1.48,False,hit max_tokens; json_error: Unterminated string starting at at char 2791
+receipt922,2.45,623x1475,576,644,232,False,1.48,False,"schema_error: unknown keys ['tax_price', 'total_price', 'total_total_price']"
+receipt933,3.00,627x1199,832,908,284,False,1.48,False,"schema_error: unknown keys ['service_price', 'service_price_tax_price']"
+receipt950,2.74,4961x7016,832,908,189,False,1.48,False,schema_error: line_items is not a list of objects
+receipt960,6.71,794x1708,576,644,781,False,1.48,False,"schema_error: unknown keys ['tax_invoice', 'total_cash_price', 'total_total_cash_price', 'total_total_total_cash_price']"

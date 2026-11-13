@@ -1,0 +1,45 @@
+ {
+    "company": "SINGAPORE",
+    "date": "24 May 2018 18:29",
+    "address": {
+        "line_1": "Jalan Tampo 7/4",
+        "house_number": "1290000025",
+        "street": "1290000025",
+        "city": "Jalan Tampo",
+        "state": "JAKARTA",
+        "province": "PENNELAND",
+        "country": "KOREA",
+        "postcode": "0800000000",
+        "tax_number": "080000000015-",
+        "tax_price": "0.00"
+    },
+    "total": {
+        "service_charge": "0.00",
+        "service_price": "0.00",
+        "tax_price": "0.00",
+        "tax_price_in_line": "0.00"
+    },
+    "total_amount": {
+        "cashprice": "0.48",
+        "changeprice": "0.00",
+        "changeprice_in_line": "0.00",
+        "changeprice_in_tax": "0.00"
+    },
+    "total_amount_total": {
+        "total_price": "0.48",
+        "tax_price": "0.00",
+        "service_price": "0.00",
+        "tax_price_in_line": "0.00"
+    },
+    "service_price": {
+        "service_price_in_line": "0.00",
+        "service_price_in_tax": "0.00"
+    },
+    "service_price_in_tax": {
+        "service_price_in_line": "0.00",
+        "service_price_in_tax_in_line": "0.00"
+    },
+    "service_price_in_tax_price": "0.00",
+    "service_price_in_tax_price_in_line": "0.00",
+    "service_price_in_tax_price_in_tax": "0.00"
+}

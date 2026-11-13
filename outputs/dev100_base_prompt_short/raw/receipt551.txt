@@ -1,0 +1,12 @@
+ {
+    "company": "MR. D.I.Y. (M) SDN BHD (CO REG : 860871-D)",
+    "date": "1851-A & 1851-B, JALAN KPB 6, KAWASAN PERINDUSTRIAN BALAKONG, 43300 SERI KEMBANGAN, SELANGOR (GST ID No : 000306020352)",
+    "tax_number": "000306020352",
+    "tax_price": "9557950917038",
+    "service_charge": "2.70",
+    "service_price": "1 x 2.70",
+    "tax_price": "2.55",
+    "service_price_tax": "0.15",
+    "service_price_tax_price": "2.55",
+    "service_price_tax_price": "0.15"
+}

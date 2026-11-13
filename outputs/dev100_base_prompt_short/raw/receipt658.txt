@@ -1,0 +1,13 @@
+ {
+    "company": "PASARAYA BORONG PINTAR SDN BHD",
+    "date": "01/01/2018",
+    "address": [
+        "016-5498845",
+        "016-5498845"
+    ],
+    "tax_no": "19-G&19-19-2",
+    "branch": "JALAN TASIK UTAMA 4",
+    "district": "NIGANA TIKSIK DAMAI",
+    "district_code": "016-5498845",
+    "district_code": "016-5498845"
+}

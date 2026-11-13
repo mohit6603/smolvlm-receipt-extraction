@@ -1,0 +1,8 @@
+ {
+    "company": "SANYU STATIONERY SHOP",
+    "date": "31/10/2017",
+    "address": "Jalan Setia Alam, 40170 SETIA ALAM",
+    "phone": "+603-3362 4137",
+    "tel": "+603-3362 4137",
+    "mobile": "WhatsApps +6012-918 7937"
+}

@@ -1,0 +1,44 @@
+ {
+    "company": "Restoran WAN SHENG",
+    "date": "19/9",
+    "address": [
+        "002043319-W",
+        "Seksyen 9",
+        "Bandar Mahkota Cheras, 43200",
+        "Cheras, Selangor",
+        "GST REG No: 001335787520"
+    ],
+    "tax_invoice": {
+        "invoice_no": "1126679",
+        "cashier_name": "Nicole",
+        "date": "05-05-2018",
+        "tax_price": "7.18",
+        "total_tax_price": "7.60",
+        "service_charge": "4.40",
+        "service_price": "2.20",
+        "service_price_tax_price": "4.40",
+        "service_price_tax_price": "2.60",
+        "service_price_service_price": "2.60",
+        "service_price_service_price_tax_price": "2.60",
+        "service_price_service_price_service_price_tax_price": "0.60",
+        "service_price_service_price_service_price_service_price_tax_price": "0.60",
+        "service_price_service_price_service_price_service_price_service_price_tax_price": "0.60",
+        "service_price_service_price_service_price_service_price_service_price_service_price_tax_price": "0.42",
+        "service_price_service_price_service_price_service_price_service_price_service_price_service_price_tax_price": "0.42"
+    },
+    "total_cash_price": {
+        "total_cash_price_service_price": "7.18",
+        "total_cash_price_service_price_service_price_service_price_service_price_service_price_service_price_tax_price": "0.42",
+        "total_cash_price_service_price_service_price_service_price_service_price_service_price_service_price_tax_price": "0.42"
+    },
+    "total_total_cash_price": {
+        "total_cash_price_service_price": "7.18",
+        "total_cash_price_service_price_service_price_service_price_service_price_service_price_service_price_tax_price": "0.42",
+        "total_cash_price_service_price_service_price_service_price_service_price_service_price_service_price_tax_price": "0.42"
+    },
+    "total_total_total_cash_price": {
+        "total_cash_price_service_price": "7.18",
+        "total_cash_price_service_price_service_price_service_price_service_price_service_price_service_price_tax_price": "0.42",
+        "total_cash_price_service_price_service_price_service_price_service_price_service_price_service_price_tax_price": "0.42"
+    }
+}

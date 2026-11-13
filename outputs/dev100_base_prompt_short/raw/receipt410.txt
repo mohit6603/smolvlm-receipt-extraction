@@ -1,0 +1,141 @@
+ {
+    "company": "SKCA Hardware & Timber SDN.",
+    "date": "NOV 2017",
+    "address": [
+        "LOT 204 & 205",
+        "JALAN BATU",
+        "1/4",
+        "HENDERSBURG",
+        "2005",
+        "JALAN BATU 12 1/4"
+    ],
+    "tax_number": "GST 10:00:01828540416",
+    "service_price": [
+        "43.00",
+        "ST",
+        "6724MIX",
+        "6723MIX",
+        "2 X 43.00"
+    ],
+    "items": [
+        "TX INVOICE (RM) Tax",
+        "AMT (RM) Tax"
+    ],
+    "total": {
+        "total_price": [
+            "142.00",
+            "00",
+            "152.00",
+            "10.00"
+        ],
+        "cashprice": [
+            "142.00",
+            "00",
+            "152.00"
+        ],
+        "changeprice": [
+            "4",
+            "00",
+            "10.00"
+        ],
+        "service_chargeprice": [
+            "8.04",
+            "133.96"
+        ],
+        "total_price": "142.00",
+        "total_etc": [
+            "142.00",
+            "00",
+            "152.00"
+        ],
+        "cashprice": [
+            "00",
+            "152.00"
+        ],
+        "changeprice": [
+            "4",
+            "00",
+            "10.00"
+        ],
+        "service_price": [
+            "8.04",
+            "133.96"
+        ],
+        "total_price": "142.00",
+        "total_etc": [
+            "142.00",
+            "00",
+            "152.00"
+        ],
+        "cashprice": [
+            "00",
+            "152.00"
+        ],
+        "changeprice": [
+            "4",
+            "00",
+            "10.00"
+        ],
+        "service_price": [
+            "8.04",
+            "133.96"
+        ],
+        "total_price": "142.00",
+        "total_etc": [
+            "142.00",
+            "00",
+            "152.00"
+        ],
+        "cashprice": [
+            "00",
+            "152.00"
+        ],
+        "changeprice": [
+            "4",
+            "00",
+            "10.00"
+        ],
+        "service_price": [
+            "8.04",
+            "133.96"
+        ],
+        "total_price": "142.00",
+        "total_etc": [
+            "142.00",
+            "00",
+            "152.00"
+        ],
+        "cashprice": [
+            "00",
+            "152.00"
+        ],
+        "changeprice": [
+            "4",
+            "00",
+            "10.00"
+        ],
+        "service_price": [
+            "8.04",
+            "133.96"
+        ],
+        "total_price": "142.00",
+        "total_etc": [
+            "142.00",
+            "00",
+            "152.00"
+        ],
+        "cashprice": [
+            "00",
+            "152.00"
+        ],
+        "changeprice": [
+            "4",
+            "00",
+            "10.00"
+        ],
+        "service_price": [
+            "8.04",
+            "133.96"
+        ],
+        "total_price": "142.00",
+       

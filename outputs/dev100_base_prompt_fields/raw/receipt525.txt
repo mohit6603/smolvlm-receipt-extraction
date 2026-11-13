@@ -1,0 +1,13 @@
+ {
+    "company": {
+        "company_name": "DE LUXE CIRCLE FRESH MART SND BHD",
+        "date": "JAN 11, 2019",
+        "address": "Tamai Ritu, 81300 Jalan Skoh, Johor",
+        "phone": "011-677-8054488",
+        "address_time": "02/06/18 02:29:34 PM",
+        "cashprice": "1.40 + 1.40 + 1.00 + 9.7 Z",
+        "gst_price": "1.40 + 1.40 + 1.00 + 9.7 Z",
+        "gst_tax_price": "1.40 + 1.40 + 1.00 + 9.7 Z",
+        "tax_price": "1.40 + 1.40 + 1.00 + 9.7 Z",
+        "tax_price_tax_price": "1.40 + 1.40 + 1.00 + 9.7 Z",
+        "tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax

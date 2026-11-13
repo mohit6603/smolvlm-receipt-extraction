@@ -1,0 +1,109 @@
+ {
+    "company": {
+        "company_name": "SUNY TAMPA",
+        "date": "25 Mar 2018",
+        "address": [
+            {
+                "line_items": [
+                    {
+                        "description": "SR 10000000015-",
+                        "price": "$8.50"
+                    },
+                    {
+                        "description": "SR 10010000015-",
+                        "price": "$8.50"
+                    },
+                    {
+                        "description": "SR 10010000015-",
+                        "price": "$8.50"
+                    },
+                    {
+                        "description": "SR 10010000015-",
+                        "price": "$8.50"
+                    },
+                    {
+                        "description": "SR 10010000015-",
+                        "price": "$8.50"
+                    },
+                    {
+                        "description": "SR 10010000015-",
+                        "price": "$8.50"
+                    },
+                    {
+                        "description": "SR 10010000015-",
+                        "price": "$8.50"
+                    },
+                    {
+                        "description": "SR 10010000015-",
+                        "price": "$8.50"
+                    },
+                    {
+                        "description": "SR 10010000015-",
+                        "price": "$8.50"
+                    },
+                    {
+                        "description": "SR 10010000015-",
+                        "price": "$8.50"
+                    },
+                    {
+                        "description": "SR 10010000015-",
+                        "price": "$8.50"
+                    },
+                    {
+                        "description": "SR 10010000015-",
+                        "price": "$8.50"
+                    },
+                    {
+                        "description": "SR 10010000015-",
+                        "price": "$8.50"
+                    },
+                    {
+                        "description": "SR 10010000015-",
+                        "price": "$8.50"
+                    },
+                    {
+                        "description": "SR 10010000015-",
+                        "price": "$8.50"
+                    },
+                    {
+                        "description": "SR 10010000015-",
+                        "price": "$8.50"
+                    },
+                    {
+                        "description": "SR 10010000015-",
+                        "price": "$8.50"
+                    },
+                    {
+                        "description": "SR 10010000015-",
+                        "price": "$8.50"
+                    },
+                    {
+                        "description": "SR 10010000015-",
+                        "price": "$8.50"
+                    },
+                    {
+                        "description": "SR 10010000015-",
+                        "price": "$8.50"
+                    },
+                    {
+                        "description": "SR 10010000015-",
+                        "price": "$8.50"
+                    },
+                    {
+                        "description": "SR 10010000015-",
+                        "price": "$8.50"
+                    },
+                    {
+                        "description": "SR 10010000015-",
+                        "price": "$8.50"
+                    },
+                    {
+                        "description": "SR 10010000015-",
+                        "price": "$8.50"
+                    },
+                    {
+                        "description": "SR 10010000015-",
+                        "price": "$8.50"
+                    },
+                    {
+                        "description": "SR 10

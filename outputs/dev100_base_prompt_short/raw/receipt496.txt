@@ -1,0 +1,15 @@
+ {
+    "company": "SANYO STATIONERY SHOP",
+    "address": "JALAN SETIA INDAH X,U13/X",
+    "date": "19/07/2017",
+    "service_code": "PHOTOCOPY SERVICES - A4",
+    "service_price": "5.00",
+    "service_price_increase": "5.00",
+    "service_price_increase_rate": "0.00",
+    "service_price_increase_amount": "5.00",
+    "service_price_increase_tax_rate": "0.28",
+    "service_price_increase_tax_rate_amount": "4.72",
+    "service_price_increase_service_charge_amount": "95.00",
+    "service_price_increase_service_charge_tax_amount": "0.28",
+    "service_price_increase_service_price_tax_amount": "4.72"
+}

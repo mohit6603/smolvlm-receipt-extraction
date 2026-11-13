@@ -1,0 +1,28 @@
+ {
+    "company": "THONG RECIPE",
+    "date": "16G BLOCK",
+    "address": [
+        {
+            "company_name": "ZENITH CORPORATE PARK JALAN SS7/26",
+            "date_of_birth": "27/06/18",
+            "city": "PETA JALAN",
+            "state": "SINGAPORE"
+        },
+        {
+            "company_name": "PETALING JAYA SELANGOR",
+            "city": "JALAN SS7/26",
+            "date_of_birth": "47/03/2011",
+            "state": "SINGAPORE"
+        },
+        {
+            "company_name": "BARLI MADU",
+            "city": "SINGAPORE",
+            "date_of_birth": "6/03/2011",
+            "state": "SINGAPORE"
+        }
+    ],
+    "tax_number": "001708076544",
+    "service_charge": "55.90",
+    "service_price": "41.30",
+    "service_price_tax_price": "0.00"
+}

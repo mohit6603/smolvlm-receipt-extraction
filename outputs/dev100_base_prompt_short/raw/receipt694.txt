@@ -1,0 +1,52 @@
+ {
+    "company": "SYARIKAT PERNIGAAN GIN KEE",
+    "no": "290",
+    "address": [
+        "81109-A",
+        "NO. 290, JALAN AIR PANAS",
+        "SETAPAK",
+        "53200, KULA LAMPUR",
+        "03-40210276",
+        "GST ID: 000750673920"
+    ],
+    "cashprice": {
+        "cashprice_date": "02/02/2018",
+        "cashprice_price_time": "16:30:00",
+        "cashprice_price_ref": "1796",
+        "cashprice_ref_time": "25:44",
+        "cashprice_ref_price_start": "12.72",
+        "cashprice_ref_price_end": "25:44",
+        "tax_price": "68.69"
+    },
+    "discountprice": {
+        "discountprice_date": "03/03/2018",
+        "discountprice_price_time": "16:30:00",
+        "discountprice_price_ref": "1816",
+        "discountprice_ref_time": "22:20",
+        "tax_price": "68.69"
+    },
+    "totalprice": {
+        "total_price_date": "02/02/2018",
+        "total_price_price_time": "16:30:00",
+        "total_price_ref": "1796",
+        "total_price_ref_time": "25:44",
+        "total_price_ref_time": "25:44",
+        "tax_price": "68.69"
+    },
+    "total_salesprice": {
+        "total_salesprice_date": "03/03/2018",
+        "total_salesprice_price_time": "16:30:00",
+        "total_salesprice_ref": "1816",
+        "total_salesprice_ref_time": "22:20",
+        "total_salesprice_ref_time": "25:44",
+        "tax_price": "68.69"
+    },
+    "total_salesprice_price": {
+        "total_salesprice_price_date": "03/03/2018",
+        "total_salesprice_price_price_time": "16:30:00",
+        "total_salesprice_price_ref": "1816",
+        "total_salesprice_ref_time": "22:20",
+        "total_salesprice_ref_time": "25:44",
+        "tax_price": "68.69"
+    }
+}

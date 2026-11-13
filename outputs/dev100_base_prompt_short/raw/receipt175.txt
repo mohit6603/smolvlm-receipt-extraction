@@ -1,0 +1,129 @@
+ {
+    "company": "KEDAI PAPAN YEW CHUAN",
+    "date": "28/02/2018",
+    "address": [
+        "LOT 276 JALAN BANTING",
+        "43800 DENGKIL SELANGOR"
+    ],
+    "tax_price": [
+        "017-6057770",
+        "03-87686092"
+    ],
+    "service_charge": [
+        "09:21.00",
+        "01:10.76"
+    ],
+    "service_price": [
+        "25.44",
+        "101:76"
+    ],
+    "tax_price": [
+        "101:76",
+        "SR"
+    ],
+    "service_price_amount": [
+        "25.44",
+        "101:76"
+    ],
+    "service_price_tax_amount": [
+        "101:76",
+        "SR"
+    ],
+    "total_price": [
+        "101:76",
+        "SR"
+    ],
+    "total_gst": [
+        "5.76",
+        "0.00"
+    ],
+    "total_price_amount": [
+        "96:00",
+        "5.76"
+    ],
+    "cashprice": [
+        "150.00",
+        "150:00"
+    ],
+    "cashprice_amount": [
+        "101:76",
+        "150:00"
+    ],
+    "service_price_amount": [
+        "25.44",
+        "101:76"
+    ],
+    "service_price_tax_amount": [
+        "101:76",
+        "150:00"
+    ],
+    "service_price_tax_amount": [
+        "101:76",
+        "150:00"
+    ],
+    "total_price": [
+        "96:00",
+        "5.76"
+    ],
+    "total_price_amount": [
+        "96:00",
+        "5.76"
+    ],
+    "service_price_amount": [
+        "25.44",
+        "101:76"
+    ],
+    "service_price_tax_amount": [
+        "101:76",
+        "150:00"
+    ],
+    "service_price_tax_amount": [
+        "101:76",
+        "150:00"
+    ],
+    "service_price_tax_amount": [
+        "101:76",
+        "150:00"
+    ],
+    "total_price": [
+        "96:00",
+        "5.76"
+    ],
+    "total_price_amount": [
+        "96:00",
+        "5.76"
+    ],
+    "cashprice": [
+        "150.00",
+        "150:00"
+    ],
+    "cashprice_amount": [
+        "150.00",
+        "150:00"
+    ],
+    "service_price_amount": [
+        "25.44",
+        "101:76"
+    ],
+    "service_price_tax_amount": [
+        "101:76",
+        "150:00"
+    ],
+    "service_price_tax_amount": [
+        "101:76",
+        "150:00"
+    ],
+    "service_price_tax_amount": [
+        "101:76",
+        "150:00"
+    ],
+    "service_price_tax_amount": [
+        "101:76",
+        "150:00"
+    ],
+    "service_price_tax_amount": [
+        "101:76",
+        "150:00"
+    ],
+    "service_price_tax_amount": [
+        "101:76

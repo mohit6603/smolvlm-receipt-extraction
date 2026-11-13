@@ -1,0 +1,69 @@
+ {
+    "company": "YIN MA (M)",
+    "date": "31 Jan 2016",
+    "address": [
+        {
+            "nm": "JALAN UDANG SIAR 2",
+            "unitprice": "TAMAN SRI SEGGAMBUT",
+            "unitprice_price": "52000 KULA LUMPUR",
+            "num": "44936",
+            "num_price": "401"
+        },
+        {
+            "nm": "GST REG No.:000119906304",
+            "num": "000119906304",
+            "num_price": "2.45 S"
+        },
+        {
+            "nm": "Cash:RM",
+            "num": "5.40",
+            "num_price": "5.40"
+        },
+        {
+            "nm": "Change:RM",
+            "num": "0.00",
+            "num_price": "0.00"
+        },
+        {
+            "nm": "Savings:RM",
+            "num": "5.40",
+            "num_price": "5.40"
+        },
+        {
+            "nm": "GST Code",
+            "num": "0.31",
+            "num_price": "0.31"
+        }
+    ],
+    "total_price": {
+        "total_price_price": [
+            {
+                "nm": "GST SUMMARY #",
+                "num": "S"
+            },
+            {
+                "nm": "GST SUMMARY #",
+                "num": "S"
+            },
+            {
+                "nm": "GST SUMMARY #",
+                "num": "S"
+            },
+            {
+                "nm": "GST SUMMARY #",
+                "num": "S"
+            },
+            {
+                "nm": "GST SUMMARY #",
+                "num": "S"
+            },
+            {
+                "nm": "GST SUMMARY #",
+                "num": "S"
+            }
+        ]
+    },
+    "total_price_amount": {
+        "total_price_amount": "5.06"
+    }
+}

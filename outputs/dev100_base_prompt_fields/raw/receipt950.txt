@@ -1,0 +1,39 @@
+ {
+    "company": "SR 100100000170-",
+    "date": "14 Jun 2018 18:27",
+    "address": [
+        {
+            "line_items": [
+                {
+                    "description": "Invoice #",
+                    "price": "RM1.45"
+                },
+                {
+                    "price": "RM1.50"
+                },
+                {
+                    "price": "RM1.50"
+                },
+                {
+                    "price": "RM1.50"
+                },
+                {
+                    "price": "RM1.50"
+                },
+                {
+                    "price": "RM1.50"
+                },
+                {
+                    "price": "RM1.50"
+                },
+                {
+                    "price": "RM1.50"
+                }
+            ],
+            "tax_number": "SR 100100000170-",
+            "service_charge": "0.00",
+            "service_price": "0.00",
+            "service_price_tax_price": "0.00",
+            "service_price_tax_price_tax_price": "0.00",
+            "service_price_tax_price_service_price_tax_price": "0.00",
+            "service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_

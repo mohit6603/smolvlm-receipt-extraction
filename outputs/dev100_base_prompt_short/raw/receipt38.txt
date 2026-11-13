@@ -1,0 +1,60 @@
+ {
+    "company": "Brewery TAP",
+    "date": "9/1/18",
+    "address": [
+        {
+            "line_1": "AYTIVO PLAZA, LOT B-F-11, Block R No. Jalan PJO",
+            "line_2": "JALAN PJU",
+            "line_3": "SRI D'SARA",
+            "line_4": "52000 KL TEL": +603-62629219",
+            "line_5": "BANDAR SRI D'SARA",
+            "line_6": "52000 KL TEL": +603-62629219"
+        },
+        {
+            "line_1": "TIGER 2 BUCKET - HH",
+            "line_2": "TIGER BUCKET - HH",
+            "line_3": "2 TIGER BUCKET - HH",
+            "line_4": "1 Chicken Wings",
+            "line_5": "1 CHICKEN FRIES",
+            "line_6": "1 FRENCH FRIES",
+            "line_7": "1 Tiger Bucket- HH",
+            "line_8": "50.00 SR"
+        },
+        {
+            "line_1": "TIGER BUCKET- HH",
+            "line_2": "TIGER BUCKET - HH",
+            "line_3": "1 Chicken Wings",
+            "line_4": "1 FRENCH FRIES",
+            "line_5": "1 Tiger Bucket- HH",
+            "line_6": "50.00 SR"
+        },
+        {
+            "line_1": "TIGER BUCKET- HH",
+            "line_2": "TIGER BUCKET - HH",
+            "line_3": "1 Chicken Wings",
+            "line_4": "1 FRENCH FRIES",
+            "line_5": "1 Tiger Bucket- HH",
+            "line_6": "50.00 SR"
+        }
+    ],
+    "sub_total": {
+        "subtotal_price": "179.00",
+        "subtotal_price_tax": "10.74",
+        "subtotal_price_service": "189.75",
+        "service_price": "0.01",
+        "tax_price": "179.00"
+    },
+    "sub_total_total": {
+        "subtotal_price": "179.00",
+        "subtotal_price_tax": "10.74",
+        "subtotal_price_service": "189.75",
+        "service_price": "0.01"
+    },
+    "gst": "@6%",
+    "subtotal_total": {
+        "subtotal_price": "179.00",
+        "subtotal_price_tax": "10.74",
+        "subtotal_price_service": "189.75",
+        "service_price": "0.01"
+    }
+}

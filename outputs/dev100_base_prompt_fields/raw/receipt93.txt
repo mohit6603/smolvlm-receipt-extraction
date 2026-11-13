@@ -1,0 +1,46 @@
+ {
+    "company": "AEON CO.",
+    "date": "MON-SUN: 1000 JHS - 2200 HRS - 2200 HRS",
+    "sub_total": [
+        {
+            "subtotal_price": "5.90",
+            "total_price": "5.57",
+            "cashprice": "10.00",
+            "changeprice": "4.10",
+            "changeprice_amount": "4.10"
+        },
+        {
+            "changeprice_amount": "4.10",
+            "changeprice_price": "10.00",
+            "taxprice": "0.33",
+            "service_charge": "10%",
+            "service_price": "0.00"
+        },
+        {
+            "service_price": "12.53",
+            "service_price_amount": "5132 002 0023885",
+            "service_price_price": "5132 002 0023885",
+            "taxprice": "0.33",
+            "service_price_price": "0.33",
+            "service_price_amount": "0.33",
+            "service_price_price_amount": "0.33"
+        },
+        {
+            "service_price": "12.53",
+            "service_price_amount": "5132 002 0023885",
+            "service_price_price_amount": "5132 002 0023885",
+            "service_price_price_amount": "0.33",
+            "service_price_price_amount_amount": "0.33"
+        },
+        {
+            "service_price": "12.53",
+            "service_price_amount": "5132 002 0023885",
+            "service_price_price_amount_amount": "5132 002 0023885",
+            "service_price_price_price_amount_amount": "0.33",
+            "service_price_price_price_amount_amount_amount": "0.33"
+        },
+        {
+            "service_price": "12.53",
+            "service_price_amount": "5132 002 0023885",
+            "service_price_price_amount_amount_amount_amount_amount": "0.33",
+            "service_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_

@@ -15,3 +15,6 @@ models/SmolVLM-256M-Instruct/
 
 # Fine-tuning data cache: rebuilt by src/make_finetune_data.py
 finetune/
+
+# Console logs of long runs (timing.csv and train_log.csv keep the numbers)
+*.log

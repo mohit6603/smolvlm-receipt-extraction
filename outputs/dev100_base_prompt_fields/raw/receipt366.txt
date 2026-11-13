@@ -1,0 +1,51 @@
+ {
+    "company": "MAKASSAR FRESH MARKET SDN BHD",
+    "date": "15/10/2017",
+    "address": [
+        {
+            "company": "JALAN SS 15/4B, 4 & 6",
+            "unitprice": "JALAN SS 15/4B, 4 & 6",
+            "price": "47500 SUBANG JAYA, SELANGOR",
+            "taxprice": "47500 SUBANG JAYA, SELANGOR",
+            "serviceprice": "47500 SUBANG JAYA, SELANGOR",
+            "taxprice": "47500 SUBANG JAYA, SELANGOR",
+            "serviceprice": "47500 SUBANG JAYA, SELANGOR",
+            "serviceprice": "47500 SUBANG JAYA, SELANGOR",
+            "serviceprice": "47500 SUBANG JAYA, SELANGOR",
+            "serviceprice": "47500 SUBANG JAYA, SELANGOR",
+            "serviceprice": "47500 SUBANG JAYA, SELANGOR",
+            "serviceprice": "47500 SUBANG JAYA, SELANGOR",
+            "serviceprice": "47500 SUBANG JAYA, SELANGOR",
+            "serviceprice": "47500 SUBANG JAYA, SELANGOR",
+            "serviceprice": "47500 SUBANG JAYA, SELANGOR",
+            "serviceprice": "47500 SUBANG JAYA, SELANGOR"
+        },
+        {
+            "company": "JALAN SS 15/4B, 4 & 6",
+            "unitprice": "JALAN SS 15/4B, 4 & 6",
+            "price": "47500 SUBANG JAYA, SELANGOR",
+            "taxprice": "47500 SUBANG JAYA, SELANGOR",
+            "serviceprice": "47500 SUBANG JAYA, SELANGOR",
+            "taxprice": "47500 SUBANG JAYA, SELANGOR",
+            "serviceprice": "47500 SUBANG JAYA, SELANGOR",
+            "serviceprice": "47500 SUBANG JAYA, SELANGOR",
+            "serviceprice": "47500 SUBANG JAYA, SELANGOR"
+        },
+        {
+            "company": "JALAN SS 15/4B, 4 & 6",
+            "unitprice": "JALAN SS 15/4B, 4 & 6",
+            "price": "47500 SUBANG JAYA, SELANGOR",
+            "taxprice": "47500 SUBANG JAYA, SELANGOR",
+            "serviceprice": "47500 SUBANG JAYA, SELANGOR",
+            "taxprice": "47500 SUBANG JAYA, SELANGOR",
+            "serviceprice": "47500 SUBANG JAYA, SELANGOR",
+            "serviceprice": "47500 SUBANG JAYA, SELANGOR"
+        },
+        {
+            "company": "JALAN SS 15/4B, 4 & 6",
+            "unitprice": "JALAN SS 15/4B, 4 & 6",
+            "price": "47500 SUBANG JAYA, SELANGOR",
+            "taxprice": "47500 SUBANG JAYA, SELANGOR",
+            "serviceprice": "47500 SUBANG JAYA, SELANGOR",
+            "taxprice": "47500 SUBANG JAYA, SELANGOR",
+            "serviceprice": "47500 SUBANG JAYA, SELANG

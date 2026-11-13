@@ -1,0 +1,23 @@
+ {
+    "company": "PASARAYA BORONG PINTAR SDN BHD",
+    "date": "01/01/2018",
+    "price": "500ML",
+    "WALK": "1.70",
+    "total": {
+        "total_price": "1.00",
+        "tax_price": "1.70",
+        "tax_amount": "0.00",
+        "service_price": "0.00",
+        "service_charge": "0.00",
+        "service_price_amount": "0.00",
+        "service_price_amount_amount": "0.00",
+        "service_price_amount_amount_amount": "0.00",
+        "service_price_amount_amount_amount_amount": "0.00",
+        "service_price_amount_amount_amount_amount_amount": "0.00",
+        "service_price_amount_amount_amount_amount_amount_amount": "0.00",
+        "service_price_amount_amount_amount_amount_amount_amount_amount": "0.00",
+        "service_price_amount_amount_amount_amount_amount_amount_amount_amount": "0.00",
+        "service_price_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount": "0.00",
+        "service_price_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount": "0.00",
+        "service_price_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount": "0.00",
+        "service_price_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_amount_

@@ -1,0 +1,46 @@
+ {
+    "company": "TANAM SRI DENGHILK, JALAN AIR HITAM",
+    "date": "13-06-2018",
+    "address": [
+        {
+            "company_name": "ONE THREE SEAFOOD RESTAURANT SDN BHD",
+            "land_use_type": "SINGLE",
+            "tax_price": "1120908-M",
+            "tax_price_number": "1120908-M",
+            "service_charge": "0",
+            "service_charge_price": "0"
+        },
+        {
+            "company_name": "TANAM SRI DENGHILK, JALAN AIR HITAM",
+            "land_use_type": "SINGLE",
+            "tax_price": "1120908-M",
+            "tax_price_number": "1120908-M",
+            "service_charge": "0",
+            "service_charge_price": "0"
+        },
+        {
+            "company_name": "RICE W SEAFOOD / MEAT ITEM SINGLE",
+            "land_use_type": "SINGLE",
+            "tax_price": "5.00",
+            "tax_price_number": "1",
+            "service_charge": "5.00"
+        },
+        {
+            "company_name": "Noodle Item Single",
+            "land_use_type": "SINGLE",
+            "tax_price": "15.00",
+            "tax_price_number": "1",
+            "service_charge": "15.00"
+        }
+    ],
+    "total_price": {
+        "total_price_number": "35.00",
+        "tax_price": "0.00",
+        "service_price": "35.00"
+    },
+    "total_total_price": {
+        "total_price_number": "35.00",
+        "tax_price": "0",
+        "service_price": "35.00"
+    }
+}

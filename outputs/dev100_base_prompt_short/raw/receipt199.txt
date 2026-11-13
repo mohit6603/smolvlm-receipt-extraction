@@ -1,0 +1,18 @@
+ {
+    "company": "MR. D. I.Y. (M) SON BHD",
+    "date": "1981-A & 1981-B",
+    "address": [
+        "43300 SERI KEMBANGAN, SELANGOR",
+        "(GST ID No : :00306020352)",
+        "(I0I PUCHONG) - TAX INVOICE- -",
+        "9034915",
+        "BELT 5202-3*-#S"
+    ],
+    "student_socks_cnt": "3PCS BK",
+    "student_socks_cnt_1": "1X",
+    "student_socks_cnt_2": "9.50",
+    "student_socks_cnt_3": "9.50",
+    "student_socks_cnt_4": "9.50",
+    "student_socks_cnt_5": "9.50",
+    "student_socks_cnt_6": "9.50"
+}

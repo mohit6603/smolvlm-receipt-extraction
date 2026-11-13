@@ -1,0 +1,41 @@
+ {
+    "company": "FUYI MINI MARKET",
+    "date": "03-3279 1851",
+    "address": [
+        "JOK",
+        "45600 BESTARI Jaya",
+        "KUALA SELANGOR",
+        "03-3279 1851",
+        "GST No: 001601310720"
+    ],
+    "tax_number": "1CRO0576494",
+    "line_items": [
+        "TN: 1CP0576494",
+        "COUNTER 1",
+        "CASHER: HOCK",
+        "QTY DOM",
+        "U.P. 013 SUMMER CUP 48X230ML",
+        "013 SUMMER CUP 48X230ML"
+    ],
+    "total_price": "1.00",
+    "cashprice": [
+        "50.00",
+        "41.00",
+        "8.49"
+    ],
+    "service_charge": [
+        "50.00",
+        "41.00",
+        "8.49"
+    ],
+    "total_price": "9.00",
+    "tax_price": [
+        "0.51",
+        "0.51"
+    ],
+    "service_charge": [
+        "0.51",
+        "0.51"
+    ],
+    "total_price": "9.00"
+}

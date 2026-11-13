@@ -1,0 +1,36 @@
+ {
+    "company": "UNIKHAKKA INTERNATIONAL SDN BHD",
+    "date": "24 May 2018 18:29",
+    "address": [
+        {
+            "line_1": "Jalan Tampo",
+            "line_2": "Kawasan Perindustrian",
+            "line_3": "86738-88U",
+            "line_4": "1290000025",
+            "line_5": "100000025-1 Meat + 2 Veggie"
+        },
+        {
+            "line_1": "SR 100",
+            "line_2": "SR 1000001070-Imported Veggies",
+            "line_3": "SR 10000010049-Add Vegetable (X)",
+            "line_4": "0.80",
+            "line_5": "0.80"
+        },
+        {
+            "line_1": "CASH",
+            "line_2": "@0.00",
+            "line_3": "0.00"
+        },
+        {
+            "line_1": "QST",
+            "line_2": "@0.00",
+            "line_3": "0.48"
+        }
+    ],
+    "total_amount": {
+        "total_amount": "8.40",
+        "tax_amount": "@0.00",
+        "service_charge": "@0.00"
+    },
+    "service_charge_amount": "0.48"
+}

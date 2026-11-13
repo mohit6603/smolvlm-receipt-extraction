@@ -1,0 +1,138 @@
+ {
+    "company": "MAKASSAR FRESH MARKET SELLED BHD",
+    "date": "03/08/2017",
+    "total_supplies": {
+        "total_supplies": [
+            {
+                "company": "DELICIA/B/SCOTCH",
+                "price": "7.72"
+            },
+            {
+                "company": "CR"
+            },
+            {
+                "company": "BUN/SBILIS",
+                "price": "0.84"
+            },
+            {
+                "company": "BUN/SBILIS",
+                "price": "0.84"
+            },
+            {
+                "company": "KAYA/PANDU",
+                "price": "2.40"
+            },
+            {
+                "company": "KAYA/PANDU",
+                "price": "2.40"
+            },
+            {
+                "company": "KAYA/PANDU",
+                "price": "2.40"
+            },
+            {
+                "company": "KAYA/PANDU",
+                "price": "2.40"
+            },
+            {
+                "company": "KAYA/PANDU",
+                "price": "2.40"
+            },
+            {
+                "company": "KAYA/PANDU",
+                "price": "2.40"
+            },
+            {
+                "company": "KAYA/PANDU",
+                "price": "2.40"
+            },
+            {
+                "company": "KAYA/PANDU",
+                "price": "2.40"
+            },
+            {
+                "company": "KAYA/PANDU",
+                "price": "2.40"
+            },
+            {
+                "company": "KAYA/PANDU",
+                "price": "2.40"
+            },
+            {
+                "company": "KAYA/PANDU",
+                "price": "2.40"
+            },
+            {
+                "company": "KAYA/PANDU",
+                "price": "2.40"
+            },
+            {
+                "company": "KAYA/PANDU",
+                "price": "2.40"
+            },
+            {
+                "company": "KAYA/PANDU",
+                "price": "2.40"
+            },
+            {
+                "company": "KAYA/PANDU",
+                "price": "2.40"
+            },
+            {
+                "company": "KAYA/PANDU",
+                "price": "2.40"
+            },
+            {
+                "company": "KAYA/PANDU",
+                "price": "2.40"
+            },
+            {
+                "company": "KAYA/PANDU",
+                "price": "2.40"
+            },
+            {
+                "company": "KAYA/PANDU",
+                "price": "2.40"
+            },
+            {
+                "company": "KAYA/PANDU",
+                "price": "2.40"
+            },
+            {
+                "company": "KAYA/PANDU",
+                "price": "2.40"
+            },
+            {
+                "company": "KAYA/PANDU",
+                "price": "2.40"
+            },
+            {
+                "company": "KAYA/PANDU",
+                "price": "2.40"
+            },
+            {
+                "company": "KAYA/PANDU",
+                "price": "2.40"
+            },
+            {
+                "company": "KAYA/PANDU",
+                "price": "2.40"
+            },
+            {
+                "company": "KAYA/PANDU",
+                "price": "2.40"
+            },
+            {
+                "company": "KAYA/PANDU",
+                "price": "2.40"
+            },
+            {
+                "company": "KAYA/PANDU",
+                "price": "2.40"
+            },
+            {
+                "company": "KAYA/PANDU",
+                "price": "2.40"
+            },
+            {
+                "

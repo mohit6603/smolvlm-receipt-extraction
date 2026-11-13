@@ -1,0 +1,32 @@
+ {
+    "company": "Anka Intertrade Marketing Sdn Bind (52443-X)",
+    "date": "150B, Jalan TUDM, Kg Baru Subang",
+    "address": [
+        "150B, Jalan TUDM, Kg Baru Subang",
+        "40150 Shah Alam, Sulat Selangor Daru! Ehsan, Malaysia",
+        "+603) 7845 3058",
+        "fax": (+603) 7843 0500",
+        "phone": "(+603) 7845 3058"
+    ],
+    "service_charge": {
+        "service_charge_price": "11.90*2",
+        "service_charge_price_tax": "23.80",
+        "service_charge_price_tax_tax": "23.80"
+    },
+    "total_saving": {
+        "total_saving_price": "0.00",
+        "cash_price": "50.80",
+        "changeprice": "27.00",
+        "changeprice_tax": "27.00"
+    },
+    "items_sold": {
+        "items_sold_price": "1",
+        "items_sold_price_tax": "23.80",
+        "items_sold_price_tax_tax_price": "23.80"
+    },
+    "total_savings": {
+        "total_savings_price": "0.00",
+        "cash_price": "50.80",
+        "changeprice": "27.00"
+    }
+}

@@ -1,0 +1,11 @@
+ {
+    "company": "M. D. I. Y. (Kuchai) SDN BHD",
+    "date": "1851-A",
+    "district": "KURASAN PERINDUSTRIAN BALAKONG",
+    "province": "KAWASAN PEREIRA",
+    "city": "KEMBANGANG",
+    "landline": "43300 SERI KEMBANGANG",
+    "mobile": "000473792512",
+    "tax_number": "000473792512",
+    "service_charge": "GST ID No : 000473792512"
+}

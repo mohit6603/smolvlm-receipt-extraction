@@ -1,0 +1,98 @@
+ {
+    "company": "Gardenia Bakeries (KK) SDN BHD",
+    "date": "04/08/2017",
+    "tax_number": "00381399040",
+    "address": [
+        "Lot 3, Jalandur 23/1",
+        "40300 Shah Alam, Selangor",
+        "55423228",
+        "Fax:03-55423213",
+        "GST: ID:000381399040"
+    ],
+    "phone": [
+        "03-55423228",
+        "03-55423213",
+        "55423213",
+        "GST: ID:000381399040"
+    ],
+    "cash_invoice": {
+        "cash_invoice_no": "7824f715",
+        "cash_invoice_date": "04/08/2017",
+        "cash_invoice_ref": "VE0514",
+        "cash_invoice_total": [
+            "0.00",
+            "24/08/2017",
+            "11:33"
+        ],
+        "cash_invoice_total_price": [
+            "22.99",
+            "22.99"
+        ],
+        "cash_invoice_total_discount_price": [
+            "7.44",
+            "8.40"
+        ],
+        "cash_invoice_total_service_charge": [
+            "15.84",
+            "15.84"
+        ],
+        "cash_invoice_total_service_discount_price": [
+            "8.40",
+            "8.40"
+        ],
+        "cash_invoice_total_service_service_price": [
+            "16.79",
+            "16.79"
+        ],
+        "cash_invoice_total_service_service_price": [
+            "22.99",
+            "22.99"
+        ],
+        "cash_invoice_total_service_service_service_price": [
+            "22.99",
+            "22.99"
+        ],
+        "cash_invoice_total_service_service_service_price": [
+            "22.99",
+            "22.99"
+        ],
+        "cash_invoice_total_service_service_service_price": [
+            "22.99",
+            "22.99"
+        ],
+        "cash_invoice_total_service_service_service_price": [
+            "22.99",
+            "22.99"
+        ],
+        "cash_invoice_total_service_service_service_price": [
+            "22.99",
+            "22.99"
+        ],
+        "cash_invoice_total_service_service_service_price": [
+            "22.99",
+            "22.99"
+        ],
+        "cash_invoice_total_service_service_service_price": [
+            "22.99",
+            "22.99"
+        ],
+        "cash_invoice_total_service_service_service_price": [
+            "22.99",
+            "22.99"
+        ],
+        "cash_invoice_total_service_service_service_price": [
+            "22.99",
+            "22.99"
+        ],
+        "cash_invoice_total_service_service_service_price": [
+            "22.99",
+            "22.99"
+        ],
+        "cash_invoice_total_service_service_service_price": [
+            "22.99",
+            "22.99"
+        ],
+        "cash_invoice_total_service_service_service_price": [
+            "22.99",
+            "22.99"
+       

@@ -1,0 +1,95 @@
+ {
+    "company": "Gerbang Alaf Restaurants Sdn Bhd",
+    "date": "AOS 11/5",
+    "address": [
+        "65351-M",
+        "L-1",
+        "(65351-M)"
+    ],
+    "service_charge": [
+        "0.00",
+        "0.00"
+    ],
+    "tax_number": "0005466046",
+    "line_items": [
+        "0005466046",
+        "SGST ID No: 0005466046"
+    ],
+    "service_charge_total": [
+        "0.00",
+        "0.00"
+    ],
+    "service_charge_service_charge": [
+        "0.00",
+        "0.00"
+    ],
+    "service_charge_service_service_charge_tax_amount": [
+        "0.00",
+        "0.00"
+    ],
+    "service_charge_service_service_service_service_tax_amount": [
+        "0.00",
+        "0.00"
+    ],
+    "service_charge_service_service_service_service_service_tax_amount": [
+        "0.00",
+        "0.00"
+    ],
+    "service_charge_service_service_service_service_service_service_tax_amount": [
+        "0.00",
+        "0.00"
+    ],
+    "service_charge_service_service_service_service_service_service_service_tax_amount": [
+        "0.00",
+        "0.00"
+    ],
+    "service_charge_service_service_service_service_service_service_service_service_tax_amount": [
+        "0.00",
+        "0.00"
+    ],
+    "service_charge_service_service_service_service_service_service_service_service_tax_amount": [
+        "0.00",
+        "0.00"
+    ],
+    "service_charge_service_service_service_service_service_service_service_service_tax_amount": [
+        "0.00",
+        "0.00"
+    ],
+    "service_charge_service_service_service_service_service_service_service_service_tax_amount": [
+        "0.00",
+        "0.00"
+    ],
+    "service_charge_service_service_service_service_service_service_service_service_tax_amount": [
+        "0.00",
+        "0.00"
+    ],
+    "service_charge_service_service_service_service_service_service_service_service_tax_amount": [
+        "0.00",
+        "0.00"
+    ],
+    "service_charge_service_service_service_service_service_service_service_service_tax_amount": [
+        "0.00",
+        "0.00"
+    ],
+    "service_charge_service_service_service_service_service_service_service_service_tax_amount": [
+        "0.00",
+        "0.00"
+    ],
+    "service_charge_service_service_service_service_service_service_service_service_tax_amount": [
+        "0.00",
+        "0.00"
+    ],
+    "service_charge_service_service_service_service_service_service_service_service_tax_amount": [
+        "0.00",
+        "0.00"
+    ],
+    "service_charge_service_service_service_service_service_service_service_service_tax_amount": [
+        "0.00",
+        "0.00"
+    ],
+    "service_charge_service_service_service_service_service_service_service_service_tax_amount": [
+        "0.00",
+        "0.00"
+    ],
+    "service_charge_service_service_service_service_service_service_service_service_tax_amount": [
+        "0.00

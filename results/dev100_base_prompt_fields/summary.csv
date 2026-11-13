@@ -1,0 +1,17 @@
+metric,value
+receipts,100
+valid_json_pct,2.00
+schema_ok_pct,0.00
+"overall_accuracy_pct (7 scalar fields, spaces and punctuation ignored)",0.29
+macro_exact_accuracy_pct (7 scalar fields),0.29
+"macro_fuzzy_accuracy_pct (7 scalar fields, text >= 95% similar)",0.29
+receipts_all_fields_correct_pct,0.00
+avg_wrong_fields_per_receipt,7.98
+line_items_precision_pct,0.00
+line_items_recall_pct,0.00
+line_items_f1_pct,0.00
+line_items_receipt_exact_pct,0.00
+matched_item_description_accuracy_pct,0.00
+matched_item_quantity_accuracy_pct,0.00
+matched_item_unit_price_accuracy_pct,0.00
+matched_item_amount_accuracy_pct,0.00

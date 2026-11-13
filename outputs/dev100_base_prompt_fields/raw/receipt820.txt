@@ -1,0 +1,141 @@
+ {
+    "company": {
+        "company_name": "MAKASSAR FRESH MARKET SELLING BHD",
+        "date": "29/08/2017",
+        "total_supplies": [
+            {
+                "description": "U.P. White",
+                "price": "1.13"
+            },
+            {
+                "description": "O.C. White",
+                "price": "1.21"
+            },
+            {
+                "description": "O.C. Jumbo",
+                "price": "2.97"
+            },
+            {
+                "description": "O.C. Jumbo",
+                "price": "2.97"
+            },
+            {
+                "description": "O.C. Jumbo",
+                "price": "2.97"
+            },
+            {
+                "description": "O.C. Jumbo",
+                "price": "2.97"
+            },
+            {
+                "description": "O.C. Jumbo",
+                "price": "2.97"
+            },
+            {
+                "description": "O.C. Jumbo",
+                "price": "2.97"
+            },
+            {
+                "description": "O.C. Jumbo",
+                "price": "2.97"
+            },
+            {
+                "description": "O.C. Jumbo",
+                "price": "2.97"
+            },
+            {
+                "description": "O.C. Jumbo",
+                "price": "2.97"
+            },
+            {
+                "description": "O.C. Jumbo",
+                "price": "2.97"
+            },
+            {
+                "description": "O.C. Jumbo",
+                "price": "2.97"
+            },
+            {
+                "description": "O.C. Jumbo",
+                "price": "2.97"
+            },
+            {
+                "description": "O.C. Jumbo",
+                "price": "2.97"
+            },
+            {
+                "description": "O.C. Jumbo",
+                "price": "2.97"
+            },
+            {
+                "description": "O.C. Jumbo",
+                "price": "2.97"
+            },
+            {
+                "description": "O.C. Jumbo",
+                "price": "2.97"
+            },
+            {
+                "description": "O.C. Jumbo",
+                "price": "2.97"
+            },
+            {
+                "description": "O.C. Jumbo",
+                "price": "2.97"
+            },
+            {
+                "description": "O.C. Jumbo",
+                "price": "2.97"
+            },
+            {
+                "description": "O.C. Jumbo",
+                "price": "2.97"
+            },
+            {
+                "description": "O.C. Jumbo",
+                "price": "2.97"
+            },
+            {
+                "description": "O.C. Jumbo",
+                "price": "2.97"
+            },
+            {
+                "description": "O.C. Jumbo",
+                "price": "2.97"
+            },
+            {
+                "description": "O.C. Jumbo",
+                "price": "2.97"
+            },
+            {
+                "description": "O.C. Jumbo",
+                "price": "2.97"
+            },
+            {
+                "description": "O.C. Jumbo",
+                "price": "2.97"
+            },
+            {
+                "description": "O.C. Jumbo",
+                "price": "2.97"
+            },
+            {
+                "description": "O.C. Jumbo",
+                "price": "2.97"
+            },
+            {
+                "description": "O.C. Jumbo",
+                "price": "2.97"
+            },
+            {
+                "description": "O.C. Jumbo",
+                "price": "2.97"
+            },
+            {
+                "description": "O.C. Jumbo",
+                "price": "2.97"
+            },
+            {
+                "description": "O.C. Jumbo",
+                "price": "2.97"
+           

@@ -1,0 +1,36 @@
+ {
+    "company": "YONG CEN ENTERPRISE",
+    "date": "06/01/2018",
+    "address": [
+        "9 JALAN SUBANG JASA 3",
+        "40150 SHAH ALAM, SELANGOR",
+        "012-9719498",
+        "GST NO: 001147981824"
+    ],
+    "cashprice": {
+        "cashprice_number": "CS00668595",
+        "cashprice_date": "06/01/2018",
+        "discountprice": "0.00",
+        "discountprice_time": "10:47:00"
+    },
+    "receipt_price": {
+        "receipt_price_number": "CS00668595",
+        "receipt_price_date": "06/01/2018",
+        "receipt_price_time": "10:47:00"
+    },
+    "salesperson_service_time": "10:47:00",
+    "salesperson_contact": {
+        "salesperson_contact_name": "CHAMPIONS MUSHROOMS 425G(2.5833X)",
+        "salesperson_contact_email": "s.championsongs@gmail.com",
+        "salesperson_contact_phone": "s.championsongs@gmail.com"
+    },
+    "total_quantity": "24",
+    "total_discountprice": "0.00",
+    "total_service_charge": "65.70",
+    "total_cashprice": {
+        "cashprice_number": "65.70",
+        "cashprice_date": "06/01/2018",
+        "cashprice_time": "10:47:00"
+    },
+    "total_changeprice": "0.00"
+}

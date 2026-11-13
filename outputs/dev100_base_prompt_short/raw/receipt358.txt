@@ -1,0 +1,13 @@
+ {
+    "company": "Gardenia Bakeries (KL) SDN BHD",
+    "date": "4/10/2017",
+    "address": [
+        "3 Jalan Pelabur 23/1",
+        "4030 Shah Alam, Selangor"
+    ],
+    "tax_number": "03-55423228",
+    "fax": "03-55423213",
+    "district": "Jalan Pelabur 23/1",
+    "district_code": "GST ID: 0000381399040",
+    "district_code_number": "00381399040"
+}

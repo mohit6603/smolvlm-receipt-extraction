@@ -1,0 +1,28 @@
+ {
+    "company": "KUCHAI SDN BHD",
+    "date": "1851-A & 1851-B, JALAN KPB 6",
+    "address": [
+        "M. D.I.Y. (Kuchai) SDN BHD",
+        "LOT 1851-A & 1851-B, JALAN KPB 6",
+        "KAWASAN PERINOUSTRIAN BALAKONG, SERI KEMBANGAN, SELANGOR (GST ID No: :000473792512)",
+        "(GST ID No: :000473792512) (SG WANG)"
+    ],
+    "service_dishes": [
+        "SPONEES DISHS 6103#",
+        "UH14-21-32",
+        "12/120",
+        "9068739",
+        "1 x 3.30"
+    ],
+    "cash": [
+        "CASH",
+        "RM 3.30"
+    ],
+    "tax": [
+        "GST @6% included in total",
+        "RM 0.19"
+    ],
+    "operator": {
+        "operator_ch": "JIVAN"
+    }
+}

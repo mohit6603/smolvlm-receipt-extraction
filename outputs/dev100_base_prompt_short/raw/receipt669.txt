@@ -1,0 +1,44 @@
+ {
+    "company": "TANA PERINDUSTRIAN BUKIT SERDANG",
+    "date": "07/12/2017",
+    "address": [
+        {
+            "nm": "JALAN PERS",
+            "city": "TAMAN PERINDUSTRIAN BUKIT SERDANG",
+            "state": "KEMBANGANG"
+        },
+        {
+            "nm": "SELONG SING",
+            "city": "SELONG SING",
+            "state": "SINGANG"
+        }
+    ],
+    "tax_number": "00163156224",
+    "service_price": "10.00",
+    "service_price_price": "10.00",
+    "service_price_price_price": "10.00",
+    "service_price_price_price_price": "10.00",
+    "service_price_price_price_price_price": "10.00",
+    "service_price_price_price_price_price_price": "10.00",
+    "service_price_price_price_price_price_price_price": "10.00",
+    "service_price_price_price_price_price_price_price_price": "10.00",
+    "service_price_price_price_price_price_price_price_price_price": "10.00",
+    "service_price_price_price_price_price_price_price_price_price_price": "10.00",
+    "service_price_price_price_price_price_price_price_price_price_price_price": "10.00",
+    "service_price_price_price_price_price_price_price_price_price_price_price": "10.00",
+    "service_price_price_price_price_price_price_price_price_price_price_price": "10.00",
+    "service_price_price_price_price_price_price_price_price_price_price_price": "10.00",
+    "service_price_price_price_price_price_price_price_price_price_price_price": "10.00",
+    "service_price_price_price_price_price_price_price_price_price_price_price": "10.00",
+    "service_price_price_price_price_price_price_price_price_price_price_price": "10.00",
+    "service_price_price_price_price_price_price_price_price_price_price_price": "10.00",
+    "service_price_price_price_price_price_price_price_price_price_price_price": "10.00",
+    "service_price_price_price_price_price_price_price_price_price_price_price": "10.00",
+    "service_price_price_price_price_price_price_price_price_price_price_price": "10.00",
+    "service_price_price_price_price_price_price_price_price_price_price_price": "10.00",
+    "service_price_price_price_price_price_price_price_price_price_price_price": "10.00",
+    "service_price_price_price_price_price_price_price_price_price_price_price": "10.00",
+    "service_price_price_price_price_price_price_price_price_price_price_price": "10.00",
+    "service_price_price_price_price_price_price_price_price_price_price_price": "10.00",
+    "service_price_price_price_price_price_price_price_price_price_price_price": "10.00",
+    "service_price_price_

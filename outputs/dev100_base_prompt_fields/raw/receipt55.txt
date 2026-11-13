@@ -1,0 +1,97 @@
+ {
+    "company": {
+        "company_name": "SINGH BANDAR",
+        "date": "21 Mar 2018",
+        "address": [
+            {
+                "line_items": [
+                    {
+                        "description": "100000000121-",
+                        "price": "1.00",
+                        "tax_price": "1.00",
+                        "service_price": "1.00",
+                        "tax_price": "1.00"
+                    },
+                    {
+                        "description": "100000000121-",
+                        "price": "1.00",
+                        "tax_price": "1.00",
+                        "service_price": "1.00",
+                        "tax_price": "1.00"
+                    },
+                    {
+                        "description": "100000000121-",
+                        "price": "1.00",
+                        "tax_price": "1.00",
+                        "service_price": "1.00",
+                        "tax_price": "1.00"
+                    },
+                    {
+                        "description": "100000000121-",
+                        "price": "1.00",
+                        "tax_price": "1.00",
+                        "service_price": "1.00",
+                        "tax_price": "1.00"
+                    },
+                    {
+                        "description": "100000000121-",
+                        "price": "1.00",
+                        "tax_price": "1.00",
+                        "service_price": "1.00",
+                        "tax_price": "1.00"
+                    },
+                    {
+                        "description": "100000000121-",
+                        "price": "1.00",
+                        "tax_price": "1.00",
+                        "service_price": "1.00",
+                        "tax_price": "1.00"
+                    },
+                    {
+                        "description": "100000000121-",
+                        "price": "1.00",
+                        "tax_price": "1.00",
+                        "service_price": "1.00",
+                        "tax_price": "1.00"
+                    },
+                    {
+                        "description": "100000000121-",
+                        "price": "1.00",
+                        "tax_price": "1.00",
+                        "service_price": "1.00",
+                        "tax_price": "1.00"
+                    },
+                    {
+                        "description": "100000000121-",
+                        "price": "1.00",
+                        "tax_price": "1.00",
+                        "service_price": "1.00",
+                        "tax_price": "1.00"
+                    },
+                    {
+                        "description": "100000000121-",
+                        "price": "1.00",
+                        "tax_price": "1.00",
+                        "service_price": "1.00",
+                        "tax_price": "1.00"
+                    },
+                    {
+                        "description": "100000000121-",
+                        "price": "1.00",
+                        "tax_price": "1.00",
+                        "service_price": "1.00",
+                        "tax_price": "1.00"
+                    },
+                    {
+                        "description": "100000000121-",
+                        "price": "1.00",
+                        "tax_price": "1.00",
+                        "service_price": "1.00",
+                        "tax_price": "1.00"
+                    },
+                    {
+                        "description": "100000000121-",
+                        "price": "1.00",
+                        "tax_price": "1.00",
+                        "service_price": "1.00",
+                        "tax

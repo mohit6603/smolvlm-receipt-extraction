@@ -1,0 +1,61 @@
+ {
+    "company": "SINNATHAMBY HOLDINGS",
+    "date": "06/02/2018",
+    "district": "39100 BRINCHANG",
+    "province": "CAMERON HIGHLAND",
+    "city": "PAHANG",
+    "district": "GST Reg.:00210876032",
+    "province": "HAVENNA",
+    "state": "SINNATHAMBY"
+}
+
+{
+    "document": {
+        "document_id": "T03-18/199913",
+        "document_no": "T03-18/199913",
+        "document_date": "06/02/2018",
+        "document_num": "T03-18/199913",
+        "document_price": "10.00",
+        "discount_tax_price": "AMC R",
+        "discount_price_tax_price": "AMC R",
+        "price": "13.50",
+        "price_tax_price": "13.50",
+        "price_tax_price_tax_price": "13.50",
+        "discount_price_price": "AMC R",
+        "discount_price_price_tax_price": "AMC R",
+        "price_tax_price": "0.00",
+        "service_charge": "12.74"
+    },
+    "items_in_order": [
+        {
+            "item_no": "T03-18/199913",
+            "price": "10.00",
+            "discount_price": "AMC R",
+            "discount_price_tax_price": "AMC R",
+            "price_tax_price": "13.50",
+            "price_tax_price_tax_price": "13.50",
+            "service_charge": "12.74"
+        },
+        {
+            "item_no": "GST_SUMMARY",
+            "price": "12.74",
+            "discount_price": "AMC R",
+            "discount_price_tax_price": "AMC R",
+            "price_tax_price": "13.50",
+            "price_tax_price_tax_price": "13.50",
+            "service_charge": "12.74"
+        },
+        {
+            "item_no": "SR@6%",
+            "price": "12.74",
+            "service_charge": "12.74"
+        }
+    ],
+    "total_price": {
+        "total_price_price": "13.50",
+        "tax_price_price": "13.50",
+        "tax_price_price_tax_price": "13.50",
+        "service_charge": "12.74",
+        "service_charge_price": "12.74"
+    }
+}

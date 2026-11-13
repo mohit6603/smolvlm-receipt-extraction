@@ -1,0 +1,36 @@
+ {
+    "company": "AEON CO. (M)",
+    "date": "MON-SUN: 1000 HRS - 2200 HRS",
+    "address": [
+        {
+            "nm": "3RD FLR, AEON TAMAN MALURI SC",
+            "line_1": "JLN JEJAKA",
+            "nm": "TAAMAN MALURI",
+            "city": "CHERAS, 55100 KULA LUMPUR",
+            "gst_id": "002017394688",
+            "gst_id": "002017394688",
+            "price": "5.90"
+        },
+        {
+            "nm": "SHOPPING HOURS",
+            "unitprice": "MON-SUN: 1000 HRS - 2200 HRS",
+            "price": "2200 HRS"
+        },
+        {
+            "nm": "STERILE FILTRATE",
+            "price": "5.90"
+        }
+    ],
+    "sub_total": {
+        "subtotal_price": "5.90",
+        "total_price": "5.57",
+        "service_price": "0.33",
+        "tax_price": "0.33"
+    },
+    "total": {
+        "total_price": "5132 002 0023885",
+        "cashprice": "10.00",
+        "changeprice": "4.10",
+        "changeprice_amount": "4.10"
+    }
+}

@@ -1,0 +1,20 @@
+ {
+    "company": "SLF CASH & CARRY",
+    "date": "03/02/2018",
+    "docNo": "CS00241999",
+    "cashier": "WON",
+    "service": {
+        "price": "0.00",
+        "discount": "0.00",
+        "service_charge": "0.00",
+        "tax": "1.20",
+        "total_price": "20.00",
+        "total_price_discount": "0.00",
+        "total_price_tax": "1.20",
+        "total_price_service": "20.00",
+        "service_price": "6.00",
+        "service_price_tax": "1.20",
+        "service_price_service_charge": "0.00",
+        "service_price_service_charge_tax": "0.00",
+        "service_price_service_charge_service_price_tax": "0.00",
+        "service_price_service_price_service_price_tax_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_

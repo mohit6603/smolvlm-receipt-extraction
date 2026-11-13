@@ -1,0 +1,14 @@
+ {
+    "company": "UNIKAHA KAKKA INTERNATIONAL SDN BHD",
+    "date": "18 Jun 2018",
+    "address": "Tampotam 81200 Johor Bahru, Johor",
+    "tax_number": "01800016102701501",
+    "line_items": [
+        "SR 100100000170",
+        "SR 1001000001701000",
+        "RM6.69"
+    ],
+    "total": "RM1.50",
+    "tax_amount": "RM1.80",
+    "service_charge": "RM0.00"
+}

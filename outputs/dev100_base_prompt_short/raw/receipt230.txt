@@ -1,0 +1,47 @@
+ {
+    "company": "MR. D.I.Y (KUCHAI) Sdn BHD",
+    "date": "15-03-13",
+    "address": [
+        "LOT 1851-A & 1851-6",
+        "JAPE DISPENSER SETJE61",
+        "908739603",
+        "WA63",
+        "554618979603"
+    ],
+    "tax_price": [
+        "9.50",
+        "9.50",
+        "9.50",
+        "9.50"
+    ],
+    "service_charge": [
+        "1.99",
+        "2.99",
+        "2.99",
+        "2.99"
+    ],
+    "total_price": {
+        "total_price": "9.50",
+        "tax_price": [
+            "9.50",
+            "9.50"
+        ],
+        "service_price": "9.50",
+        "tax_price": [
+            "9.50",
+            "9.50"
+        ],
+        "service_price_tax_price": "9.50",
+        "service_price_tax_price": "9.50"
+    },
+    "total_price": {
+        "total_price": "9.50",
+        "service_price_price": "9.50",
+        "tax_price": [
+            "9.50",
+            "9.50"
+        ],
+        "service_price_tax_price": "9.50",
+        "service_price_tax_price": "9.50"
+    }
+}

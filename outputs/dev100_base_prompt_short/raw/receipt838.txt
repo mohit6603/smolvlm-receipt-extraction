@@ -1,0 +1,73 @@
+ {
+    "company": "Gardenia Bakeries (KL) SDN BHD",
+    "date": "09/09/2017",
+    "address": [
+        "403030 Shah Alam, Selangor",
+        "55423228",
+        "Fax: 03-55423213",
+        "GST ID: 000381399040"
+    ],
+    "cash_invoice": {
+        "cash_invoice_no": "7926F710",
+        "cash_invoice_price": "12.20",
+        "cash_invoice_price_amount": "18.34",
+        "cash_invoice_price_discount_price": "10.80",
+        "cash_invoice_price_tax_price": "33.60",
+        "cash_invoice_price_service_charge": "2.02",
+        "cash_invoice_price_service_charge_tax_price": "2.02"
+    },
+    "total_supplies": [
+        {
+            "description": "U.P. White 1.36 2.16 2.00 2.00 0.00",
+            "price": "12.20"
+        },
+        {
+            "description": "O.C. White 1.36 2.16 2.00 2.00 0.00",
+            "price": "12.78"
+        },
+        {
+            "description": "O.C. Jumbo 2.97 2.97 2.00 2.00 0.00",
+            "price": "2.97"
+        },
+        {
+            "description": "O.C. Jumbo 2.97 2.97 2.00 2.00 0.00",
+            "price": "2.97"
+        },
+        {
+            "description": "CR-VANLA"
+        },
+        {
+            "description": "CR-CORN 0.72 0.72 0.72 0.72 0.00",
+            "price": "10.80"
+        },
+        {
+            "description": "KAYA-PANDON 2.40 5 5 5 5 5 12.00",
+            "price": "12.00"
+        }
+    ],
+    "total_supplies": [
+        {
+            "total_supplies": [
+                {
+                    "description": "GST: 33.60"
+                },
+                {
+                    "description": "GST: 2.02"
+                }
+            ]
+        },
+        {
+            "total_supplies": [
+                {
+                    "description": "GST: 35.62"
+                },
+                {
+                    "description": "GST: 18.34"
+                }
+            ]
+        }
+    ],
+    "total_payable": {
+        "total_payable_price": "53.96"
+    }
+}

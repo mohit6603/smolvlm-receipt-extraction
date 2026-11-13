@@ -1,0 +1,93 @@
+ {
+    "company": {
+        "company_name": "ENW Hardware Centre (M) Sdn. Bhd.",
+        "date": "14/04/2018",
+        "tax_invoice": [
+            {
+                "phone": "03-7832 6929",
+                "service_price": "0012-659 9829",
+                "tax_price": "012-659 9829"
+            },
+            {
+                "phone": "03-7832 6929",
+                "service_price": "012-659 9829"
+            },
+            {
+                "phone": "001065",
+                "service_price": "2.50",
+                "tax_price": "012-659 9829"
+            },
+            {
+                "phone": "001741",
+                "service_price": "21.00",
+                "tax_price": "012-659 9829"
+            },
+            {
+                "phone": "001741",
+                "service_price": "21.00",
+                "tax_price": "012-659 9829"
+            },
+            {
+                "phone": "001741",
+                "service_price": "21.00",
+                "tax_price": "012-659 9829"
+            },
+            {
+                "phone": "001741",
+                "service_price": "21.00",
+                "tax_price": "012-659 9829"
+            },
+            {
+                "phone": "001741",
+                "service_price": "21.00",
+                "tax_price": "012-659 9829"
+            },
+            {
+                "phone": "001741",
+                "service_price": "21.00",
+                "tax_price": "012-659 9829"
+            },
+            {
+                "phone": "001741",
+                "service_price": "21.00",
+                "tax_price": "012-659 9829"
+            },
+            {
+                "phone": "001741",
+                "service_price": "21.00",
+                "tax_price": "012-659 9829"
+            },
+            {
+                "phone": "001741",
+                "service_price": "21.00",
+                "tax_price": "012-659 9829"
+            },
+            {
+                "phone": "001741",
+                "service_price": "21.00",
+                "tax_price": "012-659 9829"
+            },
+            {
+                "phone": "001741",
+                "service_price": "21.00",
+                "tax_price": "012-659 9829"
+            },
+            {
+                "phone": "001741",
+                "service_price": "21.00",
+                "tax_price": "012-659 9829"
+            },
+            {
+                "phone": "001741",
+                "service_price": "21.00",
+                "tax_price": "012-659 9829"
+            },
+            {
+                "phone": "001741",
+                "service_price": "21.00",
+                "tax_price": "012-659 9829"
+            },
+            {
+                "phone": "001741",
+                "service_price": "21.00",
+                "tax_price": "012-659 982

@@ -1,0 +1,151 @@
+ {
+    "company": {
+        "company_name": "SANYO STATIONERY SHOP",
+        "date": "19/07/2017",
+        "address": [
+            {
+                "line_items": [
+                    {
+                        "description": "PHOTOCOPY SERVICES - A4",
+                        "price": "5.00"
+                    },
+                    {
+                        "price": "5.00"
+                    },
+                    {
+                        "price": "5.00"
+                    },
+                    {
+                        "price": "0.00"
+                    },
+                    {
+                        "price": "0.28"
+                    }
+                ],
+                "service_charge": "10%"
+            },
+            {
+                "service_charge_price": "6.00"
+            },
+            {
+                "service_charge_price": "10.00"
+            },
+            {
+                "service_charge_price": "10.00"
+            },
+            {
+                "service_charge_price": "10.00"
+            },
+            {
+                "service_charge_price": "10.00"
+            },
+            {
+                "service_charge_price": "10.00"
+            },
+            {
+                "service_charge_price": "10.00"
+            },
+            {
+                "service_charge_price": "10.00"
+            },
+            {
+                "service_charge_price": "10.00"
+            },
+            {
+                "service_charge_price": "10.00"
+            },
+            {
+                "service_charge_price": "10.00"
+            },
+            {
+                "service_charge_price": "10.00"
+            },
+            {
+                "service_charge_price": "10.00"
+            },
+            {
+                "service_charge_price": "10.00"
+            },
+            {
+                "service_charge_price": "10.00"
+            },
+            {
+                "service_charge_price": "10.00"
+            },
+            {
+                "service_charge_price": "10.00"
+            },
+            {
+                "service_charge_price": "10.00"
+            },
+            {
+                "service_charge_price": "10.00"
+            },
+            {
+                "service_charge_price": "10.00"
+            },
+            {
+                "service_charge_price": "10.00"
+            },
+            {
+                "service_charge_price": "10.00"
+            },
+            {
+                "service_charge_price": "10.00"
+            },
+            {
+                "service_charge_price": "10.00"
+            },
+            {
+                "service_charge_price": "10.00"
+            },
+            {
+                "service_charge_price": "10.00"
+            },
+            {
+                "service_charge_price": "10.00"
+            },
+            {
+                "service_charge_price": "10.00"
+            },
+            {
+                "service_charge_price": "10.00"
+            },
+            {
+                "service_charge_price": "10.00"
+            },
+            {
+                "service_charge_price": "10.00"
+            },
+            {
+                "service_charge_price": "10.00"
+            },
+            {
+                "service_charge_price": "10.00"
+            },
+            {
+                "service_charge_price": "10.00"
+            },
+            {
+                "service_charge_price": "10.00"
+            },
+            {
+                "service_charge_price": "10.00"
+            },
+            {
+                "service_charge_price": "10.00"
+            },
+            {
+                "service_charge_price": "10.00"
+            },
+            {
+                "service_charge_price": "10.00"
+            },
+            {
+                "service_charge_price": "10.00"
+            },
+            {
+                "service_charge_price": "10.00"
+            },
+            {
+               

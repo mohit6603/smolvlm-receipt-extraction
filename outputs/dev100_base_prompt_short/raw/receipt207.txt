@@ -1,0 +1,104 @@
+ {
+    "company": "MR. D. I.Y. (M) SDN BHD",
+    "date": "1851-A & 1851-B",
+    "address": [
+        "43300 SERI KEMBANGAN, SELANGOR",
+        "GST ID : 0003002532",
+        "GST ID : 0003002532",
+        "GST ID : 0003002532",
+        "GST ID : 0003002532",
+        "GST ID : 0003002532"
+    ],
+    "line_items": [
+        "WHITE CABLE TIE 4*200MM(8')",
+        "UB52 - 20/250",
+        "9072317",
+        "9072318",
+        "9074333"
+    ],
+    "total_price": [
+        "43300 SERI KEMBANGAN, SELANGOR",
+        "GST ID : 0003002532",
+        "GST ID : 0003002532",
+        "GST ID : 0003002532",
+        "GST ID : 0003002532"
+    ],
+    "cashprice": [
+        "9072317",
+        "9072318",
+        "9074333"
+    ],
+    "changeprice": [
+        "37.70",
+        "0.70"
+    ],
+    "total_price": [
+        "24-03-18 18:10",
+        "SHOE PUPC 88351#",
+        "KE23-33-53 - 12/120",
+        "1.90"
+    ],
+    "total_price_tax_amount": [
+        "1.90",
+        "1.90"
+    ],
+    "cashprice": [
+        "1.90",
+        "1.90"
+    ],
+    "changeprice": [
+        "37.70",
+        "0.70"
+    ],
+    "total_price_tax_amount": [
+        "12.30",
+        "12.30"
+    ],
+    "cashprice": [
+        "12.30",
+        "12.30"
+    ],
+    "total_price_tax_amount": [
+        "12.30",
+        "12.30"
+    ],
+    "cashprice": [
+        "12.30",
+        "12.30"
+    ],
+    "changeprice": [
+        "37.70",
+        "0.70"
+    ],
+    "total_price": [
+        "24-03-18 18:10",
+        "SHOE PUPC 88351#",
+        "KE23-33-53 - 12/120",
+        "1.90"
+    ],
+    "cashprice": [
+        "1.90",
+        "1.90"
+    ],
+    "changeprice": [
+        "37.70",
+        "0.70"
+    ],
+    "total_price": [
+        "24-03-18 18:10",
+        "SHOE PUPC 88351#",
+        "KE23-33-53 - 12/120",
+        "1.90"
+    ],
+    "cashprice": [
+        "1.90",
+        "1.90"
+    ],
+    "changeprice": [
+        "37.70",
+        "0.70"
+    ],
+    "total_price": [
+        "24-03-18 18:10",
+        "SHOE PUPC 88351#",
+        "

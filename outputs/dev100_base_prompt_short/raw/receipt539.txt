@@ -1,0 +1,16 @@
+ {
+    "company": "Lavender",
+    "date": "17/06/2018",
+    "address": [
+        "1100 JALAN DESA TERRA",
+        "1100 JALAN DESA TERRA",
+        "1100 JALAN DESA TERRA"
+    ],
+    "tax_number": "00178237904",
+    "line_items": [
+        "00178237904",
+        "00178237904"
+    ],
+    "tax_amount": "00178237904",
+    "service_charge": "23.50"
+}

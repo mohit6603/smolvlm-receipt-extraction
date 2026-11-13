@@ -1,0 +1,104 @@
+ {
+    "company": "UNIHAKKA INTERNATIONAL SDN BHD",
+    "date": "10 Apr 2018",
+    "address": [
+        "12 Jalan Jalan Pertamukan Tampu",
+        "74012001260730",
+        "8120000000",
+        "1820000000"
+    ],
+    "service_charge": [
+        "0.50",
+        "@0.43",
+        "@0.60"
+    ],
+    "tax_number": "0180410002160370",
+    "line_items": [
+        "1000000000",
+        "1000000000",
+        "1000000000"
+    ],
+    "total_price": [
+        "7.10",
+        "@0.43",
+        "@0.60"
+    ],
+    "service_charge_amount": [
+        "0.50",
+        "@0.43",
+        "@0.60"
+    ],
+    "service_charge_service_price": [
+        "@0.43",
+        "@0.60"
+    ],
+    "service_charge_service_service_price": [
+        "@0.43",
+        "@0.60"
+    ],
+    "service_charge_service_service_service_price": [
+        "@0.43",
+        "@0.60"
+    ],
+    "service_charge_service_service_service_service_price": [
+        "@0.43",
+        "@0.60"
+    ],
+    "service_charge_service_service_service_service_price": [
+        "@0.43",
+        "@0.60"
+    ],
+    "service_charge_service_service_service_service_price": [
+        "@0.43",
+        "@0.60"
+    ],
+    "service_charge_service_service_service_service_service_price": [
+        "@0.43",
+        "@0.60"
+    ],
+    "service_charge_service_service_service_service_service_price": [
+        "@0.43",
+        "@0.60"
+    ],
+    "service_charge_service_service_service_service_service_price": [
+        "@0.43",
+        "@0.60"
+    ],
+    "service_charge_service_service_service_service_service_price": [
+        "@0.43",
+        "@0.60"
+    ],
+    "service_charge_service_service_service_service_service_price": [
+        "@0.43",
+        "@0.60"
+    ],
+    "service_charge_service_service_service_service_service_price": [
+        "@0.43",
+        "@0.60"
+    ],
+    "service_charge_service_service_service_service_service_price": [
+        "@0.43",
+        "@0.60"
+    ],
+    "service_charge_service_service_service_service_service_price": [
+        "@0.43",
+        "@0.60"
+    ],
+    "service_charge_service_service_service_service_service_price": [
+        "@0.43",
+        "@0.60"
+    ],
+    "service_charge_service_service_service_service_service_price": [
+        "@0.43",
+        "@0.60"
+    ],
+    "service_charge_service_service_service_service_service_price": [
+        "@0.43",
+        "@0.60"
+    ],
+    "service_charge_service_service_service_service_service_price": [
+        "@0.43",
+        "@0.60"
+    ],
+    "service_charge_service_service_service_service_service_price": [
+        "@0

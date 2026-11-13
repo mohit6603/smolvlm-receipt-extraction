@@ -1,0 +1,17 @@
+ {
+    "company": "UNIHAKKA INTERNATIONAL SDN BHD",
+    "date": "14 May 2018",
+    "address": [
+        "Jalan Tampio",
+        "74, Kawasuan Perindustrian",
+        "800000000"
+    ],
+    "tax_number": "R01805124070467",
+    "line_items": [
+        "SR 10010000035",
+        "1 + 3 Veg"
+    ],
+    "total_amount": "8.90",
+    "service_charge": "@6.05",
+    "service_charge_price": "0.90"
+}

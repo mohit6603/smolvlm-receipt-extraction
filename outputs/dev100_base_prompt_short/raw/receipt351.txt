@@ -1,0 +1,42 @@
+ {
+    "company": "Gardenia Bakeries (KL) SDN BHD",
+    "date": "13/09/2017",
+    "address": [
+        "Lot 3, Jalan Petalur 2, 3/1",
+        "40300 Shah Alam, Selangor",
+        "55423228",
+        "Fax: 03-55423213",
+        "000381399040"
+    ],
+    "tax_invoice": {
+        "id": "000381399040",
+        "cash_invoice_no": "7918f715",
+        "tax_invoice_no": "7918f715",
+        "tax_invoice_date": "13/09/2017",
+        "service_price": "12.33",
+        "service_price_price": "12.78",
+        "service_price_price_price": "5.94",
+        "service_price_price_price_price": "9.62",
+        "service_price_price_price_price_price": "7.44",
+        "service_price_price_price_price_price_price": "7.20",
+        "service_price_price_price_price_price_price_price": "7.20"
+    },
+    "cash_invoice_total": {
+        "cash_invoice_total_price": "14.64",
+        "cash_invoice_total_price_price": "14.64",
+        "cash_invoice_total_price_price_price": "0.88",
+        "cash_invoice_total_price_price_price_price_price_price": "0.88",
+        "cash_invoice_total_price_price_price_price_price_price_price": "0.88"
+    },
+    "total_supplies": {
+        "total_supplies_price": "14.64",
+        "total_supplies_price_price": "14.64",
+        "total_supplies_price_price_price_price_price_price": "0.88",
+        "total_supplies_price_price_price_price_price_price_price": "0.88"
+    },
+    "total_payable": {
+        "total_payable_price": "5.90",
+        "total_payable_price_price": "5.90",
+        "total_payable_price_price_price_price_price_price": "5.90"
+    }
+}

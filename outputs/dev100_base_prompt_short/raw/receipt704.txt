@@ -1,0 +1,63 @@
+ {
+    "company": " RESTORAN WAN SHENG",
+    "date": "19/9/20",
+    "address": [
+        "002043319-W",
+        "No.2",
+        "Jalan Temenggung 19/9",
+        "Seksyen 9, Bandar Mahkota Cheras, 43200 Cheras, Selangor GST REG NO: 00133578520",
+        "Inv. No. : 1037698",
+        "Nicole",
+        "3"
+    ],
+    "tax_price": [
+        "0.20",
+        "0.39",
+        "7.20"
+    ],
+    "total_price": [
+        "6.81",
+        "6.81",
+        "0.39"
+    ],
+    "service_charge": [
+        "7.20",
+        "7.20"
+    ],
+    "total_cash": {
+        "cashprice": [
+            "7.20",
+            "7.20"
+        ],
+        "taxprice": [
+            "6.81",
+            "6.81"
+        ],
+        "service_chargeprice": [
+            "0.39",
+            "0.39"
+        ]
+    },
+    "total_total_price": {
+        "total_price": [
+            "7.20",
+            "7.20"
+        ],
+        "service_price": [
+            "6.81",
+            "6.81"
+        ],
+        "taxprice": [
+            "6.81",
+            "6.81"
+        ],
+        "service_priceprice": [
+            "7.20",
+            "7.20"
+        ],
+        "service_pricepriceprice": [
+            "0.39",
+            "0.39"
+        ]
+    }
+}

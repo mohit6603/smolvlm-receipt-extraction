@@ -1,0 +1,48 @@
+ {
+    "company": "KEDAI PAPAN YEW CHUAN",
+    "date": "21/03/2018",
+    "address": [
+        "LOT 276 JALAN BANTING",
+        "43800 DENGKIL SELANGOR",
+        "CHUAN"
+    ],
+    "tax_number": "00781500416",
+    "tax_price": [
+        "213.06",
+        "144.16"
+    ],
+    "service_charge": {
+        "service_charge_price": "144.16",
+        "service_charge_price_price": "144.16"
+    },
+    "service_price": {
+        "service_price_price": "144.16",
+        "service_price_price_price_price": "144.16"
+    },
+    "total_price": {
+        "total_price_price": "136.00",
+        "total_price_price_price": "136.00"
+    },
+    "total_sales": {
+        "total_sales_price": "136.00",
+        "total_sales_price_price": "136.00"
+    },
+    "total_discount": {
+        "total_discount_price": "0.00",
+        "total_discount_price_price": "0.00"
+    },
+    "total_discount_price": {
+        "total_discount_price_price": "8.16",
+        "total_discount_price_price": "8.16"
+    },
+    "total_sales": {
+        "total_sales_price": "136.00",
+        "total_sales_price_price": "136.00"
+    },
+    "total_service_charge": {
+        "service_charge_price": "144.16",
+        "service_charge_price_price": "144.16"
+    },
+    "service_charge_price": "144.16",
+    "service_charge_price_price": "144.16"
+}

@@ -1,0 +1,46 @@
+ {
+    "company": "SANYU STATIONERY SHOP",
+    "address": "JALAN SETIA INDAH X, 013/X",
+    "phone": "+603-3362 4137",
+    "mobile": "WhatsApp",
+    "tel": "+603-3362 4137",
+    "gst_id": "00153176040",
+    "gst_no": "00153176040",
+    "tax_invoice": {
+        "id": "00153176040",
+        "gst_no": "00153176040",
+        "tax_price": [
+            "+603-3362 4137",
+            "+603-3362 4137"
+        ]
+    },
+    "cash_sales_counter": {
+        "cash_price": "1.2012-0029",
+        "total_price": "3.5"
+    },
+    "cash_sales_counter_total": {
+        "cash_price": "3.5",
+        "total_price": "8.70 SR",
+        "discount_price": "0.00",
+        "discount_price": "8.70"
+    },
+    "total_price": {
+        "total_price": "8.70",
+        "discount_price": "0.00",
+        "discount_price": "8.70"
+    },
+    "cash_cash_counter": {
+        "cash_price": "10.00",
+        "cash_price": "1.30",
+        "cash_price": "1.30"
+    },
+    "cash_cash_counter_total": {
+        "cash_price": "8.21",
+        "cash_price": "0.49",
+        "cash_price": "8.21"
+    },
+    "cash_cash_counter_total": {
+        "cash_price": "8.21",
+        "cash_price": "0.49"
+    }
+}

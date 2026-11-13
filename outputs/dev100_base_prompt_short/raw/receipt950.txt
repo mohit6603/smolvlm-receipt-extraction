@@ -1,0 +1,23 @@
+ {
+    "company": "UNIHAK",
+    "date": "14 Jun 2018 18:27",
+    "address": [
+        "12 Tampol",
+        "81200 Johrbu",
+        "Johr",
+        "Johor",
+        "Taman",
+        "673838-8"
+    ],
+    "tax_number": "OR18061420170457",
+    "line_items": [
+        "SR 10010000031",
+        "3 VEGGIES",
+        "RM4.15"
+    ],
+    "total": {
+        "RM": "15",
+        "tax_amount": "RM1.50",
+        "service_charge": "RM0.00"
+    }
+}

@@ -1,0 +1,104 @@
+ {
+    "menu": [
+        {
+            "nm": "HOME MASTER HARDWARE & ELECTRICAL",
+            "num": "113G & 115G",
+            "num_price": "CS 67832",
+            "cnt": "U3/ECG BANDAR SETIA ALAM, 401700 BANDAR SETIA ALAM, SELANGOR",
+            "price": "15.90"
+        },
+        {
+            "nm": "GST Reg No. :001637911658",
+            "num": "001637911658",
+            "num_price": "CS 67832",
+            "cnt": "TAX INVOICE",
+            "price": "15.90"
+        },
+        {
+            "nm": "SUBDOAL",
+            "num": "CS 67832",
+            "num_price": "CS 67832",
+            "cnt": "TOTAL EXCL. OF GST",
+            "price": "15.00"
+        },
+        {
+            "nm": "GST Total",
+            "cnt": "GST",
+            "price": "15.90"
+        },
+        {
+            "nm": "AMT Rounded",
+            "cnt": "AMT",
+            "price": "15.90"
+        },
+        {
+            "nm": "Payment",
+            "cnt": "PAYMENT",
+            "price": "50.00"
+        }
+    ],
+    "sub_total": {
+        "subtotal_price": [
+            "1.00",
+            "15.90"
+        ],
+        "service_price": "0.90"
+    },
+    "total_price": {
+        "total_price_incl": [
+            "15.00",
+            "15.00"
+        ],
+        "total_price_rounded": "50.00"
+    },
+    "menu_items": [
+        {
+            "nm": "ANY GOODS RETURN",
+            "num": "GST",
+            "cnt": "7 DAYS WITH-OR-ALTERATION"
+        },
+        {
+            "nm": "GST",
+            "num": "001637911658",
+            "num_price": "CS 67832",
+            "cnt": "TAX INVOICE",
+            "price": "15.90"
+        },
+        {
+            "nm": "SUBDOAL",
+            "num": "CS 67832",
+            "num_price": "CS 67832",
+            "cnt": "TOTAL EXCL. OF GST",
+            "price": "15.00"
+        },
+        {
+            "nm": "GST Total",
+            "cnt": "GST",
+            "price": "15.90"
+        },
+        {
+            "nm": "AMT Rounded",
+            "cnt": "AMT",
+            "price": "15.90"
+        },
+        {
+            "nm": "Payment",
+            "cnt": "PAYMENT",
+            "price": "50.00"
+        }
+    ],
+    "sub_total_price": {
+        "subtotal_price_incl": [
+            "1.00",
+            "15.00"
+        ],
+        "service_price": "0.90"
+    },
+    "total_price": {
+        "total_price_incl": [
+            "15.00",
+            "15.00"
+        ],
+        "total_price_rounded": "50.00"
+    }
+}

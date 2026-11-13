@@ -1,0 +1,36 @@
+ {
+    "company": "TANAM SRI DENGHILK, JALAN AIR HITAM",
+    "date": "13-06-2018",
+    "order_number": "140447",
+    "tax_price": {
+        "price": "140447",
+        "tax_price_unit": "15.00",
+        "tax_price_unit_price": "15.00",
+        "tax_price_unit_price_in_currency": "RMB",
+        "tax_price_in_currency": "RMB"
+    },
+    "total_price": {
+        "total_price_unit": "35.00",
+        "total_price_unit_price": "35.00",
+        "tax_price": "0.00",
+        "tax_price_in_currency": "RMB"
+    },
+    "total_total_price": {
+        "total_price_unit": "35.00",
+        "total_price_unit_price": "35.00",
+        "tax_price": "0.00",
+        "tax_price_in_currency": "RMB"
+    },
+    "total_total_total_price": {
+        "total_price_unit": "35.00",
+        "total_price_unit_price": "35.00",
+        "tax_price": "0.00",
+        "tax_price_in_currency": "RMB"
+    },
+    "total_total_total_total_price": {
+        "total_price_unit": "35.00",
+        "total_price_unit_price": "35.00",
+        "tax_price": "0.00",
+        "tax_price_in_currency": "RMB"
+    }
+}

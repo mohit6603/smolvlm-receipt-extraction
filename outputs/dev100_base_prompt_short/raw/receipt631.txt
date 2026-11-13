@@ -1,0 +1,35 @@
+ {
+    "company": "99 SPEED MART S/B (519537-X)",
+    "date": "03:29PM",
+    "service_date": "03:29PM",
+    "tax_price": [
+        {
+            "nm": "562336",
+            "price": "20-11-17"
+        },
+        {
+            "nm": "1413-SETIA ALAM 2",
+            "price": "000181747712"
+        }
+    ],
+    "service_items": [
+        {
+            "nm": "GST ID. NO : 000181747712",
+            "price": "000181747712"
+        }
+    ],
+    "total_price": {
+        "price": "169.78",
+        "tax_price": [
+            {
+                "nm": "02"
+            },
+            {
+                "nm": "000181747712"
+            }
+        ]
+    },
+    "total_price_at_service": {
+        "price": "160.17"
+    }
+}

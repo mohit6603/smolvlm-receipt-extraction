@@ -1,0 +1,62 @@
+ {
+    "company": "BHP Petrol Permas Jaya 2",
+    "date": "10/10",
+    "address": [
+        {
+            "line_1": "Jalan Permas 10/10",
+            "line_2": "Jalan Permas 10/10",
+            "line_3": "81750 Masai",
+            "line_4": "Johor"
+        },
+        {
+            "line_1": "PREPAY CHIT NUMBER 26971",
+            "line_2": "THIS IS NOT A RECEIPT",
+            "line_3": "TAX INVOICE WILL BE ISSUED ON THE COMPLETION OF THE SALE TRANSACTION",
+            "line_4": "CASHier: 465",
+            "line_5": "U/PRICE Pdf",
+            "line_6": "P6 1.000",
+            "line_7": "50 50.00",
+            "line_8": "CASH Pdf",
+            "line_9": "RM 50.00"
+        },
+        {
+            "line_1": "THIS IS NOT A RECEIPT",
+            "line_2": "TAX INVOICE WILL BE ISSUED ON THE COMPLETION OF THE SALE TRANSACTION",
+            "line_3": "CASHier: 465",
+            "line_4": "U/PRICE Pdf",
+            "line_5": "P6 1.000",
+            "line_6": "50 50.00",
+            "line_7": "CASH Pdf",
+            "line_8": "RM 50.00"
+        },
+        {
+            "line_1": "THIS IS NOT A RECEIPT",
+            "line_2": "TAX INVOICE WILL BE ISSUED ON THE COMPLETION OF THE SALE TRANSACTION",
+            "line_3": "CASHier: 465",
+            "line_4": "U/PRICE Pdf",
+            "line_5": "P6 1.000",
+            "line_6": "50 50.00",
+            "line_7": "CASH Pdf",
+            "line_8": "RM 50.00"
+        },
+        {
+            "line_1": "THIS IS NOT A RECEIPT",
+            "line_2": "TAX INVOICE WILL BE ISSUED ON THE COMPLETION OF THE SALE TRANSACTION",
+            "line_3": "CASHier: 465",
+            "line_4": "U/PRICE Pdf",
+            "line_5": "P6 1.000",
+            "line_6": "50 50.00",
+            "line_7": "CASH Pdf",
+            "line_8": "RM 50.00"
+        }
+    ],
+    "total_amount": {
+        "total_amount": "50.00"
+    },
+    "cashprice": {
+        "cashprice_price": "50 50.00"
+    },
+    "total_service_charge": {
+        "service_charge_price": "50 50.00"
+    }
+}

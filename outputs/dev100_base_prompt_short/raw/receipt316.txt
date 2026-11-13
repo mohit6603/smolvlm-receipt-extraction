@@ -1,0 +1,40 @@
+ {
+    "company": "GHEE HING",
+    "date": "09.05.01/03124",
+    "address": [
+        {
+            "company_name": "GHEE HING",
+            "city": "BEACH ROAD",
+            "state": "PENANG",
+            "zip": "00001",
+            "telephone": "04-262-0635",
+            "fax": "04-262-0635"
+        },
+        {
+            "company_name": "SOC HANW",
+            "city": "SOC HANW",
+            "state": "PENANG",
+            "zip": "00001",
+            "telephone": "04-262-0635",
+            "service_charge": "25.00"
+        },
+        {
+            "company_name": "TAU SAR PNEAR",
+            "city": "TAU SAR",
+            "state": "SOC HANW",
+            "zip": "00001",
+            "telephone": "04-262-0635",
+            "service_charge": "25.00"
+        }
+    ],
+    "tax_amount": {
+        "tax_amount": "25.00",
+        "service_charge": "25.00"
+    },
+    "service_charge_price": {
+        "service_charge_price": "25.00"
+    },
+    "tax_amount": {
+        "tax_amount": "25.00"
+    }
+}

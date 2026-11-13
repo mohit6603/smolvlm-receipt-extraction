@@ -1,0 +1,15 @@
+ {
+    "company": "Guardian Health And Beauty Sdn Bhd",
+    "date": "F1",
+    "address": [
+        "First World Plaza, First World",
+        "Tel: 03-61012425",
+        "Reg No. #000899874816"
+    ],
+    "district": "F1",
+    "district_code": "L01101085-T",
+    "province": "Sinhala",
+    "province_code": "0092000",
+    "district_code": "0092000",
+    "tax_code": "0092000"
+}

@@ -1,0 +1,40 @@
+ {
+    "company": {
+        "company_name": "UNIHAKKA INTERNATIONAL SDN BHD",
+        "date": "21 Mar 2018",
+        "price": "A03/23/3",
+        "tax_price": "867380-U",
+        "service_price": "8.70"
+    },
+    "address": {
+        "street": "Jalan Tampol",
+        "city": "Jalan Tampol",
+        "state": "74, Kawasan Perdian Johor",
+        "zip": "812001",
+        "country": "Bahasa",
+        "telephone": "012-21000120",
+        "tel": "012-21000120"
+    },
+    "items": [
+        {
+            "item_price": "1",
+            "tax_price": "7.10"
+        },
+        {
+            "item_price": "1",
+            "service_price": "8.70"
+        }
+    ],
+    "total_price": {
+        "total_price": "8.70"
+    },
+    "cashprice": {
+        "cashprice": "8.70"
+    },
+    "changeprice": {
+        "changeprice": "0.00"
+    },
+    "changeprice_price": {
+        "changeprice_price": "0.00"
+    }
+}

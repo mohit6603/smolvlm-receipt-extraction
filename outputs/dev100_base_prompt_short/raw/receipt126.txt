@@ -1,0 +1,42 @@
+ {
+    "company": "SYARIKAT PERNIAGANA GIN KEE",
+    "date": "12/01/2018",
+    "address": [
+        {
+            "city": "81109-A",
+            "state": "KURU",
+            "zip": "96109-A"
+        },
+        {
+            "city": "JALAN AIR PANAS",
+            "state": "KURU",
+            "zip": "96109-A"
+        }
+    ],
+    "tax_number": "00705673920",
+    "service_price": {
+        "price": "7.95",
+        "price_tax": "7.95"
+    },
+    "cashprice": {
+        "price": "CS00012693",
+        "date": "12/01/2018",
+        "time": "13:02:00",
+        "cashprice_tax": "7.95"
+    },
+    "totalprice": {
+        "price": "7.95",
+        "discountprice": "0.00",
+        "serviceprice": "0.00",
+        "taxprice": "0.45"
+    },
+    "service_charge": {
+        "service_price": "7.95",
+        "service_taxprice": "7.95"
+    },
+    "totalprice": {
+        "price": "7.95",
+        "discountprice": "0.00",
+        "serviceprice": "0.45"
+    }
+}

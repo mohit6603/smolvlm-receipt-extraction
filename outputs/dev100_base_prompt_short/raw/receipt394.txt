@@ -1,0 +1,35 @@
+ {
+    "company": "FOUR QUARTERS SLAN BHD (10/5069-P)",
+    "date": "06/07/16",
+    "order_no": "1106368",
+    "cashier": {
+        "address": "ALEX",
+        "service_id": "01716617216",
+        "service_date": "06/07/16"
+    },
+    "total": {
+        "total_price": "43.90",
+        "cashprice": [
+            "10.50",
+            "SR",
+            "12.50",
+            "SR",
+            "20.90"
+        ],
+        "service_price": "2.48",
+        "tax_price": "41.42",
+        "service_price_change": "56.10",
+        "service_price_change_price": "2.48"
+    },
+    "sub_total": {
+        "subtotal_price": "43.90"
+    },
+    "total_etc": {
+        "total_etc_price": "41.42",
+        "cashprice": [
+            "100.00",
+            "100.00"
+        ],
+        "service_price_change": "56.10"
+    }
+}

@@ -1,0 +1,28 @@
+ {
+    "company": "SANYU STATIONERY SHOP",
+    "date": "24/10/2017",
+    "address": [
+        "SANYU STATIONERY SHOP",
+        "9100 JALAN SETIA INDAH X -U13/X",
+        "40170 SETIA ALAM"
+    ],
+    "tax_price": [
+        "6.00",
+        "3.00",
+        "0.00"
+    ],
+    "service_charge": [
+        "2.00",
+        "2.83"
+    ],
+    "total_price": {
+        "total_price": "3.00",
+        "service_price": "0.17",
+        "tax_price": "0.11"
+    },
+    "total_total_price": {
+        "total_price": "3.00",
+        "service_price": "0.17",
+        "tax_price": "0.11"
+    }
+}

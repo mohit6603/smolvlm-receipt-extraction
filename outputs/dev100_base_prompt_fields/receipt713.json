@@ -1,0 +1,68 @@
+{
+    "company": {
+        "date": "2018-01-01",
+        "address": [
+            {
+                "line_items": [
+                    {
+                        "description": "A00007 PLASTIC PLATE",
+                        "price": "2 @ 7.90",
+                        "tax_number": "A00022 CHINA POT",
+                        "service_charge": "10%",
+                        "service_price": "15.80 SR",
+                        "service_price_tax": "16.00 SR",
+                        "service_price_tax_tax_price": "7.00 SR"
+                    },
+                    {
+                        "description": "AA00016 PLANT",
+                        "price": "16.00 SR",
+                        "service_price": "16.00 SR",
+                        "service_price_tax": "7.00 SR"
+                    },
+                    {
+                        "description": "AA00016 PLANT",
+                        "price": "16.00 SR",
+                        "service_price": "7.00 SR",
+                        "service_price_tax": "7.00 SR"
+                    },
+                    {
+                        "description": "AA00016 PLANT",
+                        "price": "16.00 SR",
+                        "service_price": "7.00 SR",
+                        "service_price_tax": "7.00 SR"
+                    }
+                ],
+                "quantity": "5",
+                "unit_price": "154",
+                "amount": "37.54"
+            },
+            {
+                "description": "A00022 CHINA POT",
+                "price": "15.80 SR",
+                "service_price": "15.80 SR",
+                "service_price_tax": "16.00 SR",
+                "service_price_tax_tax": "16.00 SR"
+            },
+            {
+                "description": "AA00016 PLANT",
+                "price": "16.00 SR",
+                "service_price": "16.00 SR",
+                "service_price_tax": "7.00 SR"
+            },
+            {
+                "description": "AA00016 PLANT",
+                "price": "16.00 SR",
+                "service_price": "7.00 SR",
+                "service_price_tax": "7.00 SR"
+            }
+        ],
+        "service_price_tax": "7.00 SR"
+    },
+    "date": null,
+    "address": null,
+    "tax_number": null,
+    "line_items": null,
+    "total": "{'total_price': '39.80'}",
+    "tax_amount": null,
+    "service_charge": null
+}

@@ -1,0 +1,19 @@
+ {
+    "company": {
+        "company_name": "MOTE BALBAGONG",
+        "date": "08-03-17",
+        "date_of_transaction": "08-03-17",
+        "date_of_transaction_time": "13:42",
+        "sho1_0010001743",
+        "sho2_0010001743",
+        "sho3_0010001743",
+        "sho4_0010001743",
+        "operator_trainee",
+        "operator_trainee_name": "SHO1_0010001743",
+        "operator_trainee_price": "13.42",
+        "operator_trainee_taxprice": "13.42",
+        "operator_trainee_service_price": "13.42",
+        "operator_trainee_service_price_taxprice": "13.42",
+        "operator_trainee_service_price_taxprice_service_price_taxprice": "13.42",
+        "service_price_taxprice": "13.42",
+        "service_price_taxprice_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_price_service_

@@ -1,0 +1,12 @@
+ {
+    "company": "Gardena Bakeries (KL)",
+    "date": "29/08/2017",
+    "customer_id": "7829f712",
+    "cash_invoice_no": "VE014",
+    "tax_invoice_no": "7829f712",
+    "tax_number": "000381399040",
+    "street": "Jalan Shah A, Selangor",
+    "phone": "03-55423228",
+    "fax": "03-55423213",
+    "street": "40300 Shah A, Islam, Selangor"
+}

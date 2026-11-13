@@ -1,0 +1,22 @@
+ {
+    "company": {
+        "company_name": "SKCA Hardware & Timber SDN.",
+        "date": "01-Nov-2017",
+        "date_of_sub_total": "01-Nov-2017",
+        "date_of_total": "01-Nov-2017",
+        "total_price": "142.00",
+        "total_cashprice": "152.00",
+        "total_changeprice": "10.00",
+        "total_price": "133.96",
+        "service_charge": "10%",
+        "service_price": "Rounded Total",
+        "service_price_tax_price": "Rounded Total",
+        "service_price_tax_price": "Rounded Total",
+        "service_price_tax_price_tax_price": "Rounded Total",
+        "service_price_tax_price_tax_price": "Rounded Total",
+        "service_price_tax_price_service_price_price_price": "Rounded Total",
+        "service_price_service_price_service_price_price": "Rounded Total",
+        "service_price_service_price_service_price_price_price": "Rounded Total",
+        "service_price_service_price_service_price_price_price_price": "Rounded Total",
+        "service_price_service_price_service_price_price_price_price_price": "Rounded Total",
+        "service_price_service_price_service_price_service_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price_price

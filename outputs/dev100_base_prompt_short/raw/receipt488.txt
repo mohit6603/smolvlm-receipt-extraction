@@ -1,0 +1,44 @@
+ {
+    "company": "SANYU STATIONERY SHOP",
+    "date": "28/12/2017",
+    "address": {
+        "address": "Jalan Setia Alam, U13/X",
+        "phone": "+603-3362 4137",
+        "tel": "+603-3362 4137",
+        "gst_id": "001531760640",
+        "gst_no": "001531760640"
+    },
+    "mobile_access": {
+        "access_code": "U0133215",
+        "mobile_number": "001531760640"
+    },
+    "tax_invoice": {
+        "tax_price": [
+            "2.20",
+            "SR",
+            "2.20"
+        ],
+        "tax_price_in": [
+            "3.5",
+            "X"
+        ],
+        "tax_price_in_ml": [
+            "8.7",
+            "MR"
+        ],
+        "tax_price_in_kg": [
+            "53.10",
+            "MR"
+        ],
+        "tax_price_in_pct": [
+            "2.65",
+            "MR"
+        ]
+    },
+    "total_price": {
+        "total_price": "46.90",
+        "cash_price": "46.90",
+        "total_discount": "0.00",
+        "total_price_in": "46.90"
+    }
+}

@@ -1,0 +1,48 @@
+ {
+    "company": "Super Terminal Sdn Bhd",
+    "date": "20/01/2018",
+    "address": [
+        {
+            "company_name": "Jalan Kuching",
+            "city": "Jalan Kuching",
+            "state": "Jalan",
+            "zip": "52100 Kuala Lumpur",
+            "telephone": "+603-62512293",
+            "gst_id": "000180269056",
+            "tax_no": "1150024-H",
+            "price": "115.00"
+        },
+        {
+            "company_name": "Kozi",
+            "city": "Jalan Kuching",
+            "state": "Jalan",
+            "zip": "52100 Kuala Lumpur",
+            "telephone": "+603-62512293",
+            "price": "58.30"
+        },
+        {
+            "company_name": "KZ Signal Condensor (KOZI) 12V",
+            "price": "12V",
+            "service_price": "19.08",
+            "service_price_price": "19.08",
+            "service_price_price_price": "19.08",
+            "service_price_price_price_price": "19.08",
+            "service_price_price_price_price_price": "19.08",
+            "service_price_price_price_price_price_price": "19.08",
+            "service_price_price_price_price_price_price": "19.08",
+            "service_price_price_price_price_price_price_price": "19.08",
+            "service_price_price_price_price_price_price_price": "19.08",
+            "service_price_price_price_price_price_price_price": "19.08",
+            "service_price_price_price_price_price_price_price_price": "19.08",
+            "service_price_price_price_price_price_price_price_price": "19.08",
+            "service_price_price_price_price_price_price_price_price_price_price_price_price": "19.08",
+            "service_price_price_price_price_price_price_price_price_price_price_price_price_price": "19.08",
+            "service_price_price_price_price_price_price_price_price_price_price_price_price_price": "19.08",
+            "service_price_price_price_price_price_price_price_price_price_price_price_price_price": "19.08",
+            "service_price_price_price_price_price_price_price_price_price_price_price_price_price": "19.08",
+            "service_price_price_price_price_price_price_price_price_price_price_price_price_price": "19.08",
+            "service_price_price_price_price_price_price_price_price_price_price_price_price_price": "19.08",
+            "service_price_price_price_price_price_price_price_price_price_price_price_price_price": "19.08",
+            "service_price_price_price_price_price_price_price_price_price_price_price_price_price": "19.08",
+            "service_price_price_price_price_price_price_price_price_price_price_price_price_price": "19.08",
+            "service_price_price_price_price_price_price_price_price_price_price_price_price_price": "19

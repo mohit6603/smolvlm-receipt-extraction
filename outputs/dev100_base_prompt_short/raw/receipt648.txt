@@ -1,0 +1,18 @@
+ {
+    "company": "UNIHAKKA INTERNATIONAL SDN BHD",
+    "date": "25 Mar 2018",
+    "address": [
+        "Tampo 7, 4, Kawasaki Perindustrian",
+        "12, Jalan Tampo 7, 4, Kawasaki Perindustrian",
+        "81000000-00",
+        "81000000-00"
+    ],
+    "tax_number": "00000000-00",
+    "service_charge": [
+        "CASH",
+        "GST",
+        "@0.48"
+    ],
+    "service_charge_amount": "0.00",
+    "service_charge_price": "0.00"
+}

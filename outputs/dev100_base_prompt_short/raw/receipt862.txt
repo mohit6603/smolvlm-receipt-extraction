@@ -1,0 +1,49 @@
+ {
+    "company": "MR. D.I.Y. (KUCHAI) SDN BHD",
+    "date": "1851-A & 1851-B, JALAN KPB 6, KAWAISAN PERINDUSTRIAN BALAKONG; 43300, SERI KEMBANG, SELANGOR",
+    "address": [
+        "LOT 1851-A & 1851-B, JALAN KPB 6",
+        "KAWASAN PERINDUSTRIAN BALAKONG; 43300, SERI KEMBANG, SELANGOR",
+        "(GST ID No: 00473792512)",
+        "(KONG)",
+        "-TAX INVOICE-"
+    ],
+    "tax_amount": [
+        "8.10",
+        "10.10",
+        "RM 10.10",
+        "RM 2.00"
+    ],
+    "service_charge": [
+        "9.06",
+        "3.00",
+        "TRAVELER"
+    ],
+    "total_incl": {
+        "GST": "GST86%",
+        "cashprice": [
+            "8.10",
+            "RM 8.10"
+        ],
+        "changeprice": [
+            "2.00",
+            "RM 2.00"
+        ],
+        "changeprice_tax": [
+            "0.46",
+            "RM 0.46"
+        ],
+        "changeprice_tax_tax": [
+            "0.46",
+            "RM 0.46"
+        ],
+        "changeprice_tax_tax_tax": [
+            "0.46",
+            "RM 0.46"
+        ],
+        "service_price": [
+            "3.00",
+            "TRAVELER"
+        ]
+    }
+}

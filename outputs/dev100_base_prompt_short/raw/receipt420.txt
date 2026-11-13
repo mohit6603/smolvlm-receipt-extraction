@@ -1,0 +1,85 @@
+ {
+    "company": {
+        "nm": "Eco-Shop Marketing Sdn Bhd",
+        "city": "Sinan",
+        "state": "Kuala Lumpur",
+        "zip": "53300",
+        "province": "Wangsara Maju",
+        "country": "Malaysia",
+        "district": "Wangsara",
+        "landline": "53300",
+        "mobile": "53300",
+        "telephone": "53300",
+        "city": "Lumpur",
+        "state": "Malaysia",
+        "province": "Lumpur",
+        "country": "Malaysia"
+    },
+    "items": [
+        {
+            "nm": "STK",
+            "price": "2.33"
+        },
+        {
+            "nm": "JT5501 - CHOPSTICK HOLDER",
+            "price": "72/1"
+        },
+        {
+            "nm": "JT5501 - CHOPSTICK HOLDER",
+            "price": "650450399"
+        },
+        {
+            "nm": "PLIERS 6"",
+            "price": "1.23"
+        },
+        {
+            "nm": "74020030@2.33",
+            "price": "1.23"
+        },
+        {
+            "nm": "771-2 MULTI PURPOSE FOOD TONGES",
+            "price": "63065005@2.33"
+        },
+        {
+            "nm": "LS301 SCALE SCRAPER - LARGE",
+            "price": "2.33"
+        },
+        {
+            "nm": "360",
+            "price": "631165004@2.33"
+        },
+        {
+            "nm": "420/10",
+            "price": "2.33"
+        },
+        {
+            "nm": "PC WALL PLUG 4"",
+            "price": "74065001@2.33"
+        },
+        {
+            "nm": "420/10",
+            "price": "2.33"
+        },
+        {
+            "nm": "420/10",
+            "price": "0.00"
+        },
+        {
+            "nm": "420/10",
+            "price": "0.00"
+        }
+    ],
+    "total_price": {
+        "total_price": "7.63",
+        "tax_price": "0.70",
+        "service_price": "16.31",
+        "tax_price": "0.91",
+        "etc": [
+            "631165004@2.33",
+            "631165004@2.33",
+            "420/10",
+            "420/10",
+            "420/10"
+        ]
+    }
+}

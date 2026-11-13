@@ -1,0 +1,19 @@
+ {
+    "company": {
+        "date": "28-05-18",
+        "date_in": "17:00",
+        "service_price": "17:00",
+        "service_price_in": "17:00",
+        "service_price_in_tax": "17:00",
+        "service_price_in_tax_refund": "17:00",
+        "service_price_in_tax_amount": "17:00",
+        "service_price_in_service_charge": "10%",
+        "service_price_in_service_charge_amount": "10%",
+        "service_price_in_service_charge_tax": "10%",
+        "service_price_in_service_charge_tax_refund": "10%",
+        "service_price_in_service_price_in_service_charge": "10%",
+        "service_price_in_service_price_in_service_charge_tax": "10%",
+        "service_price_in_service_price_in_service_charge_tax_refund": "10%",
+        "service_price_in_service_price_in_service_charge_tax_refund_tax_amount": "10%",
+        "service_price_in_service_price_in_service_charge_tax_refund_tax_amount": "10%",
+        "service_price_in_service_price_in_service_charge_tax_refund_tax_amount_service_price_in_service_price_in_service_price_in_service_price_in_service_price_in_service_price_in_service_price_in_service_price_in_service_price_in_service_price_in_service_price_in_service_price_in_service_price_in_service_price_in_service_price_in_service_price_in_service_price_in_service_price_in_service_price_in_service_price_in_service_price_in_service_price_in_service_price_in_service_price_in_service_price_in_service_price_in_service_price_in_service_price_in_service_price_in_service_price_in_service_price_in_service_price_in_service_price_in_service_price_in_service_price_in_service_price_in_service_price_in_service_price_in_service_price_in_service_price_in_service_price_in_service_price_in_service_price_in_service_price_in_service_price_in_service_price_in_service_price_in_service_price_in_service_price_in_service_price_in_service_price_in_service_price_in_service_price_in_service_price_in_service_price_in_service_price_in_service_price_in_service_price_in_service_price_in_service_price_in_service_price_in_service_price_in_service_price_in_service_price_in_service_price_in_service_price_in_service_price_in_service_price_in_service_price_in_service_price_in_service_price_in_service_price_in_service_price_in_service_price_in_service_price_in_service_price_in_service_price_in_service_price_in_service_price_in_service_price_in_service_price_in_service_price_in_service_price_in_service_price_in_service_price_in_service_price_in_service_price_in_service_price_in_service_price_in_service_price_in_service_price_in_service_price_in_service_price_in_service_price_in_service_price_in_service_price

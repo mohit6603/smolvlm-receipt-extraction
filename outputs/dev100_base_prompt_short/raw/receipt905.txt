@@ -1,0 +1,30 @@
+ {
+    "company": "UNIPHARM PHARMACY",
+    "date": "03-05-18",
+    "address": [
+        "B12",
+        "Jalan SS 15/4D",
+        "47500 Subgang Jaya",
+        "03-5635",
+        "1892/03-5611",
+        "6279",
+        "GST Reg: 001123352576"
+    ],
+    "tax_number": "212039",
+    "service_charge": [
+        "CB#: 212039",
+        "cashier: manager",
+        "price": "2.36",
+        "total_price": "4.72 SR"
+    ],
+    "total": {
+        "total_price": "4.72 SR",
+        "service_charge": [
+            "2266",
+            "18.77",
+            "18.77 SR"
+        ],
+        "service_charge_price": "23.49",
+        "total_price": "23.49"
+    }
+}

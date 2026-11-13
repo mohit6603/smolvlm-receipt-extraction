@@ -1,0 +1,77 @@
+ {
+    "company": {
+        "company_name": "L.A.F.BANGALO",
+        "date": "1952",
+        "address": [
+            {
+                "line_1": "749001",
+                "line_2": "S.P.S.I.N.S. 1000",
+                "line_3": "S.P.S.I.N.S. 1000",
+                "line_4": "S.P.S.I.N.S. 1000",
+                "line_5": "S.P.S.I.N.S. 1000",
+                "line_6": "S.P.S.I.N.S. 1000"
+            },
+            {
+                "line_1": "1000",
+                "line_2": "1000",
+                "line_3": "1000",
+                "line_4": "1000"
+            },
+            {
+                "line_1": "1000",
+                "line_2": "1000",
+                "line_3": "1000",
+                "line_4": "1000"
+            },
+            {
+                "line_1": "1000",
+                "line_2": "1000",
+                "line_3": "1000",
+                "line_4": "1000"
+            },
+            {
+                "line_1": "1000",
+                "line_2": "1000",
+                "line_3": "1000",
+                "line_4": "1000"
+            },
+            {
+                "line_1": "1000",
+                "line_2": "1000",
+                "line_3": "1000",
+                "line_4": "1000"
+            },
+            {
+                "line_1": "1000",
+                "line_2": "1000",
+                "line_3": "1000",
+                "line_4": "1000"
+            },
+            {
+                "line_1": "1000",
+                "line_2": "1000",
+                "line_3": "1000",
+                "line_4": "1000"
+            },
+            {
+                "line_1": "1000",
+                "line_2": "1000",
+                "line_3": "1000",
+                "line_4": "1000"
+            }
+        ]
+    },
+    "total": {
+        "total_price": "1.83",
+        "tax_price": "1.83",
+        "service_price": "1.83",
+        "tax_amount": "1.83",
+        "service_charge": "10%",
+        "cashprice": "10%",
+        "changeprice": "10%",
+        "change_price": "10%",
+        "change_price_amount": "10%",
+        "service_price_amount": "10%",
+        "service_price_amount_amount": "10%"
+    }
+}

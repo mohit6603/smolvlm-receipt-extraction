@@ -1,0 +1,33 @@
+ {
+    "company": "INDAH",
+    "date": "19/10/2018",
+    "address": {
+        "street": "88888",
+        "city": "88888",
+        "state": "INDH",
+        "zip": "98000",
+        "landline": "98000",
+        "mobile": "98000",
+        "taxi": "98000",
+        "price": "10.00",
+        "etc": "10.00"
+    },
+    "receipt": {
+        "recipient": {
+            "nm": "CHANDRA JALA",
+            "phone": "05/0351860",
+            "fax": "07-3558160",
+            "telephone": "07-3558160"
+        },
+        "totalprice": {
+            "totalprice_price": "20:49:59",
+            "totalprice_taxprice": "55.90",
+            "totalprice_etc": "10.00",
+            "totalprice_etc_taxprice": "55.90",
+            "totalprice_etc_etc_price": "55.90",
+            "totalprice_etc_etc_price_etc": "55.90",
+            "etc_price_etc_price_etc_price_etc": "55.90",
+            "etc_price_etc_etc_price_etc_price": "55.90",
+            "etc_price_etc_etc_price_etc_price_etc": "55.90",
+            "etc_price_etc_etc_price_etc_price_etc_price_etc_etc_etc_etc": "55.90",
+            "etc_price_etc_etc_price_etc_etc_price_etc_price_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_etc_

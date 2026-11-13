@@ -1,0 +1,30 @@
+ {
+    "company": "WORLD CATERING",
+    "date": "FIVE STAR CASH & CARRY",
+    "address": [
+        "623 & 622 Plaza Seri Setia",
+        "PLACE SERI",
+        "9/1",
+        "47300 PJ",
+        "SELANGOR"
+    ],
+    "phone": [
+        "603-7877 9712",
+        "POST"
+    ],
+    "toll-free": "00610435072",
+    "tax_number": "000610435072",
+    "service_price": [
+        "19.80",
+        "19.80"
+    ],
+    "total": {
+        "total_price": "19.80",
+        "cashprice": "50.00",
+        "changeprice": "30.20",
+        "service_price": "1.12",
+        "taxprice": "1.12",
+        "service_price_taxprice": "0.00",
+        "service_price_taxprice": "0.00"
+    }
+}

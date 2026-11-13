@@ -1,0 +1,18 @@
+ {
+    "company": "M.D.I.Y.",
+    "date": "15-03-13",
+    "address": {
+        "first aid kit": "CGI/1",
+        "service ID": "9061496",
+        "planning date": "RC22 - 24/288",
+        "service charge": "10.00",
+        "tax": "12.00",
+        "service_charge_price": "12.00",
+        "tax_price": "12.00",
+        "service_price_tax_price": "12.00",
+        "service_price_tax_price_tax_price": "12.00",
+        "service_price_tax_price_tax_price_tax_price": "12.00",
+        "service_price_tax_price_tax_price_tax_price_tax_price": "12.00",
+        "service_price_tax_price_tax_price_tax_price_tax_price_tax_price": "12.00",
+        "service_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price": "12.00",
+        "service_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax

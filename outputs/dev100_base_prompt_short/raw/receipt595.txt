@@ -1,0 +1,31 @@
+ {
+    "company": "TAAM SRI DENGHKIL, JALAN AIR HITAM",
+    "date": "28-05-2018",
+    "address": [
+        {
+            "landmark": "43800 DENGHKIL",
+            "city": "SELANGOR",
+            "state": "KELANGOR"
+        },
+        {
+            "landmark": "000670224384"
+        }
+    ],
+    "tax_number": "V001-539233",
+    "order_number": "139336",
+    "tax_price": [
+        {
+            "price": "113 CASHIER",
+            "tax_price": "0"
+        },
+        {
+            "price": "112.36"
+        }
+    ],
+    "cashier": {
+        "service_price": "106.00"
+    },
+    "total_price": {
+        "total_price": "106.00"
+    }
+}

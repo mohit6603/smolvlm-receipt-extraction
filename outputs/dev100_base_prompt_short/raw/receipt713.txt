@@ -1,0 +1,25 @@
+ {
+    "company": "POTTERS GARDEN SDN BHD",
+    "date": "11-06-2018",
+    "address": [
+        "BATU 11. Sg Buloh, 47000 Selangor",
+        "Tel": "016-667 0982, 016-333 3812"
+    ],
+    "tax_number": "000392024064",
+    "tax_price": [
+        "1.00 SR",
+        "15.80 SR"
+    ],
+    "cashier": {
+        "name": "Administrator",
+        "address": [
+            "G/00002268",
+            "INV NO: G/00002268"
+        ]
+    },
+    "total_price": {
+        "price": "39.80",
+        "service_charge": "30.00",
+        "tax_price": "2.26"
+    }
+}

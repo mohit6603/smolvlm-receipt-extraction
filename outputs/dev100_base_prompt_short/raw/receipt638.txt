@@ -1,0 +1,11 @@
+ {
+    "company": "SWC ENTERPRISE Sdn Bhd",
+    "date": "02/01/2018",
+    "address": [
+        "48000 Ijok",
+        "Pasuat Niaga Ijok Permai",
+        "90001",
+        "123"
+    ],
+    "cashier": "123"
+}

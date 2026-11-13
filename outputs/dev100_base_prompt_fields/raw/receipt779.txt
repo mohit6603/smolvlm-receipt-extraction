@@ -1,0 +1,22 @@
+ {
+    "company": "Segi Cash & Carey Sdn.Bhd",
+    "date": "06 Feb 2017",
+    "counter": "02",
+    "invoice_no": "46640",
+    "date_of_invoice": "06 Feb 2017",
+    "price": "06.07",
+    "sub_total": {
+        "subtotal_price": "26.98",
+        "tax_price": "27.00",
+        "etc": "0.02"
+    },
+    "total_price": {
+        "total_price_incl": "27.00",
+        "total_price_incl_tax": "27.00",
+        "total_price_incl_tax_tax": "27.00",
+        "total_price_incl_tax_tax_price": "27.00",
+        "total_price_incl_tax_price_tax_price": "27.00",
+        "total_price_incl_tax_price_tax_price_tax_price": "27.00",
+        "total_price_incl_tax_price_tax_price_tax_price_tax_price": "27.00",
+        "total_price_incl_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price": "27.00",
+        "total_price_incl_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax_price_tax

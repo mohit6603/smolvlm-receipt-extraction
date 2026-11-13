@@ -1,0 +1,32 @@
+ {
+    "company": "AIK HUAT HARWALK",
+    "date": "13/11/2017",
+    "company_address": "ALAM",
+    "city": "JALAN SETIA INDH",
+    "state": "INDH",
+    "zip": "92277-9",
+    "country": "ALAM"
+}
+{
+    "total_price": "15.09",
+    "cashprice": [
+        "CSP0415639",
+        "A019"
+    ],
+    "total_etc": {
+        "total_price": "15.00",
+        "discountprice": "0.00",
+        "price": "16.00"
+    },
+    "total_changeprice": [
+        "0.00",
+        "0.00"
+    ],
+    "service_chargeprice": [
+        "0.00",
+        "0.00"
+    ],
+    "tax_price": {
+        "tax_price": "0.91"
+    }
+}

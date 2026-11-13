@@ -1,0 +1,118 @@
+ {
+    "company": "KEDAI PAPAN YEW CHUAN",
+    "date": "11/05/2018",
+    "address": [
+        "LOT 276 JALAN BANTING",
+        "43800 DENGKIL SELANGOR",
+        "03-87686092",
+        "GST ID: 000781500416"
+    ],
+    "tax_price": [
+        "017-6057770",
+        "CS00012658",
+        "Date: 11/05/2018",
+        "16:52:00"
+    ],
+    "service_charge": [
+        "0.00",
+        "0.00"
+    ],
+    "tax_price": [
+        "68.90",
+        "68.90"
+    ],
+    "service_charge_amount": [
+        "68.90",
+        "68.90"
+    ],
+    "total_price": [
+        "68.90",
+        "68.90"
+    ],
+    "total_price_tax_amount": [
+        "3.90",
+        "3.90"
+    ],
+    "total_price_service_charge": [
+        "65.00",
+        "65.00"
+    ],
+    "total_price_service_charge_amount": [
+        "3.90",
+        "3.90"
+    ],
+    "total_price_service_charge_tax": [
+        "68.90",
+        "68.90"
+    ],
+    "total_price_service_charge_amount": [
+        "68.90",
+        "68.90"
+    ],
+    "total_price_service_charge_tax": [
+        "68.90",
+        "68.90"
+    ],
+    "total_price_service_charge_amount": [
+        "68.90",
+        "68.90"
+    ],
+    "total_price_service_charge_tax": [
+        "68.90",
+        "68.90"
+    ],
+    "total_price_service_charge_amount": [
+        "68.90",
+        "68.90"
+    ],
+    "total_price_service_charge_tax": [
+        "68.90",
+        "68.90"
+    ],
+    "total_price_service_charge_amount": [
+        "68.90",
+        "68.90"
+    ],
+    "total_price_service_charge_tax": [
+        "68.90",
+        "68.90"
+    ],
+    "total_price_service_charge_amount": [
+        "68.90",
+        "68.90"
+    ],
+    "total_price_service_charge_tax": [
+        "68.90",
+        "68.90"
+    ],
+    "total_price_service_charge_amount": [
+        "68.90",
+        "68.90"
+    ],
+    "total_price_service_charge_tax": [
+        "68.90",
+        "68.90"
+    ],
+    "total_price_service_charge_amount": [
+        "68.90",
+        "68.90"
+    ],
+    "total_price_service_charge_tax": [
+        "68.90",
+        "68.90"
+    ],
+    "total_price_service_charge_amount": [
+        "68.90",
+        "68.90"
+    ],
+    "total_price_service_charge_tax": [
+        "68.90",
+        "68.90"
+    ],
+    "total_price_service_charge_amount": [
+        "68.90",
+        "68.90"
+    ],
+    "total_price_service_charge_tax": [
+        "68.90",
+        "6

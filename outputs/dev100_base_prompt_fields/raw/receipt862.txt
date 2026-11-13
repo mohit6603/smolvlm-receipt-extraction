@@ -1,0 +1,42 @@
+ {
+    "company": {
+        "date": "10-01-16",
+        "date_time": "14:46",
+        "sho2_b030_S000310319",
+        "operator_trainee": {
+            "company_name": "SHO2 B0303",
+            "service_price": "14.46",
+            "service_price_tax": "123456-X",
+            "service_price_tax_refund": "0.46",
+            "tax_price": "0.00",
+            "tax_price_tax_refund": "0.46"
+        },
+        "tax_price_tax_refund": "0.00"
+    },
+    "total": {
+        "total_price": "14.46",
+        "total_price_tax": "123456-X",
+        "total_price_tax_refund": "0.00",
+        "tax_price": "0.00",
+        "tax_price_tax_refund": "0.46"
+    },
+    "total_amount": {
+        "total_price": "14.46",
+        "total_price_tax": "123456-X",
+        "total_price_tax_refund": "0.00",
+        "service_price": "14.46",
+        "service_price_tax_refund": "0.00"
+    },
+    "total_price_tax": {
+        "tax_price": "0.00",
+        "service_price": "123456-X",
+        "service_price_tax_refund": "0.00"
+    },
+    "service_price": {
+        "service_price_tax": "123456-X",
+        "service_price_tax_refund": "0.00"
+    },
+    "service_price_tax_refund": "0.00",
+    "service_price_tax_refund_tax_refund": "0.00"
+}
+```

@@ -1,0 +1,54 @@
+ {
+    "company": "ENW Hardware Centre (M) Sdn. Bhd.",
+    "date": "14/04/2018",
+    "tax_number": "03-7832 6929",
+    "tax_price": "012-659 9829",
+    "cash_sale_price": "03-7832 6929",
+    "items": [
+        {
+            "nm": "AVEW5",
+            "price": "99.00",
+            "price_at_RM": "99.00 SR"
+        },
+        {
+            "nm": "VEWT5",
+            "price": "1.00",
+            "price_at_RM": "99.00 SR"
+        },
+        {
+            "nm": "5L. T. "Nippon" Vinyl EasyWash.",
+            "price": "30.00",
+            "price_at_RM": "30.00 SR"
+        },
+        {
+            "nm": "Cristin 4" Blue Stripe Roller Refill.",
+            "price": "3.50",
+            "price_at_RM": "3.50 SR"
+        },
+        {
+            "nm": "1" Nylon Paint Brush.",
+            "price": "2.50",
+            "price_at_RM": "2.50 SR"
+        },
+        {
+            "nm": "4" x 2"4" Roller Handle.",
+            "price": "21.00",
+            "price_at_RM": "21.00 SR"
+        },
+        {
+            "nm": "Clipsal 4" 4g 1w Switch.",
+            "price": "21.00",
+            "price_at_RM": "21.00 SR"
+        }
+    ],
+    "total_amount": {
+        "total_amount_price": "156.00",
+        "total_amount_price_at_RM": "0.00"
+    },
+    "total_items_incl": {
+        "total_items_incl_price": "156.00",
+        "total_items_incl_price_at_RM": "0.00"
+    },
+    "total_amount_price": "156.00",
+    "total_price_at_RM": "156.00"
+}

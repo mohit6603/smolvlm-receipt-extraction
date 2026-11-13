@@ -1,0 +1,39 @@
+ {
+    "company": "GARDENIA BAKERIES (KL) SDN BHD (139386 X)",
+    "date": "22/09/2017",
+    "tax_number": "7922F711",
+    "street": "LOT 3, Jalan Pelabur 23/1",
+    "city": "JALAN SS 15/4B",
+    "state": "SELANGOR",
+    "province": "SELANGOR",
+    "telephone": "03-55423228",
+    "fax": "03-55423213",
+    "tax_number": "0090381399040",
+    "service_price": [
+        "GST": "10.52",
+        "AMT": "4.26"
+    ],
+    "cash_invoice": {
+        "invoice_no": "7922F711",
+        "cash_invoice_no": "7922F711",
+        "tax_price": "7.92"
+    },
+    "total_supplies": {
+        "total_supplies_price": "18.92",
+        "total_supplies_price_cashprice": "14.40",
+        "total_supplies_price_cashprice_taxprice": "10.08",
+        "total_supplies_price_taxprice": "12.00",
+        "total_supplies_price_serviceprice": "15.50",
+        "total_supplies_price_serviceprice_taxprice": "19.95",
+        "total_supplies_price_serviceprice_serviceprice_taxprice": "15.00"
+    },
+    "total_supplies_total": {
+        "total_supplies_price": "56.93",
+        "total_supplies_price_cashprice": "56.93",
+        "total_supplies_price_serviceprice": "56.93",
+        "total_supplies_price_serviceprice_taxprice": "56.93"
+    },
+    "total_supplies_total_total": {
+        "total_supplies_price": "79.26"
+    }
+}

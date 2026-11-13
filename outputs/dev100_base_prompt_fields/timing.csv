@@ -1,0 +1,101 @@
+name,seconds,image_size,image_tokens,prompt_tokens,output_tokens,hit_max_tokens,peak_memory_gb,valid,error
+receipt2,9.27,439x1004,576,1611,934,True,1.53,False,hit max_tokens; json_error: Unterminated string starting at at char 1073
+receipt13,9.54,747x1412,832,1875,934,True,1.54,False,hit max_tokens; json_error: Unterminated string starting at at char 960
+receipt21,9.02,953x1629,832,1875,934,True,1.54,False,hit max_tokens; json_error: Unterminated string starting at at char 2306
+receipt30,9.05,1080x1527,832,1875,934,True,1.54,False,hit max_tokens; json_error: Unterminated string starting at at char 609
+receipt38,8.49,591x1711,576,1611,934,True,1.54,False,hit max_tokens; json_error: Unterminated string starting at at char 2091
+receipt46,8.98,1080x1527,832,1875,934,True,1.54,False,hit max_tokens; json_error: Unterminated string starting at at char 518
+receipt55,8.95,1080x1528,832,1875,934,True,1.54,False,hit max_tokens; json_error: Unterminated string starting at at char 3754
+receipt69,9.78,888x1718,832,1875,934,True,1.54,False,hit max_tokens; json_error: Unterminated string starting at at char 3873
+receipt85,8.87,932x2067,576,1611,934,True,1.54,False,hit max_tokens; json_error: Expecting ':' delimiter at char 202
+receipt93,8.62,741x1509,576,1611,934,True,1.54,False,hit max_tokens; json_error: Unterminated string starting at at char 1648
+receipt107,9.12,933x1697,832,1875,934,True,1.54,False,"hit max_tokens; json_error: Expecting ',' delimiter at char 414"
+receipt117,8.65,935x1970,576,1611,934,True,1.54,False,hit max_tokens; json_error: Unterminated string starting at at char 489
+receipt126,9.08,935x1859,832,1875,934,True,1.54,False,hit max_tokens; json_error: Unterminated string starting at at char 421
+receipt135,8.59,932x1907,576,1611,934,True,1.54,False,hit max_tokens; json_error: Expecting ':' delimiter at char 81
+receipt145,8.66,936x2283,576,1611,934,True,1.54,False,hit max_tokens; json_error: Unterminated string starting at at char 2065
+receipt152,8.81,615x1491,576,1611,934,True,1.54,False,hit max_tokens; json_error: Unterminated string starting at at char 2561
+receipt161,9.01,884x1610,832,1875,934,True,1.54,False,hit max_tokens; json_error: Unterminated string starting at at char 207
+receipt175,8.93,932x2132,576,1611,934,True,1.54,False,hit max_tokens; json_error: Unterminated string starting at at char 495
+receipt182,9.90,744x1335,832,1875,934,True,1.54,False,hit max_tokens; json_error: Unterminated string starting at at char 630
+receipt190,9.63,942x2020,576,1611,934,True,1.54,False,hit max_tokens; json_error: Unterminated string starting at at char 2877
+receipt199,8.72,714x1463,576,1611,934,True,1.54,False,hit max_tokens; json_error: Expecting ':' delimiter at char 167
+receipt207,8.62,698x1448,576,1611,934,True,1.54,False,"hit max_tokens; json_error: Expecting ',' delimiter at char 188"
+receipt213,9.57,841x1424,832,1875,934,True,1.54,False,hit max_tokens; json_error: Expecting property name enclosed in double quotes at char 1
+receipt230,9.03,850x2023,576,1611,934,True,1.54,False,hit max_tokens; json_error: Unterminated string starting at at char 731
+receipt242,8.70,729x1936,576,1611,934,True,1.54,False,hit max_tokens; json_error: Expecting ':' delimiter at char 82
+receipt259,8.64,708x1699,576,1611,934,True,1.54,False,hit max_tokens; json_error: Expecting value at char 1832
+receipt265,8.71,888x2269,576,1611,934,True,1.54,False,hit max_tokens; json_error: Expecting property name enclosed in double quotes at char 2091
+receipt276,9.37,707x1230,832,1875,934,True,1.54,False,hit max_tokens; json_error: Unterminated string starting at at char 284
+receipt284,9.54,4961x7016,832,1875,934,True,1.54,False,hit max_tokens; json_error: Unterminated string starting at at char 17
+receipt292,9.43,4961x7016,832,1875,934,True,1.54,False,hit max_tokens; json_error: Expecting value at char 4532
+receipt300,9.37,4953x6993,832,1875,934,True,1.54,False,hit max_tokens; json_error: Unterminated string starting at at char 1085
+receipt309,9.39,4945x6981,832,1875,934,True,1.54,False,hit max_tokens; json_error: Unterminated string starting at at char 2364
+receipt316,9.36,623x1207,832,1875,934,True,1.54,False,hit max_tokens; json_error: Unterminated string starting at at char 2578
+receipt326,9.28,616x1192,832,1875,934,True,1.54,False,hit max_tokens; json_error: Unterminated string starting at at char 1838
+receipt334,9.29,616x1196,832,1875,934,True,1.54,False,hit max_tokens; json_error: Unterminated string starting at at char 780
+receipt341,8.79,612x1254,576,1611,934,True,1.54,False,hit max_tokens; json_error: Unterminated string starting at at char 3492
+receipt351,9.94,616x1200,832,1875,934,True,1.54,False,hit max_tokens; json_error: Unterminated string starting at at char 4382
+receipt358,9.52,616x1182,832,1875,934,True,1.54,False,hit max_tokens; json_error: Unterminated string starting at at char 132
+receipt366,9.83,616x1200,832,1875,934,True,1.54,False,hit max_tokens; json_error: Unterminated string starting at at char 2352
+receipt376,9.46,888x1681,832,1875,934,True,1.54,False,hit max_tokens; json_error: Unterminated string starting at at char 2536
+receipt384,8.77,812x2214,576,1611,934,True,1.54,False,hit max_tokens; json_error: Unterminated string starting at at char 2524
+receipt394,8.77,928x2068,576,1611,934,True,1.54,False,hit max_tokens; json_error: Unterminated string starting at at char 2894
+receipt402,9.14,932x1432,832,1875,934,True,1.54,False,hit max_tokens; json_error: Unterminated string starting at at char 2817
+receipt410,9.39,731x1324,832,1875,934,True,1.54,False,hit max_tokens; json_error: Unterminated string starting at at char 1059
+receipt420,8.68,436x1488,576,1611,934,True,1.54,False,hit max_tokens; json_error: Expecting ':' delimiter at char 49
+receipt427,9.53,4961x7016,832,1875,934,True,1.54,False,hit max_tokens; json_error: Unterminated string starting at at char 1929
+receipt436,5.76,4961x7016,832,1875,517,False,1.54,False,"schema_error: unknown keys ['service_price', 'service_price_in_tax', 'service_price_in_tax_price', 'service_price_in_tax_price_in_line', 'service_price_in_tax_price_in_tax', 'total_amount', 'total_amount_total']"
+receipt444,9.18,741x1428,832,1875,934,True,1.54,False,hit max_tokens; json_error: Expecting value at char 2095
+receipt452,8.78,621x1526,576,1611,934,True,1.54,False,hit max_tokens; json_error: Unterminated string starting at at char 2786
+receipt459,9.43,4945x6981,832,1875,934,True,1.54,False,hit max_tokens; json_error: Expecting property name enclosed in double quotes at char 1
+receipt469,8.52,619x1475,576,1611,934,True,1.54,False,hit max_tokens; json_error: Unterminated string starting at at char 2546
+receipt478,8.78,623x1471,576,1611,934,True,1.54,False,hit max_tokens; json_error: Expecting value at char 2709
+receipt488,8.50,623x1719,576,1611,934,True,1.54,False,hit max_tokens; json_error: Unterminated string starting at at char 2663
+receipt496,8.63,619x1479,576,1611,934,True,1.54,False,hit max_tokens; json_error: Expecting property name enclosed in double quotes at char 3898
+receipt505,3.34,591x1783,576,1611,296,False,1.54,False,"schema_error: unknown keys ['menu', 'total_amount', 'total_price']"
+receipt514,9.17,612x984,832,1875,934,True,1.54,False,hit max_tokens; json_error: Unterminated string starting at at char 421
+receipt525,9.39,4961x7016,832,1875,934,True,1.54,False,hit max_tokens; json_error: Unterminated string starting at at char 531
+receipt533,9.67,4961x7016,832,1875,934,True,1.54,False,hit max_tokens; json_error: Unterminated string starting at at char 3346
+receipt539,9.67,4961x7016,832,1875,934,True,1.54,False,hit max_tokens; json_error: Unterminated string starting at at char 2281
+receipt551,9.16,757x1204,832,1875,934,True,1.54,False,hit max_tokens; json_error: Unterminated string starting at at char 907
+receipt562,9.13,932x1659,832,1875,934,True,1.54,False,hit max_tokens; json_error: Unterminated string starting at at char 2479
+receipt576,9.09,936x1741,832,1875,934,True,1.54,False,hit max_tokens; json_error: Unterminated string starting at at char 2128
+receipt583,9.26,748x1271,832,1875,934,True,1.54,False,hit max_tokens; json_error: Unterminated string starting at at char 2578
+receipt595,8.77,932x2167,576,1611,934,True,1.54,False,hit max_tokens; json_error: Unterminated string starting at at char 661
+receipt606,8.84,928x2104,576,1611,934,True,1.54,False,hit max_tokens; json_error: Unterminated string starting at at char 1267
+receipt615,4.38,790x1634,576,1611,424,False,1.54,False,"schema_error: unknown keys ['order_number', 'tax_price', 'total_price', 'total_total_price', 'total_total_total_price', 'total_total_total_total_price']"
+receipt625,8.76,608x1830,576,1611,934,True,1.54,False,hit max_tokens; json_error: Unterminated string starting at at char 2177
+receipt631,9.52,758x1559,576,1611,934,True,1.54,False,hit max_tokens; json_error: Unterminated string starting at at char 2256
+receipt638,9.57,2481x3508,832,1875,934,True,1.54,False,hit max_tokens; json_error: Unterminated string starting at at char 1129
+receipt648,9.00,1080x1528,832,1875,934,True,1.54,False,hit max_tokens; json_error: Unterminated string starting at at char 3816
+receipt658,8.95,928x1771,832,1875,934,True,1.54,False,hit max_tokens; json_error: Unterminated string starting at at char 1145
+receipt669,8.73,710x2030,576,1611,934,True,1.54,False,hit max_tokens; json_error: Unterminated string starting at at char 2076
+receipt682,9.05,933x1837,832,1875,934,True,1.54,False,hit max_tokens; json_error: Unterminated string starting at at char 230
+receipt694,8.50,936x1976,576,1611,934,True,1.54,False,hit max_tokens; json_error: Unterminated string starting at at char 1342
+receipt704,9.09,932x1781,832,1875,934,True,1.54,False,hit max_tokens; json_error: Unterminated string starting at at char 2795
+receipt713,5.94,936x1892,576,1611,606,False,1.54,True,
+receipt721,8.37,928x2107,576,1611,934,True,1.54,False,hit max_tokens; json_error: Unterminated string starting at at char 2222
+receipt729,8.90,746x1212,832,1875,934,True,1.54,False,hit max_tokens; json_error: Expecting property name enclosed in double quotes at char 2229
+receipt742,8.86,709x1233,832,1875,934,True,1.54,False,"hit max_tokens; json_error: Expecting ',' delimiter at char 797"
+receipt753,15.61,792x1141,832,1875,934,True,1.61,False,hit max_tokens; json_error: Unterminated string starting at at char 372
+receipt768,16.80,724x1440,832,1875,934,True,1.61,False,hit max_tokens; json_error: Expecting value at char 2492
+receipt779,14.86,698x1708,576,1611,934,True,1.61,False,hit max_tokens; json_error: Unterminated string starting at at char 795
+receipt794,16.29,745x1158,832,1875,934,True,1.61,False,hit max_tokens; json_error: Unterminated string starting at at char 234
+receipt801,14.60,4961x7016,832,1875,934,True,1.61,False,hit max_tokens; json_error: Expecting property name enclosed in double quotes at char 1
+receipt812,14.85,1654x2338,832,1875,934,True,1.61,False,hit max_tokens; json_error: Expecting ':' delimiter at char 104
+receipt820,12.90,612x1232,576,1611,934,True,1.61,False,"hit max_tokens; json_error: Expecting ',' delimiter at char 3726"
+receipt832,14.32,621x1338,576,1611,934,True,1.61,False,hit max_tokens; json_error: Expecting property name enclosed in double quotes at char 3700
+receipt838,14.10,616x1224,832,1875,934,True,1.61,False,hit max_tokens; json_error: Unterminated string starting at at char 139
+receipt851,12.95,880x1856,576,1611,934,True,1.61,False,hit max_tokens; json_error: Unterminated string starting at at char 1945
+receipt862,6.76,884x1826,576,1611,492,False,1.61,False,json_error: Expecting ':' delimiter at char 107
+receipt870,13.60,968x1931,832,1875,934,True,1.61,False,hit max_tokens; json_error: Unterminated string starting at at char 152
+receipt879,12.19,888x1644,832,1875,934,True,1.61,False,hit max_tokens; json_error: Unterminated string starting at at char 2518
+receipt888,11.82,884x1667,832,1875,934,True,1.61,False,hit max_tokens; json_error: Expecting value at char 4717
+receipt896,13.30,4961x7016,832,1875,934,True,1.61,False,hit max_tokens; json_error: Unterminated string starting at at char 2776
+receipt905,11.66,625x1076,832,1875,934,True,1.61,False,hit max_tokens; json_error: Unterminated string starting at at char 2668
+receipt913,9.13,4961x7016,832,1875,743,False,1.61,True,
+receipt922,10.55,623x1475,576,1611,934,True,1.61,False,hit max_tokens; json_error: Unterminated string starting at at char 2861
+receipt933,10.21,627x1199,832,1875,934,True,1.61,False,hit max_tokens; json_error: Unterminated string starting at at char 2520
+receipt950,10.55,4961x7016,832,1875,934,True,1.61,False,hit max_tokens; json_error: Unterminated string starting at at char 1095
+receipt960,9.98,794x1708,576,1611,934,True,1.61,False,hit max_tokens; json_error: Expecting property name enclosed in double quotes at char 2683

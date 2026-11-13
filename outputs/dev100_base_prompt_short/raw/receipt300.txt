@@ -1,0 +1,71 @@
+ {
+    "company": "AEON CO.",
+    "date": "12/10/2021",
+    "address": [
+        {
+            "line_1": "126926-H",
+            "service_code": "3RD FLR",
+            "service_price": "14.999",
+            "service_price_price": "5.00"
+        },
+        {
+            "line_2": "AEON TAMAN MALURI SC",
+            "service_price": "18.295",
+            "service_price_price": "18.295"
+        },
+        {
+            "line_3": "JLN JEJAKA",
+            "service_price": "12.899",
+            "service_price_price": "12.899"
+        },
+        {
+            "line_4": "TAMAN MALURI",
+            "service_price": "12.899",
+            "service_price_price": "12.899"
+        },
+        {
+            "line_5": "KUALA LUMPUR",
+            "service_price": "12.899",
+            "service_price_price": "12.899"
+        },
+        {
+            "line_6": "SHOPPING HOURS",
+            "service_price": "002017394688",
+            "service_price_price": "002017394688"
+        },
+        {
+            "line_7": "SUN-THU:10000 HRS - 2230 HRS",
+            "service_price": "2300"
+        },
+        {
+            "line_8": "FRI-SAT: 1000 HRS - 2300 HRS",
+            "service_price": "2300"
+        },
+        {
+            "line_9": "TRI-THU:1000 HRS - 2230 HRS",
+            "service_price": "2230"
+        },
+        {
+            "line_10": "SUN-THU:1000 HRS - 2230 HRS",
+            "service_price": "2300"
+        }
+    ],
+    "sub_total": {
+        "subtotal_price": "98.37",
+        "subtotal_price_price": "98.37"
+    },
+    "total_total_price": {
+        "total_price_price": "98.37",
+        "tax_price": "98.37",
+        "change_price": "1.65"
+    },
+    "total_total_cash": {
+        "total_cash_price": "1000.00"
+    },
+    "change_amount": {
+        "change_amount_price": "1.65"
+    },
+    "service_charge": {
+        "service_charge_price": "92.80"
+    }
+}

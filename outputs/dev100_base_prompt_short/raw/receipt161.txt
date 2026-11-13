@@ -1,0 +1,29 @@
+ {
+    "company": "99 SPEED MART S/B (B)",
+    "date": "09-04-PM",
+    "address": [
+        "LOT P. 2811, JALAN ANGHA, TAMAN BERKELEY",
+        "41150 KLANG, SELANGOR",
+        "41150 KLANG, SELANGOR",
+        "118-11 SRI SINI SRI SINI",
+        "GST ID: NO: 000181747712"
+    ],
+    "service_charge": [
+        "549319",
+        "17-02-18",
+        "17-02-18",
+        "17-02-18"
+    ],
+    "total_sales": {
+        "total_sales_price": "213.00",
+        "cashprice": "213.00",
+        "changeprice": ".00"
+    },
+    "gst_summary": {
+        "gst_summary_price": "200.94",
+        "tax_price": "12.06"
+    },
+    "total_sales": {
+        "total_sales_price": "213.00"
+    }
+}

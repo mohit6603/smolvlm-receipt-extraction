@@ -1,0 +1,31 @@
+ {
+    "company": "99 SPEED MART S/B (S19537-X) LOT P. T. 73198",
+    "date": "09:46PM",
+    "service_price": [
+        {
+            "service_price_number": "561915",
+            "service_price_unit": "RM14.20 s"
+        },
+        {
+            "service_price_number": "561915",
+            "service_price_unit": "RM14.20 s"
+        }
+    ],
+    "tax_price": {
+        "tax_price_number": "000181747712",
+        "tax_price_unit": "RM15.00"
+    },
+    "service_price_total": {
+        "service_price_total_number": "559 TIGER BEER BOTTLE 660ML",
+        "service_price_total_unit": "RM14.20 s"
+    },
+    "service_price_change": {
+        "service_price_change_unit": "RM.80"
+    },
+    "service_price_change_amount": {
+        "service_price_change_amount_number": "13.40"
+    },
+    "service_price_total": {
+        "service_price_total_number": "559 TIGER BEER BOTTLE 660ML"
+    }
+}

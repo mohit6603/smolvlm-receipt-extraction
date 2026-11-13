@@ -1,0 +1,29 @@
+ {
+    "company": " RESTORAN WAN SHENG",
+    "date": "19/9",
+    "address": [
+        "002043319-W",
+        "Jalan Temenggung 19/9",
+        "Seksysen 9",
+        "Bandar Mahkota Cheras, 43200 Cheras, Selangor",
+        "GST REG No: 001335787520"
+    ],
+    "tax_invoice": {
+        "invoice_number": "1053110",
+        "cashier_name": "Thandar",
+        "cashier_address": [
+            "19-03-2018",
+            "18:08:38"
+        ],
+        "service_price": "5.66",
+        "service_price_tax": "0.34",
+        "service_price_tax_amount": "6.00"
+    },
+    "total_price": {
+        "total_price_tax_amount": "6.00",
+        "total_price_tax_service_charge": "0.34"
+    },
+    "total_cash": {
+        "total_cash_price": "6.00"
+    }
+}
