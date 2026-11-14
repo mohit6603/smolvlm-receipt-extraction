@@ -1,0 +1,4 @@
+receipt,split,field,label_value,suspected_correct_value,reason,checked_against_image,label_changed
+receipt38,train (dev100),address,"AVTIVO PLAZA,LOT B-F-11, BLOCK B NO1.JALAN PJU 9/1,D'SARA AVEVUE BANDAR SRI D'SARA, 52000 KL","ACTIVO PLAZA ... D'SARA AVENUE ...","""AVTIVO"" and ""AVEVUE"" look like typing slips for the place name Activo Plaza and the word AVENUE",no,no
+receipt13,train (dev100),address,"NO.113G & 115G, JALAN SETIA GEMBILANG U13/BG ...","... JALAN SETIA GEMILANG ...","The street is Jalan Setia Gemilang; the model wrote GEMILANG. The label may have a typing slip",no,no
+receipt316,train (dev100),address,"95, BEACH ROAD, 10300 PENANG. 10400 PENANG.","95, BEACH ROAD, 10300 PENANG.","Two different postcodes in one address; the second may come from another line of the receipt",no,no

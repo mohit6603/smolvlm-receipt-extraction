@@ -12,6 +12,8 @@ models/SmolVLM-256M-Instruct/
 *.pt
 *.pth
 *.bin
+models/ft/*/epoch*/
+models/ft/*/last/
 
 # Fine-tuning data cache: rebuilt by src/make_finetune_data.py
 finetune/
