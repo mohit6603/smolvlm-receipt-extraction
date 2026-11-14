@@ -1,0 +1,17 @@
+{
+    "company": "AMANO MALAYSIA SDN BHD",
+    "date": "30/04/2017",
+    "address": "12 JALAN PENGACARA 11/48 TEMASAYA INDUSTRIAL PARKING",
+    "tax_number": "001137704360",
+    "line_items": [
+        {
+            "description": "A KM-NO.0002",
+            "quantity": 11,
+            "unit_price": "11",
+            "amount": "29"
+        }
+    ],
+    "total": "1.89",
+    "tax_amount": "0.06",
+    "service_charge": null
+}

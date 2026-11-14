@@ -1,0 +1,17 @@
+{
+    "company": "BRODVIEW MARKETING SDH BHD",
+    "date": "03/06/2017",
+    "address": "NO. 9, G JALAN DINAR D U3, TAMAN SUBANG PENDARANA, SEK.U3, 40150 SHAH ALAM,ELANGSAH",
+    "tax_number": "000203587584",
+    "line_items": [
+        {
+            "description": "HR MABG 00% 24 X385 (2K)",
+            "quantity": 1,
+            "unit_price": "18.00",
+            "amount": "18.00"
+        }
+    ],
+    "total": "18.00",
+    "tax_amount": "1.02",
+    "service_charge": null
+}

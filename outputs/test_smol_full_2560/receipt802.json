@@ -1,0 +1,41 @@
+{
+    "company": "THE GEOVENTURE",
+    "date": "6/4/2018",
+    "address": "C1 SEAFOOD, BERJAYA WATERFRONT COMPLEX, 88 JALAN LABRAHIM SULTAN, JOHOR BAHRU, JOHOR",
+    "tax_number": "001699237888",
+    "line_items": [
+        {
+            "description": "S SPECIAL TG TOWER 01",
+            "quantity": 1,
+            "unit_price": "75.47",
+            "amount": "75.47"
+        },
+        {
+            "description": "S ICED GAFE LATTER",
+            "quantity": 1,
+            "unit_price": "8.58",
+            "amount": "8.58"
+        },
+        {
+            "description": "S SERVICE CHARG",
+            "quantity": 1,
+            "unit_price": "92.46",
+            "amount": "92.46"
+        },
+        {
+            "description": "S TOTAL",
+            "quantity": 1,
+            "unit_price": "5.45",
+            "amount": "5.45"
+        },
+        {
+            "description": "GST 6% ON RDM",
+            "quantity": 1,
+            "unit_price": "98.00",
+            "amount": "98.00"
+        }
+    ],
+    "total": "98.00",
+    "tax_amount": "5.54",
+    "service_charge": null
+}

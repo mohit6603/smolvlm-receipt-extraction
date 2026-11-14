@@ -1,0 +1,41 @@
+{
+    "company": "BECON STATIONER",
+    "date": "13-11-2017",
+    "address": "NO.41G,LUN SS21/60, DAMANSARA UTAMA,47400 PJ, SELANGOR.",
+    "tax_number": "000670859264",
+    "line_items": [
+        {
+            "description": "H/COVER F/SCAP BOOK 300PGS (NN)",
+            "quantity": 3,
+            "unit_price": "7.20",
+            "amount": "21.60"
+        },
+        {
+            "description": "ACKT-II F/CASTELL 75GMSS",
+            "quantity": 120,
+            "unit_price": "5.70",
+            "amount": "5.70"
+        },
+        {
+            "description": "NOTE BOOK SPIRAL 202 Crown",
+            "quantity": 2,
+            "unit_price": "1.40",
+            "amount": "2.80"
+        },
+        {
+            "description": "DEAL74#5 REAMS INK PLUS SIMILI Paper A4 80",
+            "quantity": 4,
+            "unit_price": "2.80",
+            "amount": "240.00"
+        },
+        {
+            "description": "(GST)",
+            "quantity": 4,
+            "unit_price": "60.00",
+            "amount": "15.28"
+        }
+    ],
+    "total": "30.10",
+    "tax_amount": "15.28",
+    "service_charge": null
+}

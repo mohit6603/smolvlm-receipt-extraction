@@ -1,0 +1,83 @@
+{
+    "company": "AEON CO. (M) BHD",
+    "date": "03/06/2018",
+    "address": "3RD FLR, AEON TAMAN MALURI SC JLN JEJAKA, TAMAN MALURI CHERAS,55100 KUALA LUMPUR SHOPPING HOURS SUN-THU:1000 HRS - 2230 HRS FRI-Sat:1000 HRS - 2300 HRS",
+    "tax_number": null,
+    "line_items": [
+        {
+            "description": "CHEK HUP 2N1",
+            "quantity": 1,
+            "unit_price": "-2.57",
+            "amount": "-2.57"
+        },
+        {
+            "description": "LUCOZADE SPORT",
+            "quantity": 1,
+            "unit_price": "22.50",
+            "amount": "7.90"
+        },
+        {
+            "description": "JAPAN SUN FUJI",
+            "quantity": 1,
+            "unit_price": "7.90",
+            "amount": "10.90"
+        },
+        {
+            "description": "CHILE ANGELENO",
+            "quantity": 1,
+            "unit_price": "4.99",
+            "amount": "-1.41"
+        },
+        {
+            "description": "BLUEYER",
+            "quantity": 1,
+            "unit_price": "8.00",
+            "amount": "4.80"
+        },
+        {
+            "description": "T. CHERRY HONEY",
+            "quantity": 1,
+            "unit_price": "5.40",
+            "amount": "5.40"
+        },
+        {
+            "description": "TOMATO PLUM",
+            "quantity": 1,
+            "unit_price": "2.50",
+            "amount": "2.50"
+        },
+        {
+            "description": "CUT FRUITS 1.99",
+            "quantity": 1,
+            "unit_price": "1.99",
+            "amount": "9.14"
+        },
+        {
+            "description": "GUAVA KING",
+            "quantity": 1,
+            "unit_price": "9.14",
+            "amount": "5.18"
+        },
+        {
+            "description": "CAVANDISH BANAN",
+            "quantity": 1,
+            "unit_price": "5.18",
+            "amount": "14.85"
+        },
+        {
+            "description": "US RED GLOBE",
+            "quantity": 1,
+            "unit_price": "14.85",
+            "amount": "5.75"
+        },
+        {
+            "description": "PAPAYA",
+            "quantity": 1,
+            "unit_price": "11.22",
+            "amount": "11.22"
+        }
+    ],
+    "total": "147.45",
+    "tax_amount": "0.00",
+    "service_charge": null
+}

@@ -1,0 +1,17 @@
+{
+    "company": "HAI-0 RAYA BHD",
+    "date": "15/12/2016",
+    "address": "KEPONG OUTLET",
+    "tax_number": "001600892928",
+    "line_items": [
+        {
+            "description": "HERBY PIPA GAO CONCENTRATE-TCM 2X 26.5000",
+            "quantity": 2,
+            "unit_price": "10.00",
+            "amount": "5.30"
+        }
+    ],
+    "total": "47.70",
+    "tax_amount": "2.70",
+    "service_charge": null
+}

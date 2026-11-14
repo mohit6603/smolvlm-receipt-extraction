@@ -1,0 +1,1 @@
+ {"company":"AMANO MALAYSIA SDN BHD","date":"30/04/2017","address":"12 JALAN PENGACARA U1/48 TEMASYA INDUSTRIAL PARK 40150 SHAH ALAM SELANGOR","tax_number":"001137704960","line_items":[{"description":"A N-No. 000230041700138","quantity":11,"unit_price":"11","amount":"29190"}],"total":"3.00","tax_amount":"17.00","service_charge":null}

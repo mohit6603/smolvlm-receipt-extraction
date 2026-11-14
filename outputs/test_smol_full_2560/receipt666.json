@@ -1,0 +1,17 @@
+{
+    "company": "BANDAR PUTTERI",
+    "date": "12/26",
+    "address": "NO.7-1,JALAN PUTTERI 7/71,4710 PULCHONG, EBLANGER",
+    "tax_number": "00039355472",
+    "line_items": [
+        {
+            "description": "10W LOWED BICK",
+            "quantity": 7,
+            "unit_price": "12.26",
+            "amount": "14.52"
+        }
+    ],
+    "total": "26.00",
+    "tax_amount": "1.47",
+    "service_charge": null
+}

@@ -1,0 +1,29 @@
+{
+    "company": "PRINT EXPERT SDN BHD",
+    "date": "12/01/2018",
+    "address": "NO 18, 20, 22, JALAN BUNGA TANJOR, 2/16, 40000 SHAH ALAM,25250588",
+    "tax_number": "00086677504",
+    "line_items": [
+        {
+            "description": "FOAMBOARD 91X46CM",
+            "quantity": 1,
+            "unit_price": "31.80",
+            "amount": "31.80"
+        },
+        {
+            "description": "ROLLUP BUNTING",
+            "quantity": 2,
+            "unit_price": "31.80",
+            "amount": "31.80"
+        },
+        {
+            "description": "FLYERS",
+            "quantity": 1,
+            "unit_price": "0.73",
+            "amount": "73.14"
+        }
+    ],
+    "total": "94.34",
+    "tax_amount": "5.66",
+    "service_charge": null
+}

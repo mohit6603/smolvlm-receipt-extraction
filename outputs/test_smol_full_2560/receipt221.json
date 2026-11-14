@@ -1,0 +1,29 @@
+{
+    "company": "POPULAR BOOK CO. (M) SDN BHD",
+    "date": "27/02/18",
+    "address": "NO 8, JALAN 7/118B, DESA TUN RAZAK 56000 KUALA LUMPUR, MALAYSIA AEON SHAH ALAM",
+    "tax_number": "001492992000",
+    "line_items": [
+        {
+            "description": "PB PVC A4 L-FLD PBX41.25",
+            "quantity": 2,
+            "unit_price": "1.15",
+            "amount": "2.30"
+        },
+        {
+            "description": "CANON CAL AS120V GREY",
+            "quantity": 2,
+            "unit_price": "3.90",
+            "amount": "-0.78"
+        },
+        {
+            "description": "CANON CAL AS120V GREY",
+            "quantity": 2,
+            "unit_price": "2.99",
+            "amount": "-2.99"
+        }
+    ],
+    "total": "40.99",
+    "tax_amount": "2.04",
+    "service_charge": null
+}

@@ -1,0 +1,23 @@
+{
+    "company": "LIVE9 PHARMACY SDN BHD",
+    "date": "31/03/2017",
+    "address": "69 JALAN MONAN U5/N, SEKESTEN U SUBANG BE",
+    "tax_number": "00098880096",
+    "line_items": [
+        {
+            "description": "HUURS",
+            "quantity": 4.9,
+            "unit_price": "4.90",
+            "amount": "4.90"
+        },
+        {
+            "description": "HUURS",
+            "quantity": 5.5,
+            "unit_price": "6.60",
+            "amount": "6.60"
+        }
+    ],
+    "total": "0.69",
+    "tax_amount": "0.69",
+    "service_charge": null
+}

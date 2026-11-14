@@ -1,0 +1,23 @@
+{
+    "company": "FY EAGLE ENTERPRISE",
+    "date": "24/05/2018",
+    "address": "NO. 42, JALAN PBS 14/11, TAMAN PERINDUSTRIAN BUKIT SERDANG, 43300 SERI KEMBANGAN, SELANGOR",
+    "tax_number": "00163156224",
+    "line_items": [
+        {
+            "description": "15894",
+            "quantity": 1,
+            "unit_price": "22.00",
+            "amount": "22.00"
+        },
+        {
+            "description": "15895",
+            "quantity": 1,
+            "unit_price": "22.00",
+            "amount": "22.00"
+        }
+    ],
+    "total": "49.06",
+    "tax_amount": "2.94",
+    "service_charge": null
+}

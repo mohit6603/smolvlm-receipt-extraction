@@ -1,0 +1,1 @@
+ {"company":"RAPID RAIL SERD BHD","date":"18/06/2018","address":"NO.1 JALAN PJU 1AV46, OFF JALAN LANGAN TERBANG PETALING JAYA SELANGOR 47301 PETALING JAYA SELANGOR 47301","tax_number":"001345261568","line_items":[{"description":"MEDIA nb 3097352783","quantity":3,"unit_price":"1.90","amount":"1.90"}],"total":"30.00","tax_amount":"0.50","service_charge":null}

@@ -1,0 +1,17 @@
+{
+    "company": "MR. DAKALBI SOLARIS",
+    "date": "22-05-2018",
+    "address": "NO.J-G-02, SOHO KI, SOLARIS MON TIO, 480 KL",
+    "tax_number": "000417619968",
+    "line_items": [
+        {
+            "description": "FRIED RICE 3 PAX",
+            "quantity": 1,
+            "unit_price": "71.00",
+            "amount": "71.00"
+        }
+    ],
+    "total": "71.00",
+    "tax_amount": "4.02",
+    "service_charge": null
+}

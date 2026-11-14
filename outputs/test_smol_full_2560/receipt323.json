@@ -1,0 +1,17 @@
+{
+    "company": "DIGIT TEL ECOMMUNICATIONS SDN BHD",
+    "date": "13/10/2017",
+    "address": "LOT LG 315, 1-UTAMA SHOPPING CENTRE, LEBUH BANDAR UTAMA, PETALING JAYA, 47800 SELANGOR",
+    "tax_number": "001211957248",
+    "line_items": [
+        {
+            "description": "POS LOGIN ID: DMG34013",
+            "quantity": 1,
+            "unit_price": "12:35",
+            "amount": "12:35"
+        }
+    ],
+    "total": "234.40",
+    "tax_amount": "0.40",
+    "service_charge": null
+}

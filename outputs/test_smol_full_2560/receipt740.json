@@ -1,0 +1,17 @@
+{
+    "company": "GUARDIAN HEALTH AND BEAUTY SDN BHD",
+    "date": "09/03/18",
+    "address": "100 MALL 1 HARLAND PURCHOR JAVA",
+    "tax_number": null,
+    "line_items": [
+        {
+            "description": "GASI",
+            "quantity": null,
+            "unit_price": null,
+            "amount": "10.00"
+        }
+    ],
+    "total": "9.95",
+    "tax_amount": null,
+    "service_charge": null
+}

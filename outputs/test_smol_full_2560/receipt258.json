@@ -1,0 +1,17 @@
+{
+    "company": "PERNIAGAN RIAANG",
+    "date": "10-05-2017",
+    "address": "27' T.S BASIN BESAR 400002",
+    "tax_number": "121064496",
+    "line_items": [
+        {
+            "description": "NO. 100 NO. 11CEMS:",
+            "quantity": 1,
+            "unit_price": "1.00",
+            "amount": "21.32"
+        }
+    ],
+    "total": "30.00",
+    "tax_amount": "1.28",
+    "service_charge": null
+}

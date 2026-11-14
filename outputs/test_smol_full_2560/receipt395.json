@@ -1,0 +1,29 @@
+{
+    "company": "eCOSWAY.COM SDN BHD",
+    "date": "29/07/2016",
+    "address": "LAND, 2ND, FLOOR, WISMAY, JALAN RAJA CHULAN, 50200 KUALA LUMPUR, MALAYSIA.",
+    "tax_number": "000212623360",
+    "line_items": [
+        {
+            "description": "BAGMASK",
+            "quantity": 2,
+            "unit_price": "1.40",
+            "amount": "51.60"
+        },
+        {
+            "description": "HYDRATING SPA MASK",
+            "quantity": 3,
+            "unit_price": "0.00",
+            "amount": "0.00"
+        },
+        {
+            "description": "VISIBLE SOFT MILK",
+            "quantity": 3,
+            "unit_price": "0.00",
+            "amount": "0.00"
+        }
+    ],
+    "total": "78.30",
+    "tax_amount": "4.43",
+    "service_charge": null
+}

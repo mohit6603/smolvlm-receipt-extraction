@@ -1,0 +1,35 @@
+{
+    "company": "GERBANG ALAF RESTAURANTS SDN BHD",
+    "date": "21/05/2018",
+    "address": "LEVEL 6, BANGUH, DAMANSARA UPTOWN3 NO.3, JALAN SS21/39,47400 PETALING JAYA SELANGOR",
+    "tax_number": "000504664064",
+    "line_items": [
+        {
+            "description": "NASI MCD AGSPI & TEELUR SET",
+            "quantity": 1,
+            "unit_price": null,
+            "amount": "14.95"
+        },
+        {
+            "description": "XTRA SAMBAL",
+            "quantity": 1,
+            "unit_price": null,
+            "amount": "1.00"
+        },
+        {
+            "description": "NASI LEMACURBGER",
+            "quantity": 1,
+            "unit_price": null,
+            "amount": "18.55"
+        },
+        {
+            "description": "L FRIES",
+            "quantity": 1,
+            "unit_price": null,
+            "amount": "18.55"
+        }
+    ],
+    "total": "3.98",
+    "tax_amount": "0.00",
+    "service_charge": null
+}

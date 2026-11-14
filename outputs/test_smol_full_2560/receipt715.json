@@ -1,0 +1,35 @@
+{
+    "company": "GREEN LANE PHARMACY SDN BHD",
+    "date": "1/8/2018",
+    "address": "33 JLN BANGAU 1,KEPONG BARU, 52100 KEPONG,KL",
+    "tax_number": "001888309248",
+    "line_items": [
+        {
+            "description": "1.JUAM006K AMOXICAP 500MG CAPSU",
+            "quantity": 1,
+            "unit_price": "6.00",
+            "amount": "6.00"
+        },
+        {
+            "description": "NOFLUX BAB 90MG 10",
+            "quantity": 2,
+            "unit_price": "4.51",
+            "amount": "9.01"
+        },
+        {
+            "description": "1.90X 4.51",
+            "quantity": 3,
+            "unit_price": "3.90",
+            "amount": "9.00"
+        },
+        {
+            "description": "4.00 X 2.70",
+            "quantity": 10,
+            "unit_price": "4.00",
+            "amount": "10.80"
+        }
+    ],
+    "total": "34.80",
+    "tax_amount": "0.51",
+    "service_charge": null
+}

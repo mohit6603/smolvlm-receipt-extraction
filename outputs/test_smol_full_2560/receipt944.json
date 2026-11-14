@@ -1,0 +1,71 @@
+{
+    "company": "CHICKEN BLACK BEPPER",
+    "date": "21/05/2018",
+    "address": "4, JALAN KEBUDAYAYA 1 TAMAN UNIVERSITI 81300, SKUDAI",
+    "tax_number": "001853",
+    "line_items": [
+        {
+            "description": "CHICKEN BLACK BEPPER",
+            "quantity": 2,
+            "unit_price": "21.08",
+            "amount": "37.60"
+        },
+        {
+            "description": "CHIC PASTA W TOMATO",
+            "quantity": 1,
+            "unit_price": "14.80",
+            "amount": "14.80"
+        },
+        {
+            "description": "GREEN TEA",
+            "quantity": 10,
+            "unit_price": "104.80",
+            "amount": "4.80"
+        },
+        {
+            "description": "LEMON TEA",
+            "quantity": 10,
+            "unit_price": "105.80",
+            "amount": "5.80"
+        },
+        {
+            "description": "MASHED POTATO",
+            "quantity": 1,
+            "unit_price": "103.60",
+            "amount": "36.80"
+        },
+        {
+            "description": "MIXED COMBO",
+            "quantity": 1,
+            "unit_price": "103.60",
+            "amount": "36.80"
+        },
+        {
+            "description": "MOJITO",
+            "quantity": 100,
+            "unit_price": "100.00",
+            "amount": "0.00"
+        },
+        {
+            "description": "SEAFOOD PASTA W 105.80",
+            "quantity": 15.8,
+            "unit_price": "10.58",
+            "amount": "15.80"
+        },
+        {
+            "description": "OIL1-LESS SPICY",
+            "quantity": 16.7,
+            "unit_price": "10.76",
+            "amount": "16.70"
+        },
+        {
+            "description": "S.3-TOTAL",
+            "quantity": 120.6,
+            "unit_price": "10.38",
+            "amount": "103.85"
+        }
+    ],
+    "total": "103.85",
+    "tax_amount": "9.54",
+    "service_charge": null
+}

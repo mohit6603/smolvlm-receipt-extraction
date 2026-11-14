@@ -1,0 +1,35 @@
+{
+    "company": "(CO NO. SA034544-K)",
+    "date": "15/09/2017",
+    "address": "NO. 12 & 14, JALAN JINJANG 27/54 TAMAN ALAM MEGAH, SEKSYEN 27 40400 SHAH ALAM, SELANGOR D.E.",
+    "tax_number": "001729572864",
+    "line_items": [
+        {
+            "description": "ON ENVELOPE 4X9 WINDOW 20.S",
+            "quantity": 3,
+            "unit_price": "3.30",
+            "amount": "10.18"
+        },
+        {
+            "description": "SEASONSHARD COVER BOOK 3007",
+            "quantity": 3,
+            "unit_price": "4.03",
+            "amount": "12.08"
+        },
+        {
+            "description": "PW RTH HARDCOVER FOCSOLP 300S",
+            "quantity": 3,
+            "unit_price": "2.73",
+            "amount": "8.68"
+        },
+        {
+            "description": "O SHARPIE FINE PERMANENT MARKER",
+            "quantity": 3,
+            "unit_price": "2.73",
+            "amount": "8.68"
+        }
+    ],
+    "total": "45.28",
+    "tax_amount": "2.72",
+    "service_charge": null
+}

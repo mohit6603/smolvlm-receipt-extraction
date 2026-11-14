@@ -1,0 +1,23 @@
+{
+    "company": "YIN MA (M) SDN.BHD.",
+    "date": "03 JUN 2016",
+    "address": "NO.2, JALAN UDANG SIAP 2, TAMAN SRI SEGAMBUT 2, 52000 KUALA LUMPUR",
+    "tax_number": "000119906304",
+    "line_items": [
+        {
+            "description": "STORAGE BOX(SM)",
+            "quantity": 3,
+            "unit_price": "10.90",
+            "amount": "10.90"
+        },
+        {
+            "description": "STORAGE BOX(SM)",
+            "quantity": 5,
+            "unit_price": "10.90",
+            "amount": "10.90"
+        }
+    ],
+    "total": "32.70",
+    "tax_amount": "1.86",
+    "service_charge": null
+}

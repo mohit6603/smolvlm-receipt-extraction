@@ -1,0 +1,17 @@
+{
+    "company": "THE TUBE, 1/39, DATARAN PRIMA 47301 PETALING JAYA SELANGOR DEE",
+    "date": "16/04/2018",
+    "address": "A-09-10 PRIMA AVENAN 1/39, DATARAN PRIMA 47301 PETALING JAYA SELANGOR DEE",
+    "tax_number": "001656262565",
+    "line_items": [
+        {
+            "description": "A INV-NO.2003160418000001",
+            "quantity": 1,
+            "unit_price": "22",
+            "amount": "8:21"
+        }
+    ],
+    "total": "7.00",
+    "tax_amount": "4.00",
+    "service_charge": null
+}

@@ -1,0 +1,11 @@
+name,seconds,image_size,image_tokens,prompt_tokens,output_tokens,hit_max_tokens,peak_memory_gb,valid,error
+receipt1,77.69,463x1013,1024,1107,162,False,2.06,True,
+receipt3,82.94,459x949,1024,1107,255,False,2.06,True,
+receipt4,84.65,461x933,1024,1107,144,False,2.06,True,
+receipt7,57.78,457x1170,704,777,294,False,2.06,True,
+receipt8,84.47,463x797,1024,1107,156,False,2.06,True,
+receipt12,57.07,752x2214,704,777,196,False,2.06,True,
+receipt16,85.02,818x1924,1024,1107,206,False,2.06,True,
+receipt20,58.34,993x2481,704,777,181,False,2.06,True,
+receipt22,3629.20,2481x3508,1344,1437,205,False,2.21,True,
+receipt26,18694.12,1654x2339,1344,1437,310,False,2.21,True,

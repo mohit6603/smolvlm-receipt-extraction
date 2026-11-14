@@ -1,0 +1,1 @@
+ {"company":"OTTOGO ENTERPRISE","date":"21/01/2018","address":"SHELL STATION PT15944, MUKIM BATU, JLN BESAR KEPONG","tax_number":"001018802176","line_items":[{"description":"HAZELNUT CCOCO-L","quantity":1,"unit_price":"7.50","amount":"1.10"},{"description":"PEARL","quantity":1,"unit_price":"6.00","amount":"8.40"}],"total":"8.40","tax_amount":"0.48","service_charge":null}

@@ -1,0 +1,17 @@
+{
+    "company": "MAXINCOME RESOURCES SDN BHD",
+    "date": "16/04/2018",
+    "address": "NO 16A, JALAN ASTAKA UB/S8/3, BUKIT JELUTONG 40150 SHAH ALAM, SELANGOR, D.E.",
+    "tax_number": "00048594688",
+    "line_items": [
+        {
+            "description": "MARLBOROMEGAMEICEBSTBox",
+            "quantity": 17.0,
+            "unit_price": "2.58",
+            "amount": "1.80"
+        }
+    ],
+    "total": "18.80",
+    "tax_amount": "1.06",
+    "service_charge": null
+}

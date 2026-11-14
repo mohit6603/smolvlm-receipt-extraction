@@ -1,0 +1,47 @@
+{
+    "company": "PASAR MINI JIN SENG",
+    "date": "18/03/18",
+    "address": "879, JALAN PEPMAS SATU, BANDAR BARU PERMAS JAYA 911750 PENTONG, JOHOR.",
+    "tax_number": "00015016116",
+    "line_items": [
+        {
+            "description": "VEGETABLES",
+            "quantity": 2,
+            "unit_price": "2.20",
+            "amount": "100"
+        },
+        {
+            "description": "VEGETABLES",
+            "quantity": 1,
+            "unit_price": "5.70",
+            "amount": "1.00"
+        },
+        {
+            "description": "VEGETABLES",
+            "quantity": 2,
+            "unit_price": "2.00",
+            "amount": "8.00"
+        },
+        {
+            "description": "SEAFOOD",
+            "quantity": 1,
+            "unit_price": "0.50",
+            "amount": "8.00"
+        },
+        {
+            "description": "FISH BALI / CAXE",
+            "quantity": 7,
+            "unit_price": "1.20",
+            "amount": "1.20"
+        },
+        {
+            "description": "ITEM COUNT",
+            "quantity": 7,
+            "unit_price": "28.60",
+            "amount": "28.60"
+        }
+    ],
+    "total": "28.60",
+    "tax_amount": "0.07",
+    "service_charge": null
+}

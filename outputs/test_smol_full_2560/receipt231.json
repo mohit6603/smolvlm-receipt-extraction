@@ -1,0 +1,23 @@
+{
+    "company": "PREMIO STATIONERY SDN BHD",
+    "date": "08/02/2017",
+    "address": "DATARAN GLOMACK SELANGOR 47301 PETALING JAYA. SELANGOR",
+    "tax_number": "001032994816",
+    "line_items": [
+        {
+            "description": "1 SQUARE THUMB TACKS",
+            "quantity": 30,
+            "unit_price": "0.85",
+            "amount": "25.44"
+        },
+        {
+            "description": "1 SQUARE THUMB TACKS",
+            "quantity": 30,
+            "unit_price": "0.85",
+            "amount": "25.44"
+        }
+    ],
+    "total": "25.45",
+    "tax_amount": "1.44",
+    "service_charge": null
+}

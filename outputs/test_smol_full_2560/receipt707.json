@@ -1,0 +1,17 @@
+{
+    "company": "KAISON FURNISHING SDN BHD",
+    "date": "25-03-18",
+    "address": "LOT NO. L3-012, LEVEL 3, MYTOWN SHOPPING CENTRE, NO. 6, JALAN COCHRANE, SEKSYEN 90 55100 KUALA LUMPUR",
+    "tax_number": "001813975040",
+    "line_items": [
+        {
+            "description": "PLASTIC TRAY-GLOSS R PCS",
+            "quantity": 8.9,
+            "unit_price": "8.90",
+            "amount": "5.90"
+        }
+    ],
+    "total": "18.70",
+    "tax_amount": "1.06",
+    "service_charge": null
+}

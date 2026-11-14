@@ -1,0 +1,29 @@
+{
+    "company": "AEON CO. (M) BHD",
+    "date": "19/02/2018",
+    "address": "3RD FLR, AEON TAMAN MALURI SC JLN JEJAKA, TAMAN MALURI CHESRAS, 55100 KUALA LUMPUR",
+    "tax_number": "00201739488",
+    "line_items": [
+        {
+            "description": "SAKUMASHIKIDROP",
+            "quantity": 1,
+            "unit_price": null,
+            "amount": "5.90"
+        },
+        {
+            "description": "BINDER CLIP-BL",
+            "quantity": 1,
+            "unit_price": null,
+            "amount": "5.90"
+        },
+        {
+            "description": "150YEN CAR Neck",
+            "quantity": 1,
+            "unit_price": null,
+            "amount": "5.90"
+        }
+    ],
+    "total": "17.70",
+    "tax_amount": "0.99",
+    "service_charge": null
+}
