@@ -130,3 +130,10 @@ test); its log is `notes/round3_scripts/overnight_round3.log`.
   `chat_template.json` and `tokenizer_config.json` differ from the 256M's: the 500M's chat template adds a branch
   for messages whose content is a plain string. Our messages are lists (image + text), so the rendered chat text is
   the same for both models (`run_config.json` records its sha256).
+
+**Result (22:39, before any round-3 score):** lr 3e-4 reached epoch 1 with validation loss **0.0961**, against 0.1472
+for lr 1e-3 and the 0.1323 bar, so lr 3e-4 is the one continued to 5 epochs (`models/ft/full500_vision_2560_5ep_lr3e-4`);
+the lr 1e-3 run is dropped (its log stays in `models/ft/full500_vision_2560_5ep/train_log.csv`). The amendment case
+did not happen. Its epoch 1 took 61 minutes (about 28 s per step of 4 receipts, peak 9.0 GiB), so the 5 epochs should
+end at about 02:40; the chain then scores epochs 3–5 on dev100 and applies the selection rule above. The decision is in
+`notes/round3_scripts/lr_rule.json`.
