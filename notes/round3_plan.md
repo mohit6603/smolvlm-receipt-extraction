@@ -105,6 +105,19 @@ PYTORCH_MPS_HIGH_WATERMARK_RATIO=1.0 caffeinate -i -s .venv/bin/python src/finet
     --train-vision --grad-checkpoint --vision-chunk 8 --optimizer adafactor --lr 1e-3 --epochs 5 --longest-edge 2560
 ```
 
+## Learning-rate rule applied (added 2026-11-16 21:45, before the lr 3e-4 result)
+
+The restarted lr 1e-3 run reached epoch 1 at 21:34 with validation loss **0.1472**, above the 0.1323 bar. As the
+rule says, it was stopped (safety copy at step 125, the end of epoch 1) and **lr 3e-4** is being trained the same
+way; the run with the lower epoch-1 validation loss will be continued to 5 epochs.
+
+**Amendment, made before the 3e-4 result is known:** if both are above 0.1323, the lower one is continued anyway
+instead of ending round 3. Reason: the user asked for the work to go on overnight, and the test is still protected
+by the dev100 bar (87.86%): a weak model gets no third test run. The README will say which case happened.
+
+The night is run by `notes/round3_scripts/overnight_round3.sh` (comparison, continuation, dev100 scoring, freeze,
+test); its log is `notes/round3_scripts/overnight_round3.log`.
+
 ## Code changes made for this round, before any training
 
 - `src/common.py`: `load_processor(base_model)`.
