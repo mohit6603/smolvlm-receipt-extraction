@@ -89,8 +89,21 @@ encoder's attention scores for 21 tiles (21 × 12 heads × 1024 × 1024 fp32 val
 
 **Fix: `--vision-chunk 8`** (new option of `src/finetune.py`): the vision encoder runs on at most 8 tiles at a
 time instead of all tiles of a receipt at once. The tiles are independent in the encoder, so the result is the same
-up to floating-point rounding; only the peak memory changes. Checked before the restart (results below). The run
-is restarted from scratch (the first attempt's 38 steps are discarded), with everything else unchanged.
+up to floating-point rounding; only the peak memory changes. Checked before the restart, on receipt6 (21 tiles):
+- In fp32 (no autocast) the vision features and the answer loss are bit-identical with and without chunking.
+- With bf16 autocast, as in training, they differ by rounding only: mean |difference| 6.4e-3 on features of mean
+  size 0.40 (max 2.1 on values up to 30); answer loss 0.76836 against 0.76982.
+- Replay of steps 38 and 39 with chunks of 8: peaks 7.2–9.0 GiB instead of 11.3–11.6 GiB (receipt645 8.99,
+  receipt288 9.03); the optimizer step peaks at 6.1 GiB.
+
+The run was restarted from scratch at 20:28 (the first attempt's 38 steps are discarded), with everything else
+unchanged:
+
+```bash
+PYTORCH_MPS_HIGH_WATERMARK_RATIO=1.0 caffeinate -i -s .venv/bin/python src/finetune.py \
+    --out models/ft/full500_vision_2560_5ep --base-model models/SmolVLM-500M-Instruct --method full \
+    --train-vision --grad-checkpoint --vision-chunk 8 --optimizer adafactor --lr 1e-3 --epochs 5 --longest-edge 2560
+```
 
 ## Code changes made for this round, before any training
 
