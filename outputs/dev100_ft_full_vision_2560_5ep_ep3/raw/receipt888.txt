@@ -1,0 +1,1 @@
+ {"company":"SKL DAMANSARA ENTERPRISE","date":"28/07/17","address":"69G, JALAN SS21/80, DAMANSARA UTAMA, 47400 PETALING JAYA, SELANGOR","tax_number":"000784498088","line_items":[{"description":"PTFE THREAD SEAL TAPE","quantity":3,"unit_price":"0.94","amount":"3.00"}],"total":"28.80","tax_amount":"1.63","service_charge":null}

@@ -1,0 +1,17 @@
+{
+    "company": "BREWERY TAP",
+    "date": "30/03/2018",
+    "address": "NO.JALAN PJU 9/1,D'SARA AVEYE BANDAR SRI D'SARA,52000 XL",
+    "tax_number": "002108047360",
+    "line_items": [
+        {
+            "description": "TIGER 2 BUCKET - HH 75.00",
+            "quantity": 1,
+            "unit_price": "22.00",
+            "amount": "22.00"
+        }
+    ],
+    "total": "189.75",
+    "tax_amount": "179.00",
+    "service_charge": null
+}

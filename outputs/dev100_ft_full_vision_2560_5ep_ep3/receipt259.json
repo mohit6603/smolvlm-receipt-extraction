@@ -1,0 +1,29 @@
+{
+    "company": "BEMED (SP) SDN. BHD.",
+    "date": "14 MAY/2017",
+    "address": "NO.49, JALAN DINAR G U3G, 40150 SHAH ALAM, SELANGOR D.E.",
+    "tax_number": "001734164480",
+    "line_items": [
+        {
+            "description": "BL CHUK TECK AUN (12'S)",
+            "quantity": 1,
+            "unit_price": null,
+            "amount": "14.22"
+        },
+        {
+            "description": "PANADOL ACTIFAST 20'S",
+            "quantity": 1,
+            "unit_price": null,
+            "amount": "12.00"
+        },
+        {
+            "description": "ALPHA LIPID LIFE LINE",
+            "quantity": 1,
+            "unit_price": null,
+            "amount": "165.00"
+        }
+    ],
+    "total": "191.20",
+    "tax_amount": "10.14",
+    "service_charge": null
+}

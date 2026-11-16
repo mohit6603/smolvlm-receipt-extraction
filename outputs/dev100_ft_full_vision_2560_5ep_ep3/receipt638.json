@@ -1,0 +1,17 @@
+{
+    "company": "SWC ENTERPRISE SDN BHD",
+    "date": "02/01/2018",
+    "address": "8 & 10, JALAN IJOK PERMA 1, PUSAT NIAGA IJOK PERMA, 48000 IJOK, JALAN.",
+    "tax_number": "002017803843",
+    "line_items": [
+        {
+            "description": "5X8 500G (1X60)",
+            "quantity": 1,
+            "unit_price": "4.20",
+            "amount": "4.20"
+        }
+    ],
+    "total": "4.20",
+    "tax_amount": "0.24",
+    "service_charge": null
+}

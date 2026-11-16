@@ -1,0 +1,17 @@
+{
+    "company": "RESTAURANT SIN BUT",
+    "date": "09/03/2018",
+    "address": "K3-113, JL IBRAHIM SULTAN 80300 JOHOR BAHRU JOHOR",
+    "tax_number": "000072598678",
+    "line_items": [
+        {
+            "description": "CASHIERON",
+            "quantity": null,
+            "unit_price": null,
+            "amount": "149.00"
+        }
+    ],
+    "total": "170.00",
+    "tax_amount": "0.00",
+    "service_charge": null
+}

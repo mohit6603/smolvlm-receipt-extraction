@@ -1,0 +1,1 @@
+ {"company":"POPULAR BOOK CO. (M) SDN BHD","date":"06/02/18","address":"NO 8, JALAN 7/118B, JALAN LUMPUR, MALAYSIA KSL CITY","tax_number":"001492902004","line_items":[{"description":"CORR. PEN ZLI-W","quantity":7,"unit_price":"7.65","amount":"7.65"}],"total":"14.65","tax_amount":"0.83","service_charge":null}

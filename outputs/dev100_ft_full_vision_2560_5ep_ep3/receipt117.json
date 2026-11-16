@@ -1,0 +1,23 @@
+{
+    "company": "SYARIKAT PERNIAGAAN GIN KEE",
+    "date": "02/01/2018",
+    "address": "NO 290, JALAN AIR PANAS, SETAPAK, 53200, KUALA LUMPUR",
+    "tax_number": "000750673920",
+    "line_items": [
+        {
+            "description": "SPONGE SCREW W-PLASTIC HAND",
+            "quantity": 1,
+            "unit_price": "3.18",
+            "amount": "3.18"
+        },
+        {
+            "description": "4 1/2\" PLASTING TROWEL",
+            "quantity": 2,
+            "unit_price": "13.25",
+            "amount": "13.25"
+        }
+    ],
+    "total": "13.25",
+    "tax_amount": "0.75",
+    "service_charge": null
+}

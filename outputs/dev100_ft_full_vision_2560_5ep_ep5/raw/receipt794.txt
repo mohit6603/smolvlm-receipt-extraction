@@ -1,0 +1,1 @@
+ {"company":"AMEKA INTERTRADE MARKETING SDN BND (52483-X)","date":"19/06/17","address":"150B, JALAN TUDM, KG BARU SUBANG 40150 SHAH ALAM, SELANGOR DARUL EHSAN, MALAYSIA.","tax_number":"001532760054","line_items":[{"description":"MILO ACTIVEN-E 3IN1 18'SX33G","quantity":2,"unit_price":"11.90","amount":"23.80"}],"total":"23.80","tax_amount":"1.35","service_charge":null}

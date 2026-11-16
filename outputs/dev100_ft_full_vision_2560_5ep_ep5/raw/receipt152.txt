@@ -1,0 +1,1 @@
+ {"company":"POPULAR BOOK CO. (M) SDN BHD","date":"06/02/18","address":"NO 8, JALAN 7/118B, JALAN 7/118B, LUMPUR. MALYA SINA KSL CITY","tax_number":"001492902004","line_items":[{"description":"CHEAH PEL NI","quantity":null,"unit_price":null,"amount":"0.01"}],"total":"14.65","tax_amount":"0.83","service_charge":null}

@@ -13,3 +13,6 @@ dev100_ft_full_v1_2560_ep3,"full fine-tune (vision frozen), lr 2e-5, longest edg
 dev100_ft_full_v1_2560_5ep_ep3,"full fine-tune (vision frozen), lr 2e-5, longest edge 2560, 5-epoch schedule, epoch 3 of 5",82.43,80.57,46.15,98.00,1.73,2.55,0,0,100
 dev100_ft_full_v1_2560_5ep_ep4,"full fine-tune (vision frozen), lr 2e-5, longest edge 2560, 5-epoch schedule, epoch 4 of 5",82.29,80.43,46.45,98.00,1.77,2.55,0,0,100
 dev100_ft_full_v1_2560_5ep_ep5,"full fine-tune (vision frozen), lr 2e-5, longest edge 2560, 5-epoch schedule, epoch 5 of 5",80.57,78.71,48.00,96.00,1.79,2.57,0,0,100
+dev100_ft_full_vision_2560_5ep_ep3,"full fine-tune incl. vision encoder (grad checkpointing), lr 2e-5, longest edge 2560, 5-epoch schedule, epoch 3 of 5",86.43,83.71,48.84,100.00,227.20,2.55,0,0,100
+dev100_ft_full_vision_2560_5ep_ep4,"full fine-tune incl. vision encoder (grad checkpointing), lr 2e-5, longest edge 2560, 5-epoch schedule, epoch 4 of 5",85.29,82.71,63.06,96.00,1.65,2.58,0,0,100
+dev100_ft_full_vision_2560_5ep_ep5,"full fine-tune incl. vision encoder (grad checkpointing), lr 2e-5, longest edge 2560, 5-epoch schedule, epoch 5 of 5",87.86,84.43,61.73,99.00,1.69,2.58,0,0,100

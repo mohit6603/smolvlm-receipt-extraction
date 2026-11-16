@@ -1,0 +1,23 @@
+{
+    "company": "AMEKA INTERTRADE MARKETING SDN BHD",
+    "date": "19/05/16",
+    "address": "LOT NO2, JALAN UTAID U5/13, SEKSYEN U5, 40150 SHAH ALAM, SELANGOR DARUL ENSAN, MALAYSIA",
+    "tax_number": "0001532760064",
+    "line_items": [
+        {
+            "description": "SIEW PAK CHOY +/- IKAT",
+            "quantity": null,
+            "unit_price": null,
+            "amount": "0.94"
+        },
+        {
+            "description": "SIEW PAK CHOY +/- IKAT",
+            "quantity": null,
+            "unit_price": null,
+            "amount": "3.78"
+        }
+    ],
+    "total": "6.85",
+    "tax_amount": "0.17",
+    "service_charge": null
+}

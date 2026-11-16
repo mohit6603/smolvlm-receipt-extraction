@@ -1,0 +1,23 @@
+{
+    "company": "ENW HARDWARE CENTRE (M) SDN. BHD.",
+    "date": "10/03/2018",
+    "address": "ARA DAMANSARA, 47301 PETALING, JALAN, SELANGOR, DELHI.",
+    "tax_number": "000155453440",
+    "line_items": [
+        {
+            "description": "2KG. WOOD LACQUER THINNER",
+            "quantity": 1,
+            "unit_price": "1.00",
+            "amount": "19.00"
+        },
+        {
+            "description": "1.5KG. UFIX POTT FILLER",
+            "quantity": 1,
+            "unit_price": "2.50",
+            "amount": "5.00"
+        }
+    ],
+    "total": "34.00",
+    "tax_amount": "1.93",
+    "service_charge": null
+}
