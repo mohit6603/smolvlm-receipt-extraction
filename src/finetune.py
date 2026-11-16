@@ -119,6 +119,28 @@ def answer_loss(model, batch):
     return torch.nn.functional.cross_entropy(logits, labels[keep])
 
 
+def chunk_vision(model, chunk):
+    """Run the vision encoder on at most `chunk` tiles at a time. The tiles of a receipt are independent in the
+    encoder, so the result is the same up to floating-point rounding; the peak memory of 21-tile receipts is lower
+    (the attention scores of all tiles are not held at once). For --method full only."""
+    from transformers.modeling_outputs import BaseModelOutput
+
+    vision = model.model.vision_model
+    original = vision.forward
+
+    def forward(pixel_values, patch_attention_mask=None, **kwargs):
+        n = pixel_values.shape[0]
+        if n <= chunk:
+            return original(pixel_values, patch_attention_mask=patch_attention_mask, **kwargs)
+        parts = []
+        for i in range(0, n, chunk):
+            mask = patch_attention_mask[i:i + chunk] if patch_attention_mask is not None else None
+            parts.append(original(pixel_values[i:i + chunk], patch_attention_mask=mask, **kwargs).last_hidden_state)
+        return BaseModelOutput(last_hidden_state=torch.cat(parts, 0))
+
+    vision.forward = forward
+
+
 def val_loss(model, data):
     """Mean of the per-receipt answer losses on the validation receipts."""
     model.eval()
@@ -150,6 +172,9 @@ def main():
     ap.add_argument("--grad-checkpoint", action="store_true",
                     help="with --method full: recompute activations in the backward pass (needed with --train-vision "
                          "to stay under the memory cap: 7.4 GB peak instead of out of memory, about 2.5x slower)")
+    ap.add_argument("--vision-chunk", type=int, default=0,
+                    help="with --method full: run the vision encoder on at most this many tiles at a time (0 = all "
+                         "tiles of a receipt at once); same result up to floating-point rounding, lower peak memory")
     ap.add_argument("--lr", type=float, default=1e-4)
     ap.add_argument("--optimizer", choices=["adamw", "adafactor"], default="adamw",
                     help="adafactor keeps almost no optimizer state (the 500M model only fits this way); its lr is a "
@@ -166,8 +191,8 @@ def main():
     ap.add_argument("--val-limit", type=int, help="use only the first N validation receipts (quick check only)")
     ap.add_argument("--resume", action="store_true", help="continue from <out>/last")
     args = ap.parse_args()
-    if (args.train_vision or args.grad_checkpoint) and args.method != "full":
-        ap.error("--train-vision and --grad-checkpoint need --method full")
+    if (args.train_vision or args.grad_checkpoint or args.vision_chunk) and args.method != "full":
+        ap.error("--train-vision, --grad-checkpoint and --vision-chunk need --method full")
     if args.method == "full":  # LoRA settings do not apply
         args.lora_rank = args.lora_alpha = args.lora_dropout = None
 
@@ -237,6 +262,8 @@ def main():
             model.model.vision_model.requires_grad_(False)
         if args.grad_checkpoint:
             model.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})
+        if args.vision_chunk:
+            chunk_vision(model, args.vision_chunk)
     else:
         base = AutoModelForImageTextToText.from_pretrained(ROOT / args.base_model, dtype=torch.float32)
         if args.resume:

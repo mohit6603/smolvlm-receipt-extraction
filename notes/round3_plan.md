@@ -72,6 +72,26 @@ measured with random weights at 216 new tokens: 2.50 s per receipt against 1.53 
    changed), then run, score and bootstrap exactly as before, with the run name `test_smol_round3_500m`, and the
    paired comparison (`src/compare_runs.py`) against the round-2 and round-1 test runs.
 
+## First attempt: out of memory at step 39 (added 2026-11-16 19:50, before any round-3 score)
+
+The run started 18:57 with the command above and stopped at step 39 of 625 with `MPS backend out of memory (MPS
+allocated: 10.95 GiB, other allocations: 257 MiB, max allowed: 11.84 GiB). Tried to allocate 1008 MiB`. Its log is
+kept as `notes/round3_attempt1_oom_train_log.csv` (38 steps; loss 0.99 → 0.24; validation loss before training
+0.6738, against 1.0434 for the 256M).
+
+**Cause.** The memory test above ran one receipt per optimizer step, so the 2 GB of gradients only existed during
+the backward pass. In training, 4 receipts share one step and the gradients of the earlier receipts stay in memory.
+Replaying steps 38 and 39 with the real weights: a 21-tile receipt as the 2nd to 4th receipt of a step peaks at
+11.3–11.6 GiB (receipt645 11.38, receipt288 11.31; a repeat gave 11.55), against the 11.84 GiB cap. Run-to-run
+variation is about 0.2 GiB, so such receipts fail by chance. Step 39 had two of them (receipt946, receipt288).
+The optimizer step itself peaks at only 6.5 GiB, so it is not the problem. The 1008 MiB allocation is the vision
+encoder's attention scores for 21 tiles (21 × 12 heads × 1024 × 1024 fp32 values).
+
+**Fix: `--vision-chunk 8`** (new option of `src/finetune.py`): the vision encoder runs on at most 8 tiles at a
+time instead of all tiles of a receipt at once. The tiles are independent in the encoder, so the result is the same
+up to floating-point rounding; only the peak memory changes. Checked before the restart (results below). The run
+is restarted from scratch (the first attempt's 38 steps are discarded), with everything else unchanged.
+
 ## Code changes made for this round, before any training
 
 - `src/common.py`: `load_processor(base_model)`.
