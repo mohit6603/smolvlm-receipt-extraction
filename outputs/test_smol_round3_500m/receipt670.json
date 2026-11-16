@@ -1,0 +1,23 @@
+{
+    "company": "MODERN DEFOT SDN BHD",
+    "date": "04/12/2016",
+    "address": "NO.19, PT18685, JALAN JAMBU MELAKA 2, JINJANG SELATAN, KEPONG.",
+    "tax_number": "002098102272",
+    "line_items": [
+        {
+            "description": "CLSTEL670",
+            "quantity": 1,
+            "unit_price": "141.51",
+            "amount": "141.51"
+        },
+        {
+            "description": "STEL670 HEATGUN 2000W",
+            "quantity": 1,
+            "unit_price": "8.49",
+            "amount": "0.00"
+        }
+    ],
+    "total": "150.00",
+    "tax_amount": "0.00",
+    "service_charge": null
+}

@@ -1,0 +1,1 @@
+ {"company":"EVERGREEN LIGHT SDN BHD","date":"18/08/2017","address":"NO.7-1 , JALAN PUTERI 7/11, BANDAR PUTERI 47100 PUCHONG, BELANGOR","tax_number":"000389352472","line_items":[{"description":"PROBMark 10W LED BICK","quantity":3,"unit_price":"12.25","amount":"24.52"}],"total":"25.99","tax_amount":"1.47","service_charge":null}

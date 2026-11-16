@@ -1,0 +1,29 @@
+{
+    "company": "LIAN CHI PU TIAN VEGETARIAN RESTAURANT SDN BHD",
+    "date": "06/01/18",
+    "address": "54,JALAN SS23/11 TAMAN SEA,47400 ALING JAYA,SELANGOR",
+    "tax_number": "001147416576",
+    "line_items": [
+        {
+            "description": "CURRY MIXED VEGE",
+            "quantity": 1,
+            "unit_price": "15.90",
+            "amount": "16.85"
+        },
+        {
+            "description": "TI GUAN YIN TEA",
+            "quantity": 1,
+            "unit_price": "13.90",
+            "amount": "16.85"
+        },
+        {
+            "description": "PLAIN RICE",
+            "quantity": 2,
+            "unit_price": "1.50",
+            "amount": "3.18"
+        }
+    ],
+    "total": "47.80",
+    "tax_amount": "2.86",
+    "service_charge": null
+}

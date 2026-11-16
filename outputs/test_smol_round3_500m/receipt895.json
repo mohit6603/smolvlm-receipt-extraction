@@ -1,0 +1,23 @@
+{
+    "company": "AEON CO. (M) BHD",
+    "date": "11/05/2018",
+    "address": "3RD FLR, AEON TAMAN MALURI SC JLN JEJAKA, TAMAN MALURI CHERAS, 55100 KUALA LUMPUR",
+    "tax_number": "002017394688",
+    "line_items": [
+        {
+            "description": "PHILIPS I/COOKER",
+            "quantity": 1,
+            "unit_price": "279.00",
+            "amount": "369.00"
+        },
+        {
+            "description": "TEFAL",
+            "quantity": 1,
+            "unit_price": "919.00",
+            "amount": "269.00"
+        }
+    ],
+    "total": "458.55",
+    "tax_amount": "25.95",
+    "service_charge": null
+}

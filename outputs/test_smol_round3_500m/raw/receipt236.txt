@@ -1,0 +1,1 @@
+ {"company":"CLIVB9 PHARMACY SDN BHD","date":"31/03/2017","address":"69 JALAN NOWA U5/N, SERKSTEN U3 SUBANG BE","tax_number":"000988608966","line_items":[{"description":"HURIXS","quantity":1,"unit_price":"4.90","amount":"4.90"},{"description":"HURIXS","quantity":1,"unit_price":"5.50","amount":"6.50"}],"total":"12.19","tax_amount":"0.69","service_charge":"0.69"}

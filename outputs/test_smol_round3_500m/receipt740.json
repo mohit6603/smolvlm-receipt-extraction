@@ -1,0 +1,17 @@
+{
+    "company": "GUARDIAN HEALTH AND BEAUTY SDN BHD",
+    "date": "10/03/2016",
+    "address": "III TALL MALL 631 & 632, GRD FLR, 101 MALL HANDAR PUCHONG JAYA",
+    "tax_number": "000899874816",
+    "line_items": [
+        {
+            "description": "GON WR PLS 100420",
+            "quantity": null,
+            "unit_price": null,
+            "amount": "9.95"
+        }
+    ],
+    "total": "9.95",
+    "tax_amount": "0.56",
+    "service_charge": null
+}

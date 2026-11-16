@@ -1,0 +1,5 @@
+metric,a_test_smol_round2_vision,b_test_smol_round3_500m,difference_points,low_2.5pct,high_97.5pct,receipts_b_higher,receipts_b_lower,receipts_same
+overall_accuracy_pct,86.25,89.31,+3.05,+1.27,+4.86,98,56,216
+exact_accuracy_pct,83.51,85.98,+2.47,+0.66,+4.29,103,66,201
+resamples,20000,,,,,,,
+seed,0,,,,,,,

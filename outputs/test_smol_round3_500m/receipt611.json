@@ -1,0 +1,23 @@
+{
+    "company": "OCEAN LLC PACKAGING ENTERPRISE",
+    "date": "27/06/2018",
+    "address": "41-1, JLN RADIN ANUM 2, SRI PETALING, 57000 KUALA LUMPUR",
+    "tax_number": "000945983488",
+    "line_items": [
+        {
+            "description": "4X 38.00",
+            "quantity": 4,
+            "unit_price": "38.00",
+            "amount": "152.00"
+        },
+        {
+            "description": "others",
+            "quantity": null,
+            "unit_price": null,
+            "amount": "152.00"
+        }
+    ],
+    "total": "152.00",
+    "tax_amount": "00.00",
+    "service_charge": null
+}

@@ -1,0 +1,17 @@
+{
+    "company": "GUARDIAN HEALTH AND DOUBTY BENEFICIARY",
+    "date": "12/03/18",
+    "address": "G-19 LEVEL G BREMLMALL",
+    "tax_number": "000899874816",
+    "line_items": [
+        {
+            "description": "P3 KDP G HW 4012",
+            "quantity": null,
+            "unit_price": null,
+            "amount": "11.60"
+        }
+    ],
+    "total": "12.00",
+    "tax_amount": "0.68",
+    "service_charge": null
+}

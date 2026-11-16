@@ -1,0 +1,29 @@
+{
+    "company": "DE MAXIMUM THAI EXPRESS SDN BHD",
+    "date": "14/04/2018",
+    "address": "BLK 2, UNIT G1 & G2, BESTARI TRADE, LOT PTD 183098 & PTD 143216, JALAN DANGAI, TAMAN NUSA BESTARI, 81300",
+    "tax_number": null,
+    "line_items": [
+        {
+            "description": "THAI ICE TEA",
+            "quantity": 1,
+            "unit_price": "8.90",
+            "amount": "8.90"
+        },
+        {
+            "description": "FRO01",
+            "quantity": 1,
+            "unit_price": "12.90",
+            "amount": "12.90"
+        },
+        {
+            "description": "BELACAN FRIED RICE",
+            "quantity": 1,
+            "unit_price": "21.80",
+            "amount": "21.80"
+        }
+    ],
+    "total": "21.80",
+    "tax_amount": null,
+    "service_charge": null
+}

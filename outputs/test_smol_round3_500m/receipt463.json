@@ -1,0 +1,71 @@
+{
+    "company": "GERBANG ALAF RESTAURANTS SDN BHD",
+    "date": "21/05/2018",
+    "address": "LEVEL 6, BANGUNAN DAMANSARA UPTOWN3 NO.3, JALAN SS21/39,47400 PETALING JAYA SELANGOR",
+    "tax_number": "000504664064",
+    "line_items": [
+        {
+            "description": "NASI MCD AGSPI &TELUR",
+            "quantity": 1,
+            "unit_price": null,
+            "amount": "14.95"
+        },
+        {
+            "description": "XTRA SAMBAL",
+            "quantity": 1,
+            "unit_price": null,
+            "amount": "1.00"
+        },
+        {
+            "description": "M ICELEmonTAE",
+            "quantity": 1,
+            "unit_price": null,
+            "amount": "18.55"
+        },
+        {
+            "description": "L NASI LEMAK BURGER",
+            "quantity": 1,
+            "unit_price": null,
+            "amount": "18.55"
+        },
+        {
+            "description": "L L 100PLUS",
+            "quantity": 2,
+            "unit_price": null,
+            "amount": "25.90"
+        },
+        {
+            "description": "NASI MCD AGSPI SET",
+            "quantity": 1,
+            "unit_price": null,
+            "amount": "25.90"
+        },
+        {
+            "description": "2 M ICELEMONTAE",
+            "quantity": 1,
+            "unit_price": null,
+            "amount": "25.90"
+        },
+        {
+            "description": "AYAMGRGSPICY(TA)",
+            "quantity": 1,
+            "unit_price": null,
+            "amount": "9.90"
+        },
+        {
+            "description": "4NUGGETS",
+            "quantity": 1,
+            "unit_price": null,
+            "amount": "0.00"
+        },
+        {
+            "description": "FRENCH CHEESE SAUCE",
+            "quantity": 1,
+            "unit_price": null,
+            "amount": "0.00"
+        }
+    ],
+    "total": "3.98",
+    "tax_amount": "2.58",
+    "service_charge": null
+}

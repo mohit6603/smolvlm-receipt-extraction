@@ -1,0 +1,17 @@
+{
+    "company": "RAPID RAIL SITE BHD",
+    "date": "18/06/2018",
+    "address": "NO.1 JALAN PJU 1A/46, OFF JALAN LAPANGAN TERBANG SUBANG PETALING JAYA SELANGOR 47301",
+    "tax_number": "001345261568",
+    "line_items": [
+        {
+            "description": "Media nb",
+            "quantity": 3,
+            "unit_price": null,
+            "amount": "3097352783"
+        }
+    ],
+    "total": "30.00",
+    "tax_amount": "0.00",
+    "service_charge": null
+}

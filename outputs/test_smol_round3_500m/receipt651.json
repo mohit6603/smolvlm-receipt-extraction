@@ -1,0 +1,17 @@
+{
+    "company": "BENS INDEPENDENT GROCER SDN. BHD",
+    "date": "09/03/18",
+    "address": "PLaza Lot 6, JALAN BATAI, PLAZAI, DAMANSARA HEIGHTS 50490, KUALA LUMPUR",
+    "tax_number": "000243941376",
+    "line_items": [
+        {
+            "description": "FRESH CUT HONEY JACKFRUIT PEELED 400G",
+            "quantity": 2,
+            "unit_price": "53.50",
+            "amount": "107.00"
+        }
+    ],
+    "total": "133.70",
+    "tax_amount": "6.06",
+    "service_charge": null
+}
