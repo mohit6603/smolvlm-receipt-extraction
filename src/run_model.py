@@ -1,4 +1,5 @@
-"""Run SmolVLM-256M-Instruct (PyTorch + transformers on the Apple GPU via MPS) on receipt images -> one JSON per image.
+"""Run SmolVLM (256M by default, another base model with --base-model; PyTorch + transformers on the Apple GPU via MPS)
+on receipt images -> one JSON per image.
 
 Usage (from the project folder):
     .venv/bin/python src/run_model.py --split train --names-file splits/dev100.txt --run dev100_prompt_short
@@ -184,6 +185,9 @@ def main():
     source.add_argument("--images-dir", help="any folder of receipt images (no labels needed)")
     ap.add_argument("--run", required=True, help="run name -> outputs/<run>/")
     ap.add_argument("--model", default=BASE_MODEL, help="base model or a fully fine-tuned model folder")
+    ap.add_argument("--base-model", default=BASE_MODEL,
+                    help="folder whose processor (tokenizer, chat template, image processor) is used; fine-tuned "
+                         "folders hold only weights, so this must be the model they were trained from")
     ap.add_argument("--adapter", help="LoRA adapter folder (PEFT) on top of --model")
     ap.add_argument("--prompt-file", default="src/prompt_short.txt")
     ap.add_argument("--longest-edge", type=int, default=2048, help="processor resize target, a multiple of 512")
@@ -218,11 +222,15 @@ def main():
     import torch
     import transformers
 
+    processor = load_processor(args.base_model)
+    chat = processor.apply_chat_template(messages(prompt), add_generation_prompt=True)
+    eos = processor.tokenizer.convert_tokens_to_ids("<end_of_utterance>")
     cfg = {
         "split": args.split, "images_dir": str(folder) if folder else None,
         "model": args.model, "model_sha256": sha256_file(model_dir / "model.safetensors"),
         "adapter": args.adapter,
         "adapter_sha256": sha256_file(adapter_dir / "adapter_model.safetensors") if adapter_dir else None,
+        "base_model": args.base_model, "chat_sha256": __import__("hashlib").sha256(chat.encode()).hexdigest(),
         "prompt_file": args.prompt_file, "prompt": prompt,
         "prompt_sha256": __import__("hashlib").sha256(prompt.encode()).hexdigest(),
         "longest_edge": args.longest_edge, "image_processor": "Idefics3 PIL backend (LANCZOS), 512x512 tiles + global image",
@@ -250,9 +258,6 @@ def main():
 
     dtype = getattr(torch, args.dtype)
     model = load_model(model_dir, adapter_dir, args.device, dtype)
-    processor = load_processor()
-    chat = processor.apply_chat_template(messages(prompt), add_generation_prompt=True)
-    eos = processor.tokenizer.convert_tokens_to_ids("<end_of_utterance>")
 
     timing_path = out / "timing.csv"
     new_file = not timing_path.exists()

@@ -32,10 +32,11 @@ def load_image(path):
     return ImageOps.exif_transpose(Image.open(path)).convert("RGB")
 
 
-def load_processor():
+def load_processor(base_model=BASE_MODEL):
+    """The processor (tokenizer, chat template, image processor) of a base model folder."""
     from transformers import AutoProcessor
 
-    return AutoProcessor.from_pretrained(ROOT / BASE_MODEL, backend="pil")
+    return AutoProcessor.from_pretrained(ROOT / base_model, backend="pil")
 
 
 def messages(prompt, answer=None):

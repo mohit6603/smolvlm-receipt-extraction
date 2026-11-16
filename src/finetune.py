@@ -1,9 +1,12 @@
-"""Fine-tuning of SmolVLM-256M-Instruct (PyTorch + transformers + PEFT on the Apple GPU via MPS).
+"""Fine-tuning of SmolVLM-256M-Instruct, or of another SmolVLM base model given with --base-model
+(PyTorch + transformers + PEFT on the Apple GPU via MPS).
 
 Usage (from the project folder, after src/make_finetune_data.py):
     caffeinate -i .venv/bin/python src/finetune.py --out models/ft/lora_v1
     caffeinate -i .venv/bin/python src/finetune.py --out models/ft/lora_v1 --resume    # continue after a stop
     caffeinate -i .venv/bin/python src/finetune.py --out models/ft/full_v1 --method full --train-vision --lr 2e-5
+    caffeinate -i .venv/bin/python src/finetune.py --out models/ft/full500 --base-model models/SmolVLM-500M-Instruct \
+        --method full --train-vision --grad-checkpoint --optimizer adafactor --lr 1e-3
 
 What is trained:
     --method lora (default): LoRA adapters on every linear layer of the language model (q, k, v, o, gate, up and
@@ -12,8 +15,11 @@ What is trained:
         --train-vision is given.
 Loss: cross-entropy on the answer tokens only (the label JSON and its <end_of_utterance>), not on the image or prompt.
 Precision: fp32 weights with bf16 autocast. Batch size 1, --grad-accum examples per optimizer step, gradient clipping 1.0.
-Schedule (as in the Qwen3-VL-4B project): AdamW without weight decay, linear warmup from lr/10 to lr over --warmup
-optimizer steps, then cosine decay to lr/10 at the end of the last epoch.
+Optimizer: AdamW (default) or, with --optimizer adafactor, torch's Adafactor, which keeps almost no optimizer state
+(the 500M model only fits in memory this way). Adafactor's lr is a relative step, a fraction of each weight's size
+per step, not an absolute step like AdamW's. Both: no weight decay.
+Schedule (as in the Qwen3-VL-4B project): linear warmup from lr/10 to lr over --warmup optimizer steps, then cosine
+decay to lr/10 at the end of the last epoch.
 
 Writes <out>/:
     train_config.json   every setting, the seed, versions and data sizes
@@ -55,9 +61,10 @@ DEVICE = "mps"
 class ReceiptData(Dataset):
     """finetune/<split>.jsonl -> model inputs with labels (-100 everywhere except the answer tokens)."""
 
-    def __init__(self, path, longest_edge):
+    def __init__(self, path, longest_edge, base_model=BASE_MODEL):
         self.rows = [json.loads(line) for line in open(path, encoding="utf-8")]
         self.longest_edge = longest_edge
+        self.base_model = base_model  # its processor (tokenizer, chat template, image processor) builds the inputs
         self.proc = None  # created inside each data-loader worker
 
     def __len__(self):
@@ -65,7 +72,7 @@ class ReceiptData(Dataset):
 
     def __getitem__(self, i):
         if self.proc is None:
-            self.proc = load_processor()
+            self.proc = load_processor(self.base_model)
         r = self.rows[i]
         text = self.proc.apply_chat_template(messages(r["prompt"], r["answer"]))
         enc = self.proc(text=text, images=[load_image(ROOT / r["image"])], size={"longest_edge": self.longest_edge},
@@ -124,15 +131,17 @@ def val_loss(model, data):
     return sum(losses) / len(losses)
 
 
-def save(model, path):
+def save(model, path, base_model=BASE_MODEL):
     if hasattr(model, "peft_config"):
-        model.peft_config["default"].base_model_name_or_path = BASE_MODEL  # relative path, no local folder names
+        model.peft_config["default"].base_model_name_or_path = base_model  # relative path, no local folder names
     model.save_pretrained(path)  # LoRA: the adapter only; full: the whole model (fp32)
 
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--out", required=True, help="output folder, e.g. models/ft/lora_v1")
+    ap.add_argument("--base-model", default=BASE_MODEL,
+                    help="base model folder; its processor (tokenizer, chat template, image processor) builds the inputs")
     ap.add_argument("--train", default="finetune/train.jsonl")
     ap.add_argument("--val", default="finetune/val.jsonl")
     ap.add_argument("--epochs", type=int, default=3)
@@ -142,6 +151,9 @@ def main():
                     help="with --method full: recompute activations in the backward pass (needed with --train-vision "
                          "to stay under the memory cap: 7.4 GB peak instead of out of memory, about 2.5x slower)")
     ap.add_argument("--lr", type=float, default=1e-4)
+    ap.add_argument("--optimizer", choices=["adamw", "adafactor"], default="adamw",
+                    help="adafactor keeps almost no optimizer state (the 500M model only fits this way); its lr is a "
+                         "relative step, a fraction of each weight's size, not an absolute step like AdamW's")
     ap.add_argument("--warmup", type=int, default=10, help="optimizer steps of linear warmup")
     ap.add_argument("--grad-accum", type=int, default=4, help="examples per optimizer step")
     ap.add_argument("--lora-rank", type=int, default=16)
@@ -167,8 +179,8 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
     random.seed(args.seed)
     torch.manual_seed(args.seed)
-    train_data = ReceiptData(ROOT / args.train, args.longest_edge)
-    val_data = ReceiptData(ROOT / args.val, args.longest_edge)
+    train_data = ReceiptData(ROOT / args.train, args.longest_edge, args.base_model)
+    val_data = ReceiptData(ROOT / args.val, args.longest_edge, args.base_model)
     if args.val_limit:
         val_data.rows = val_data.rows[: args.val_limit]
     n = len(train_data)
@@ -177,13 +189,17 @@ def main():
 
     cfg = {k: v for k, v in vars(args).items() if k != "resume"}
     cfg.update({
-        "base_model": BASE_MODEL, "base_model_sha256": sha256_file(ROOT / BASE_MODEL / "model.safetensors"),
+        "base_model": args.base_model,
+        "base_model_sha256": sha256_file(ROOT / args.base_model / "model.safetensors"),
         "target_modules": TARGET_MODULES if args.method == "lora" else None,
         "trained": {"lora": "LoRA on the language model; vision encoder, connector, base frozen",
                     "full": "language model and connector" + (" and vision encoder" if args.train_vision
                                                               else "; vision encoder frozen")}[args.method],
         "loss": "cross-entropy on answer tokens only", "precision": "fp32 weights, bf16 autocast", "batch_size": 1,
-        "optimizer": "AdamW, weight_decay 0, grad clip 1.0", "schedule": "linear warmup lr/10 -> lr, cosine decay to lr/10",
+        "optimizer": {"adamw": "AdamW, weight_decay 0, grad clip 1.0",
+                      "adafactor": "torch.optim.Adafactor (relative step = lr, beta2_decay -0.8, eps (None, 1e-3), "
+                                   "clipping d 1.0, no momentum), weight_decay 0, grad clip 1.0"}[args.optimizer],
+        "schedule": "linear warmup lr/10 -> lr, cosine decay to lr/10",
         "mps_memory": "cache emptied after every receipt; PYTORCH_MPS_HIGH_WATERMARK_RATIO="
                       + os.environ["PYTORCH_MPS_HIGH_WATERMARK_RATIO"] + ", PYTORCH_MPS_LOW_WATERMARK_RATIO="
                       + os.environ["PYTORCH_MPS_LOW_WATERMARK_RATIO"],
@@ -214,7 +230,7 @@ def main():
         raise SystemExit(f"{out} already has a training run; use --resume or a new --out")
     cfg_path.write_text(json.dumps(cfg, indent=2) + "\n")
     if args.method == "full":
-        model = AutoModelForImageTextToText.from_pretrained(out / "last" if args.resume else ROOT / BASE_MODEL,
+        model = AutoModelForImageTextToText.from_pretrained(out / "last" if args.resume else ROOT / args.base_model,
                                                             dtype=torch.float32)
         model.requires_grad_(True)
         if not args.train_vision:
@@ -222,7 +238,7 @@ def main():
         if args.grad_checkpoint:
             model.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})
     else:
-        base = AutoModelForImageTextToText.from_pretrained(ROOT / BASE_MODEL, dtype=torch.float32)
+        base = AutoModelForImageTextToText.from_pretrained(ROOT / args.base_model, dtype=torch.float32)
         if args.resume:
             model = PeftModel.from_pretrained(base, out / "last", is_trainable=True)
         else:
@@ -233,7 +249,8 @@ def main():
     params = [p for p in model.parameters() if p.requires_grad]
     print(f"trainable parameters: {sum(p.numel() for p in params) / 1e6:.2f} M; "
           f"{n} examples, {steps_per_epoch} steps per epoch, {total} steps", flush=True)
-    opt = torch.optim.AdamW(params, lr=args.lr, weight_decay=0.0)
+    opt = {"adamw": torch.optim.AdamW, "adafactor": torch.optim.Adafactor}[args.optimizer](
+        params, lr=args.lr, weight_decay=0.0)
     if args.resume:
         opt.load_state_dict(torch.load(out / "last" / "optimizer.pt", map_location=DEVICE))
 
@@ -251,7 +268,7 @@ def main():
         log_fh.flush()
 
     def checkpoint(epoch, done, step):
-        save(model, out / "last")
+        save(model, out / "last", args.base_model)
         torch.save(opt.state_dict(), out / "last" / "optimizer.pt")
         (out / "last" / "state.json").write_text(json.dumps(
             {"epoch": epoch, "examples_done": done, "step": step, "elapsed_s": time.time() - t0}))
@@ -296,7 +313,7 @@ def main():
                 checkpoint(epoch, i + 1, step)
                 print(f"stopped after --max-steps {args.max_steps}", flush=True)
                 return
-        save(model, out / f"epoch{epoch}")
+        save(model, out / f"epoch{epoch}", args.base_model)
         checkpoint(epoch + 1, 0, step)
         v = val_loss(model, val_data)
         write("val", epoch, step, v, 0.0)

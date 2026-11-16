@@ -5,8 +5,9 @@ __pycache__/
 .DS_Store
 
 # Model weights are never committed (over GitHub's 100 MB limit).
-# The base model is downloaded as described in README.md; its checksums are in models/SmolVLM-256M-Instruct.sha256.
+# The base models are downloaded as described in README.md; their checksums are in models/<name>.sha256.
 models/SmolVLM-256M-Instruct/
+models/SmolVLM-500M-Instruct/
 # Fine-tuned models, adapters and optimizer states: only train_log.csv, train_config.json and small files are kept.
 *.safetensors
 *.pt
