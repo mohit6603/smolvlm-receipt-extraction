@@ -1,0 +1,23 @@
+{
+    "company": "PLATINUM RACKING SDN BHD",
+    "date": "22/04/2018",
+    "address": "8B, JALAN LUMPUR, OFF JALAN PUTRA, 05100 ALORL SETAR, KEDAH.",
+    "tax_number": "001034461184",
+    "line_items": [
+        {
+            "description": "STOOL",
+            "quantity": 2,
+            "unit_price": "11.50",
+            "amount": "23.00"
+        },
+        {
+            "description": "BLUE/ORANGE",
+            "quantity": 0,
+            "unit_price": "0.84",
+            "amount": "23.00"
+        }
+    ],
+    "total": "23.00",
+    "tax_amount": "1.30",
+    "service_charge": null
+}

@@ -1,0 +1,35 @@
+{
+    "company": "GLOBAL FOOD EMPIRE SDN BHD",
+    "date": "2018-05-01",
+    "address": "LEMON TREE RESTAURANT NO. 27, JALAN AUSTIN, TAMAN MOUNTING 81100 JOHOR BAHRU.",
+    "tax_number": "001750249472",
+    "line_items": [
+        {
+            "description": "GREEN APPLE JUICE (S)",
+            "quantity": 1,
+            "unit_price": null,
+            "amount": "6.80"
+        },
+        {
+            "description": "HAM & CHEESE GRILL CHICKEN",
+            "quantity": 1,
+            "unit_price": null,
+            "amount": "16.80"
+        },
+        {
+            "description": "F. MACARONI BOLGIAN",
+            "quantity": 1,
+            "unit_price": null,
+            "amount": "9.80"
+        },
+        {
+            "description": "MEE MAMAKAN",
+            "quantity": 1,
+            "unit_price": null,
+            "amount": "2.80"
+        }
+    ],
+    "total": "38.35",
+    "tax_amount": "2.17",
+    "service_charge": null
+}

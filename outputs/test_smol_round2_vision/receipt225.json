@@ -1,0 +1,35 @@
+{
+    "company": "TONYMOLY VIVA CITY",
+    "date": "29/03/2018",
+    "address": "UNIT L1-044B, VIVACITY MEGAMALL, JALAN WAN ALWI, 93350 KUCHING, SARAWAK.",
+    "tax_number": "000349356032",
+    "line_items": [
+        {
+            "description": "EGG PORE BLACKHEAD STEAM BALM2ZEC",
+            "quantity": 1,
+            "unit_price": "55.90",
+            "amount": "90"
+        },
+        {
+            "description": "LG PORE TIGHTENING COOLING PA309",
+            "quantity": 1,
+            "unit_price": "55.90",
+            "amount": "90"
+        },
+        {
+            "description": "CS04017600",
+            "quantity": 1,
+            "unit_price": "55.90",
+            "amount": "-5.59"
+        },
+        {
+            "description": "ECA",
+            "quantity": 1,
+            "unit_price": "0.00",
+            "amount": "3"
+        }
+    ],
+    "total": "11.18",
+    "tax_amount": "5.70",
+    "service_charge": null
+}

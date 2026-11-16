@@ -1,0 +1,65 @@
+{
+    "company": "PERNIAGAAN ZHENG HUI",
+    "date": "09/03/2018",
+    "address": "NO.59 JALAN PERMAS 9/6 BANDAR BARU PERMAS JAYA 81750 JOHOR BAHRU",
+    "tax_number": "000800589824",
+    "line_items": [
+        {
+            "description": "14'TRU-CUT CUTLINE DISC (1PC)",
+            "quantity": 1,
+            "unit_price": "170.00",
+            "amount": "170.00"
+        },
+        {
+            "description": "KOBELCO G-12(H)WELDING",
+            "quantity": 2,
+            "unit_price": "7.50",
+            "amount": "15.00"
+        },
+        {
+            "description": "CS 3' (750) PAINT BRUSH",
+            "quantity": 2,
+            "unit_price": "5.50",
+            "amount": "11.00"
+        },
+        {
+            "description": "CS 2' (750) PAINT BRUSH",
+            "quantity": 1,
+            "unit_price": "3.50",
+            "amount": "11.00"
+        },
+        {
+            "description": "CS 1-1/2 (750) PAINT BRUSH",
+            "quantity": 1,
+            "unit_price": "3.60",
+            "amount": "3.60"
+        },
+        {
+            "description": "2' LAMBOWARD YANDAL ROLLER REPIL-20 PCS",
+            "quantity": 1,
+            "unit_price": "26.00",
+            "amount": "26.00"
+        },
+        {
+            "description": "DIAMONCO TYLAND GLOVE B104",
+            "quantity": 1,
+            "unit_price": "6.00",
+            "amount": "6.00"
+        },
+        {
+            "description": "AEC BROOM NO.5119# C/AW IRON HANDLE",
+            "quantity": 2,
+            "unit_price": "8.00",
+            "amount": "16.00"
+        },
+        {
+            "description": "AEC S/STEEL DUST PAN CAW HANDLE 23 X 28 X 28",
+            "quantity": 1,
+            "unit_price": "24.00",
+            "amount": "24.00"
+        }
+    ],
+    "total": "332.30",
+    "tax_amount": "18.81",
+    "service_charge": null
+}

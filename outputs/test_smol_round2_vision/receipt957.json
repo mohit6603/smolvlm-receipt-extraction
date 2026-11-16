@@ -1,0 +1,17 @@
+{
+    "company": "ROYALTEA",
+    "date": "02/06/2018",
+    "address": "KSL CITY 241664 NO.33 , JALAN SELANGAD TAMAN ABAD, 80250 JOHOR BAHRU, JOHOR,MALAYSIA.",
+    "tax_number": "000000",
+    "line_items": [
+        {
+            "description": "CHEESE MATHA",
+            "quantity": 1,
+            "unit_price": null,
+            "amount": "13.10"
+        }
+    ],
+    "total": "13.10",
+    "tax_amount": "0.00",
+    "service_charge": null
+}

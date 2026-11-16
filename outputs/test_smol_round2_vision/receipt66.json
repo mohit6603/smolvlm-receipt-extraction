@@ -1,0 +1,65 @@
+{
+    "company": "LIAN CHI PU TIAN VEGETARIAN RESTAURANT SDN BHD",
+    "date": "06/01/18",
+    "address": "(GST ID NO: 001147416576)",
+    "tax_number": "001147416576",
+    "line_items": [
+        {
+            "description": "CURRY MIXED VEGE",
+            "quantity": 1,
+            "unit_price": "15.90",
+            "amount": "16.85"
+        },
+        {
+            "description": "(S)",
+            "quantity": 1,
+            "unit_price": "16.85",
+            "amount": "16.85"
+        },
+        {
+            "description": "(S)",
+            "quantity": 1,
+            "unit_price": "13.90",
+            "amount": "14.73"
+        },
+        {
+            "description": "(12 PCS)",
+            "quantity": 1,
+            "unit_price": "12.00",
+            "amount": "14.73"
+        },
+        {
+            "description": "XINGHUA'S PRING ROLL",
+            "quantity": 1,
+            "unit_price": "12.72",
+            "amount": "12.72"
+        },
+        {
+            "description": "(POT)",
+            "quantity": 1,
+            "unit_price": "3.00",
+            "amount": "12.72"
+        },
+        {
+            "description": "TI GUAN YIN TEA",
+            "quantity": 1,
+            "unit_price": "3.18",
+            "amount": "3.18"
+        },
+        {
+            "description": "PLAIN RICE",
+            "quantity": 2,
+            "unit_price": "1.50",
+            "amount": "3.18"
+        },
+        {
+            "description": "PLAN RICE",
+            "quantity": 2,
+            "unit_price": "47.80",
+            "amount": "2.87"
+        }
+    ],
+    "total": "53.55",
+    "tax_amount": "2.87",
+    "service_charge": null
+}

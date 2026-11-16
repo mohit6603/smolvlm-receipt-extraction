@@ -1,0 +1,23 @@
+{
+    "company": "POPULAR BOOK (SDN BHD)",
+    "date": "07/01/18",
+    "address": "NO. 113825-W",
+    "tax_number": "001492992000",
+    "line_items": [
+        {
+            "description": "70G P.COPY 450'S",
+            "quantity": 3,
+            "unit_price": "13.69",
+            "amount": "41.07"
+        },
+        {
+            "description": "STAT-GREAT SAVING",
+            "quantity": null,
+            "unit_price": null,
+            "amount": "-9.60"
+        }
+    ],
+    "total": "31.47",
+    "tax_amount": "1.78",
+    "service_charge": null
+}

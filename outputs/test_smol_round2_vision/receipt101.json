@@ -1,0 +1,23 @@
+{
+    "company": "IKANO HANDEL SDN BHD",
+    "date": "23/12/17",
+    "address": "NO 2A JALAN COCHRANE TAMAN MALURI 55100 KUALA LUMPUR",
+    "tax_number": "000115154944",
+    "line_items": [
+        {
+            "description": "ALMOND CAK",
+            "quantity": null,
+            "unit_price": null,
+            "amount": "22.50"
+        },
+        {
+            "description": "IKEA RETAIL",
+            "quantity": null,
+            "unit_price": null,
+            "amount": "36.00"
+        }
+    ],
+    "total": "73.30",
+    "tax_amount": "4.15",
+    "service_charge": null
+}

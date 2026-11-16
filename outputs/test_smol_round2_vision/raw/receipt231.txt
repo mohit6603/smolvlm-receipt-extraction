@@ -1,0 +1,1 @@
+ {"company":"PREMIO STATIONERY SDN BHD","date":"08/02/2017","address":"F-G-01 JALAN SS 6/5B DATARAN GLOMAC. KELANA JAYA 03-7880 5750","tax_number":"001032994816","line_items":[{"description":"SQUARE THUMB","quantity":1,"unit_price":"0.85","amount":"25.44"}],"total":"25.45","tax_amount":"1.44","service_charge":null}

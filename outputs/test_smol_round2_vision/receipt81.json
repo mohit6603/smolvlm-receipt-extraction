@@ -1,0 +1,53 @@
+{
+    "company": "HON HWA HARDWARE TRADING",
+    "date": "08/02/2017",
+    "address": "NO 37, JALAN MANIS 7, TAMAN SEGAR, 56100 CHERAS, JALA LUMPUR.",
+    "tax_number": "001125220352",
+    "line_items": [
+        {
+            "description": "2 1\" TOWEL ROD",
+            "quantity": 2,
+            "unit_price": "6.00",
+            "amount": "12.00"
+        },
+        {
+            "description": "3 4\" TOWEL ROD",
+            "quantity": 3,
+            "unit_price": "4.00",
+            "amount": "8.00"
+        },
+        {
+            "description": "3 4\" TOWEL ROD",
+            "quantity": 4,
+            "unit_price": "5.50",
+            "amount": "22.00"
+        },
+        {
+            "description": "BRAKET(ROUND)",
+            "quantity": 1,
+            "unit_price": "3.50",
+            "amount": "3.50"
+        },
+        {
+            "description": "SANDFLEX SAW",
+            "quantity": 1,
+            "unit_price": "4.50",
+            "amount": "4.50"
+        },
+        {
+            "description": "SCREW",
+            "quantity": 1,
+            "unit_price": "7.00",
+            "amount": "7.00"
+        },
+        {
+            "description": "3 4\" V BRACKET",
+            "quantity": 6,
+            "unit_price": "1.50",
+            "amount": "7.50"
+        }
+    ],
+    "total": "277.00",
+    "tax_amount": "277.00",
+    "service_charge": null
+}

@@ -1,0 +1,47 @@
+{
+    "company": "KEDAI UBAT & RUNCIT HONG NING SDN. BHD.",
+    "date": "24/12/18",
+    "address": "NO.B,JALAN LANG KUNING, KEPONG BARU, 52100 RUJALA LUJUPUR",
+    "tax_number": "002006163453",
+    "line_items": [
+        {
+            "description": "TJ JIN PLA",
+            "quantity": 1,
+            "unit_price": "2.83",
+            "amount": "3.00"
+        },
+        {
+            "description": "TIAN QI",
+            "quantity": 1,
+            "unit_price": "18.87",
+            "amount": "3.00"
+        },
+        {
+            "description": "GARDENIA TR-CHOCLT",
+            "quantity": 1,
+            "unit_price": "20.00",
+            "amount": "20.00"
+        },
+        {
+            "description": "MAISIMO DUKE-COFFEE",
+            "quantity": 1,
+            "unit_price": "0.83",
+            "amount": "0.83"
+        },
+        {
+            "description": "MASSIMO DUKE-COFFEE",
+            "quantity": 1,
+            "unit_price": "0.83",
+            "amount": "0.83"
+        },
+        {
+            "description": "MASSIMO DUKE-COFFEE",
+            "quantity": 1,
+            "unit_price": "25.55",
+            "amount": "25.55"
+        }
+    ],
+    "total": "25.55",
+    "tax_amount": "1.43",
+    "service_charge": null
+}

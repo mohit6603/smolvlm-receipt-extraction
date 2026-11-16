@@ -1,0 +1,1 @@
+ {"company":"99 SPEED MART S/B","date":"02-03-18","address":"LOT P.T. 2811, JALAN ANGSA, TAMAN BERKELEY 41150 KLANG, SELANGOR 1934-LAMAN RIMBUNAN","tax_number":"000181747712","line_items":[{"description":"INVOICE NO":"18297/102/T0173","quantity":null,"unit_price":null,"amount":"566719"}],"total":"10.00","tax_amount":"0.21","service_charge":null}

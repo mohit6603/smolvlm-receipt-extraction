@@ -1,0 +1,17 @@
+{
+    "company": "PERNIAGAAN RIANG",
+    "date": "10-05-2017",
+    "address": "NO. 7JLN UERO, SHAH ALAM.",
+    "tax_number": null,
+    "line_items": [
+        {
+            "description": "T.S BASIN BESAR",
+            "quantity": 1,
+            "unit_price": "21.32",
+            "amount": "21.32"
+        }
+    ],
+    "total": "22.60",
+    "tax_amount": "0.00",
+    "service_charge": null
+}

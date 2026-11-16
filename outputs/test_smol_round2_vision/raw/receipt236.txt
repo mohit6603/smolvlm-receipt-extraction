@@ -1,0 +1,1 @@
+ {"company":"CLIVE9 PHARMACY SDN BHD","date":"31/03/2017","address":"10302140665","tax_number":"00098809695","line_items":[{"description":"HURIXES","quantity":1,"unit_price":"4.90","amount":"4.90"},{"description":"HURIXES","quantity":1,"unit_price":"5.50","amount":"6.50"}],"total":"12.15","tax_amount":"0.69","service_charge":"0.00"}

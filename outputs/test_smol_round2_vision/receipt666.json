@@ -1,0 +1,17 @@
+{
+    "company": "EVERGREEN LIGHT SDN BHD",
+    "date": "18/09/2017",
+    "address": "NO.7-1,JALAN PUTER 7/11, BANDAR BUTTER",
+    "tax_number": null,
+    "line_items": [
+        {
+            "description": "EDDIE",
+            "quantity": 1,
+            "unit_price": "17.26",
+            "amount": "24.52"
+        }
+    ],
+    "total": "26.00",
+    "tax_amount": null,
+    "service_charge": null
+}

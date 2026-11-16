@@ -1,0 +1,1 @@
+ {"company":"BEMED (SP) SDN. BHD.","date":"07/08/2017","address":"NO.49, JALAN DINAR G L U3/G, SUBANG PERDANA, SHAH ALAM, SOLANGOR D.E.","tax_number":"001734164480","line_items":[{"description":"ALPHA LIPID LIFE LINE","quantity":1,"unit_price":null,"amount":"165.00"}],"total":"165.00","tax_amount":"8.34","service_charge":null}

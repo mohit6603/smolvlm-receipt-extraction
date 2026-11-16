@@ -1,0 +1,23 @@
+{
+    "company": "YONG TAT HARDWARE TRADING",
+    "date": "13/03/2018",
+    "address": "NO 4,JALAN PERJRANANA 10, TAMAN MIR BIRU, 81700 PASIR GUDANG.",
+    "tax_number": "000703490563",
+    "line_items": [
+        {
+            "description": "10' WING COMPASS",
+            "quantity": 5,
+            "unit_price": "48.00",
+            "amount": "50.88"
+        },
+        {
+            "description": "18'34'12PCS HOLLOW PUNCH SET",
+            "quantity": 1,
+            "unit_price": "47.00",
+            "amount": "50.00"
+        }
+    ],
+    "total": "100.90",
+    "tax_amount": "5.71",
+    "service_charge": null
+}

@@ -1,0 +1,41 @@
+{
+    "company": "ECOSWAY.COM SDN BHD",
+    "date": "29/07/2016",
+    "address": "2ND FLOOR, WISMAWA COSAWY, JALAN RAJA CHULAN, 50200 KUALA LUMPUR, MALAYSIA.",
+    "tax_number": "0002125623360",
+    "line_items": [
+        {
+            "description": "B(E1)PM BATHROOM CLEAKER",
+            "quantity": 4,
+            "unit_price": "0.70",
+            "amount": "26.70"
+        },
+        {
+            "description": "PM BATHROOM CLEAKER",
+            "quantity": 2,
+            "unit_price": "1.40",
+            "amount": "51.60"
+        },
+        {
+            "description": "(A2F1)BIG MASK",
+            "quantity": 2,
+            "unit_price": "0.00",
+            "amount": "0.00"
+        },
+        {
+            "description": "BIG HYDRATING SPA MASK",
+            "quantity": 3,
+            "unit_price": "0.00",
+            "amount": "0.00"
+        },
+        {
+            "description": "AMT PADID ING",
+            "quantity": null,
+            "unit_price": null,
+            "amount": "78.30"
+        }
+    ],
+    "total": "4.43",
+    "tax_amount": "4.43",
+    "service_charge": null
+}

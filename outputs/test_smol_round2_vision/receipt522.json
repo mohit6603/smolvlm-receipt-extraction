@@ -1,0 +1,83 @@
+{
+    "company": "AEON CO. (M) BHD",
+    "date": "10/06/2018",
+    "address": "3RD FLR, AEON TAMAN MALURI SC JLN JEJAKA, TAMAN MALURI CHERAS, 55100 KUALA LUMPUR",
+    "tax_number": "002017394688",
+    "line_items": [
+        {
+            "description": "MS SWM ENZO RT",
+            "quantity": 1,
+            "unit_price": "12.99",
+            "amount": "10.28"
+        },
+        {
+            "description": "MS SWM ENZO RT",
+            "quantity": 1,
+            "unit_price": "10.28",
+            "amount": "10.50"
+        },
+        {
+            "description": "VALENCIA ORANGE",
+            "quantity": 1,
+            "unit_price": "18.50",
+            "amount": "10.00"
+        },
+        {
+            "description": "US RED GLOBE",
+            "quantity": 1,
+            "unit_price": "10.50",
+            "amount": "10.50"
+        },
+        {
+            "description": "CN PEAR",
+            "quantity": 1,
+            "unit_price": "14.00",
+            "amount": "14.00"
+        },
+        {
+            "description": "CHN FUJI AP 4S",
+            "quantity": 1,
+            "unit_price": "10.90",
+            "amount": "10.90"
+        },
+        {
+            "description": "AUS SEKA KIWI",
+            "quantity": 1,
+            "unit_price": "9.90",
+            "amount": "-1.90"
+        },
+        {
+            "description": "CHILE ANGELEN",
+            "quantity": 1,
+            "unit_price": "2.50",
+            "amount": "2.50"
+        },
+        {
+            "description": "CUT FRUITS 1.99",
+            "quantity": 1,
+            "unit_price": "1.99",
+            "amount": "4.80"
+        },
+        {
+            "description": "CHERRY SUNGOLD",
+            "quantity": 1,
+            "unit_price": "18.90",
+            "amount": "18.90"
+        },
+        {
+            "description": "TURKEY CHERRY 2",
+            "quantity": 1,
+            "unit_price": "11.90",
+            "amount": "15.00"
+        },
+        {
+            "description": "SUSHI SET-PTC",
+            "quantity": 1,
+            "unit_price": "15.00",
+            "amount": "127.37"
+        }
+    ],
+    "total": "127.35",
+    "tax_amount": "0.00",
+    "service_charge": null
+}

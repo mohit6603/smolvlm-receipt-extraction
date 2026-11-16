@@ -1,0 +1,59 @@
+{
+    "company": "SOON HUAT MACHINERY ENTERPRISE",
+    "date": "11/01/2019",
+    "address": "NO.53 JALAN PUTRA 1, TAMAN SIRI PUTRA, 81200 JOHOR BAHRU",
+    "tax_number": "002116837376",
+    "line_items": [
+        {
+            "description": "REPAIR ENGINE POWER SPRAYER (1UNIT)",
+            "quantity": 1,
+            "unit_price": "80.00",
+            "amount": "80.00"
+        },
+        {
+            "description": "WORKMANSHIP & SERVICE",
+            "quantity": 1,
+            "unit_price": "160.00",
+            "amount": "160.00"
+        },
+        {
+            "description": "GANTI 606 OVERFLOW ASSY",
+            "quantity": 1,
+            "unit_price": "160.00",
+            "amount": "160.00"
+        },
+        {
+            "description": "ENGINE OIL",
+            "quantity": 1,
+            "unit_price": "17.00",
+            "amount": "17.00"
+        },
+        {
+            "description": "GREASE FOR TOOLS 40ML (AKDA)",
+            "quantity": 1,
+            "unit_price": "10.00",
+            "amount": "10.00"
+        },
+        {
+            "description": "YE20 PLUG CHAMPION",
+            "quantity": 1,
+            "unit_price": "8.00",
+            "amount": "8.00"
+        },
+        {
+            "description": "STARTER TALI",
+            "quantity": 1,
+            "unit_price": "10.00",
+            "amount": "10.00"
+        },
+        {
+            "description": "EY20 STARTER HANDLE",
+            "quantity": 2,
+            "unit_price": "18.00",
+            "amount": "18.00"
+        }
+    ],
+    "total": "327.00",
+    "tax_amount": "0.00",
+    "service_charge": null
+}

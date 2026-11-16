@@ -1,0 +1,17 @@
+{
+    "company": "BARY SELL TRADE SDN. BROW",
+    "date": "04/02/2017",
+    "address": "2A, JALAN KASUARTINA I/KS 7, BANDAR BOTANIK, 41200 KTANG, SELANGOR",
+    "tax_number": "0001869250560",
+    "line_items": [
+        {
+            "description": "TNLI49/0V070F/COOKING POT",
+            "quantity": 1,
+            "unit_price": "26.90",
+            "amount": "26.90"
+        }
+    ],
+    "total": "26.90",
+    "tax_amount": "1.52",
+    "service_charge": null
+}

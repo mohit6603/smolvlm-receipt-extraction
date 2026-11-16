@@ -1,0 +1,23 @@
+{
+    "company": "BURGER KING",
+    "date": "2018/03/27",
+    "address": "LOT SATELLITE BUILDING KUALA LUMPUR INTERNATIONAL AIRPORT DEWINA HOST SDN BHD",
+    "tax_number": "000806879232",
+    "line_items": [
+        {
+            "description": "ICE LEMON TEA(L) COKE (L) AMERICANO(L)",
+            "quantity": 4,
+            "unit_price": "40.60",
+            "amount": "40.60"
+        },
+        {
+            "description": "ICE LEMON TEA(L) COKE (L) AMERICANO(L)",
+            "quantity": 1,
+            "unit_price": "5.30",
+            "amount": "5.20"
+        }
+    ],
+    "total": "63.90",
+    "tax_amount": "3.62",
+    "service_charge": null
+}

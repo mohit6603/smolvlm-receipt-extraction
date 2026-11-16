@@ -1,0 +1,17 @@
+{
+    "company": "GUARDIAN HEALTH AND BEAUTY SDN BHD",
+    "date": "09/03/18",
+    "address": "100 MALL HAMLAR PURCHONG JAYA",
+    "tax_number": "000699874816",
+    "line_items": [
+        {
+            "description": "GUARDIAN WR PLS 100420",
+            "quantity": null,
+            "unit_price": null,
+            "amount": "9.95"
+        }
+    ],
+    "total": "9.95",
+    "tax_amount": "0.56",
+    "service_charge": null
+}

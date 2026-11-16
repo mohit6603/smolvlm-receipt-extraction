@@ -1,0 +1,23 @@
+{
+    "company": "GEOVENTURE",
+    "date": "5/3/2018",
+    "address": "LOT 38, 39 101 BOUTEAVARD, JALAN KEMAR 5, BANDAR PUCHONG JAYA, 47170 PUCHONG, SELANGOR",
+    "tax_number": "000136577024",
+    "line_items": [
+        {
+            "description": "S TIGER BUCKET",
+            "quantity": 1,
+            "unit_price": "55.00",
+            "amount": "58.30"
+        },
+        {
+            "description": "S SERVICE CHUG(INCL. GST)",
+            "quantity": null,
+            "unit_price": null,
+            "amount": "5.83"
+        }
+    ],
+    "total": "64.15",
+    "tax_amount": "3.63",
+    "service_charge": null
+}

@@ -1,0 +1,35 @@
+{
+    "company": "SARANG HAE YO",
+    "date": "15/01/2018",
+    "address": "P6, BLOCK C, GM KLANG WHOLESALE CITY, JALAN KASUARINA 1, 41200 KLANG, SELANGOR D.E.",
+    "tax_number": "000384098304",
+    "line_items": [
+        {
+            "description": "MS LOYALTY PACKAGE",
+            "quantity": 1,
+            "unit_price": "15.00",
+            "amount": "15.00"
+        },
+        {
+            "description": "IB-RDM IRON BASKET ROUND 27 , 25",
+            "quantity": 10,
+            "unit_price": "28.90",
+            "amount": "260.10"
+        },
+        {
+            "description": "AOR5058 50MM PULL FLOWER RIBBON",
+            "quantity": 12,
+            "unit_price": "5.00",
+            "amount": "54.00"
+        },
+        {
+            "description": "RIBBON",
+            "quantity": 1,
+            "unit_price": "0.00",
+            "amount": "0.00"
+        }
+    ],
+    "total": "329.10",
+    "tax_amount": "329.10",
+    "service_charge": null
+}

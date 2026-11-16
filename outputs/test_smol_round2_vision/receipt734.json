@@ -1,0 +1,23 @@
+{
+    "company": "BEMED (SP) SDN. BHD.",
+    "date": "06.27.41",
+    "address": "NO.49, JALAN DILAR G U3G, BEMED PERDANA, 40150 SIALAH ABM. SINGGOT D.E.",
+    "tax_number": "0113416480",
+    "line_items": [
+        {
+            "description": "PRISTIN MOPL FISH OIL",
+            "quantity": 1,
+            "unit_price": "143.70",
+            "amount": "143.70"
+        },
+        {
+            "description": "ALPHA LIPID LIFE LINE",
+            "quantity": 1,
+            "unit_price": "165.00",
+            "amount": "165.00"
+        }
+    ],
+    "total": "308.70",
+    "tax_amount": "17.49",
+    "service_charge": null
+}
