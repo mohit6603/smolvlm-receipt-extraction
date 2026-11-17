@@ -1,0 +1,113 @@
+{
+    "company": "AEON CO. (M) TAMAN MALURI SC",
+    "date": "01/04/2018",
+    "address": "3RD FLR, AEON BHD JLN JEJAKA, TAMAN MALURI CHERAS, 55100 KUALA LUMPUR",
+    "tax_number": "002017394688",
+    "line_items": [
+        {
+            "description": "MAX PLUM",
+            "quantity": 1,
+            "unit_price": null,
+            "amount": "7.00"
+        },
+        {
+            "description": "APPLE",
+            "quantity": 1,
+            "unit_price": null,
+            "amount": "7.50"
+        },
+        {
+            "description": "SEAW",
+            "quantity": 1,
+            "unit_price": null,
+            "amount": "9.85"
+        },
+        {
+            "description": "HUP 2IN1",
+            "quantity": 1,
+            "unit_price": null,
+            "amount": "16.50"
+        },
+        {
+            "description": "AMOROS",
+            "quantity": 1,
+            "unit_price": null,
+            "amount": "7.50"
+        },
+        {
+            "description": "GREEN KI",
+            "quantity": 1,
+            "unit_price": null,
+            "amount": "12.50"
+        },
+        {
+            "description": "HONEY",
+            "quantity": 1,
+            "unit_price": null,
+            "amount": "4.80"
+        },
+        {
+            "description": "SET-PTC",
+            "quantity": 1,
+            "unit_price": null,
+            "amount": "15.90"
+        },
+        {
+            "description": "ADAM AIR MADU",
+            "quantity": 1,
+            "unit_price": null,
+            "amount": "4.33"
+        },
+        {
+            "description": "JAMBU AIR MADU",
+            "quantity": 1,
+            "unit_price": null,
+            "amount": "2.50"
+        },
+        {
+            "description": "CUT FRUITS 1.99",
+            "quantity": 1,
+            "unit_price": null,
+            "amount": "8.00"
+        },
+        {
+            "description": "M/N BEAUTY",
+            "quantity": 1,
+            "unit_price": null,
+            "amount": "4.61"
+        },
+        {
+            "description": "CAVANDISH BANNA",
+            "quantity": 1,
+            "unit_price": null,
+            "amount": "10.90"
+        },
+        {
+            "description": "BLUEBERRY",
+            "quantity": 1,
+            "unit_price": null,
+            "amount": "3.90"
+        },
+        {
+            "description": "EGG KANI MAYO S",
+            "quantity": 1,
+            "unit_price": null,
+            "amount": "3.00"
+        },
+        {
+            "description": "COLESLAW SANDWI",
+            "quantity": 1,
+            "unit_price": null,
+            "amount": "7.50"
+        },
+        {
+            "description": "WANFA DRIED FIS",
+            "quantity": 1,
+            "unit_price": null,
+            "amount": "7.50"
+        }
+    ],
+    "total": "122.80",
+    "tax_amount": "3.01",
+    "service_charge": null
+}

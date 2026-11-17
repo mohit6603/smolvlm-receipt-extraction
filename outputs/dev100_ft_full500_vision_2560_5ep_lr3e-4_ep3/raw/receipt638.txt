@@ -1,0 +1,1 @@
+ {"company":"SWC ENTERPRISE SDN BHD","date":"02/01/2018","address":"8 & 10, JALAN IJK PERMAI 1, PUSAT NIAGA PERMAI, 48000 JOK, SELANGOR.","tax_number":"002017830842","line_items":[{"description":"5XB 500G (16Q)","quantity":1,"unit_price":"4.20","amount":"4.20"}],"total":"4.20","tax_amount":"0.24","service_charge":null}

@@ -1,4 +1,4 @@
-# Receipt information extraction with SmolVLM-256M
+# Receipt information extraction with SmolVLM (256M and 500M)
 
 The model reads a receipt image and returns one JSON object with 8 fields, in the same format as the label files:
 - company
@@ -10,9 +10,11 @@ The model reads a receipt image and returns one JSON object with 8 fields, in th
 - tax_amount
 - service_charge
 
-The model is [SmolVLM-256M-Instruct](https://huggingface.co/HuggingFaceTB/SmolVLM-256M-Instruct), fine-tuned on
-this project's train receipts. It is about 16 times smaller than the Qwen3-VL-4B model used in the earlier
-project. This README compares the two honestly.
+The final model is [SmolVLM-500M-Instruct](https://huggingface.co/HuggingFaceTB/SmolVLM-500M-Instruct), fine-tuned
+on this project's train receipts. It is about 8 times smaller than the Qwen3-VL-4B model used in the earlier
+project. The first two rounds used the 16-times-smaller
+[SmolVLM-256M-Instruct](https://huggingface.co/HuggingFaceTB/SmolVLM-256M-Instruct); their results are kept below.
+This README compares the models honestly.
 
 Everything runs locally on a MacBook Air (Apple M5, 16 GB) with PyTorch on the Apple GPU. No receipt image or label
 was sent to an online model or API by the pipeline. The only downloads were Python packages and the official model
@@ -20,71 +22,100 @@ weights.
 
 ## Result
 
-**The 90% target is not reached.** The final model scores **86.25% overall accuracy** on the 370 test receipts
-(95% range 84.40–88.07%).
+**The 90% target is not reached on the test split.** The final model scores **89.31% overall accuracy** on the 370
+test receipts (95% range 87.72–90.81%). On dev100, the 100 train receipts on which it was chosen, it scored 90.29%.
 
-The test split was run twice. Each time, the model and every setting were chosen on train receipts only (dev100)
+The test split was run three times. Each time, the model and every setting were chosen on train receipts only (dev100)
 and frozen before the run:
-- **Round 1** ([FINAL_CONFIG.md](FINAL_CONFIG.md)): the vision encoder is frozen. 79.23% overall.
-- **Round 2, the final model** ([FINAL_CONFIG_ROUND2.md](FINAL_CONFIG_ROUND2.md)): the vision encoder is trained
-  too. 86.25% overall.
+- **Round 1** ([FINAL_CONFIG.md](FINAL_CONFIG.md)): SmolVLM-256M, the vision encoder frozen. 79.23% overall.
+- **Round 2** ([FINAL_CONFIG_ROUND2.md](FINAL_CONFIG_ROUND2.md)): SmolVLM-256M, the vision encoder trained too.
+  86.25% overall.
+- **Round 3, the final model** ([FINAL_CONFIG_ROUND3.md](FINAL_CONFIG_ROUND3.md)): SmolVLM-500M, trained the same
+  way. 89.31% overall.
 
-**Why there are two test runs.**
-- The brief asked for one test run. After round 1, the user asked to keep improving the model.
-- Round 2 changed one thing. Its plan, and the rule for picking its epoch, were committed before any round-2 score
-  (`notes/round2_plan.md`).
-- The round-1 result is kept below as it was. Reporting only the better of two test runs would make the model look
-  better than it is, so both are shown.
+**Why there are three test runs.**
+- The brief asked for one test run. After each result, the user asked to keep improving the model.
+- Round 2 changed one thing (the vision encoder is trained); round 3 changed the base model (500M instead of 256M).
+  Each round's plan, and the rule for picking its epoch, were committed before any score of that round
+  (`notes/round2_plan.md`, `notes/round3_plan.md`).
+- The earlier results are kept below as they were. Reporting only the best of three test runs would make the model
+  look better than it is, so all three are shown.
 
-| Test split, 370 receipts | Round 1 | **Round 2 (final)** |
-|---|---|---|
-| **Overall accuracy** (headline, see [Scoring rules](#scoring-rules)) | 79.23% (76.99–81.43%) | **86.25%** (84.40–88.07%) |
-| Exact accuracy | 76.99% (74.79–79.15%) | 83.51% (81.66–85.29%) |
-| 95%-similar accuracy | 83.82% | 89.73% |
-| Line-item F1 | 38.62% (precision 40.74%, recall 36.72%) | 55.34% (precision 56.99%, recall 53.78%) |
-| Receipts with every line item right | 23.78% | 39.73% |
-| Receipts with all 8 fields right (strict) | 11.35% | 19.46% |
-| Valid JSON output | 97.57% (361 of 370) | 98.38% (364 of 370) |
-| Speed on the Apple GPU | 1.71 s per receipt | 1.98 s per receipt (see [Speed](#speed)) |
-| Peak memory | 2.59 GB | 2.58 GB |
+| Test split, 370 receipts | Round 1 (256M) | Round 2 (256M) | **Round 3 (500M, final)** |
+|---|---|---|---|
+| **Overall accuracy** (headline, see [Scoring rules](#scoring-rules)) | 79.23% (76.99–81.43%) | 86.25% (84.40–88.07%) | **89.31%** (87.72–90.81%) |
+| Exact accuracy | 76.99% (74.79–79.15%) | 83.51% (81.66–85.29%) | 85.98% (84.36–87.57%) |
+| 95%-similar accuracy | 83.82% | 89.73% | 92.66% |
+| Line-item F1 | 38.62% (precision 40.74%, recall 36.72%) | 55.34% (precision 56.99%, recall 53.78%) | 60.54% (precision 60.29%, recall 60.79%) |
+| Receipts with every line item right | 23.78% | 39.73% | 44.59% |
+| Receipts with all 8 fields right (strict) | 11.35% | 19.46% | 22.43% |
+| Valid JSON output | 97.57% (361 of 370) | 98.38% (364 of 370) | 99.46% (368 of 370) |
+| Speed on the Apple GPU | 1.71 s per receipt | 1.98 s per receipt | 2.67 s per receipt (see [Speed](#speed)) |
+| Peak memory | 2.59 GB | 2.58 GB | 2.61 GB |
 
-| Field | Round 1 overall | Round 1 exact | Round 2 overall | Round 2 exact |
-|---|---|---|---|---|
-| company | 75.68% | 73.78% | 82.43% | 79.73% |
-| date | 90.00% | 90.00% | 94.59% | 94.59% |
-| address | 47.84% | 34.32% | 62.16% | 45.68% |
-| tax_number | 77.57% | 77.30% | 85.14% | 85.14% |
-| total | 80.27% | 80.27% | 90.54% | 90.54% |
-| tax_amount | 88.11% | 88.11% | 91.89% | 91.89% |
-| service_charge | 95.14% | 95.14% | 97.03% | 97.03% |
+| Field | Round 1 overall | Round 1 exact | Round 2 overall | Round 2 exact | Round 3 overall | Round 3 exact |
+|---|---|---|---|---|---|---|
+| company | 75.68% | 73.78% | 82.43% | 79.73% | 85.41% | 82.97% |
+| date | 90.00% | 90.00% | 94.59% | 94.59% | 94.05% | 94.05% |
+| address | 47.84% | 34.32% | 62.16% | 45.68% | 69.46% | 48.65% |
+| tax_number | 77.57% | 77.30% | 85.14% | 85.14% | 89.46% | 89.46% |
+| total | 80.27% | 80.27% | 90.54% | 90.54% | 91.35% | 91.35% |
+| tax_amount | 88.11% | 88.11% | 91.89% | 91.89% | 96.76% | 96.76% |
+| service_charge | 95.14% | 95.14% | 97.03% | 97.03% | 98.65% | 98.65% |
 
-The final model (round 2):
-- **Better than round 1 on the same receipts.**
-  - The paired difference in overall accuracy is +7.03 points (95% range +4.83 to +9.23,
-    `results/test_smol_round2_vision/compare_with_round1.csv`).
-  - Round 2 is better on 154 receipts, worse on 46 and the same on 170.
-  - Every field improved, most of all address (+14.3 points) and total (+10.3).
-- **How certain the score is.** Resampling the 370 test receipts gives a 95% range of 84.40–88.07% for overall
-  accuracy and 81.66–85.29% for exact accuracy (`results/test_smol_round2_vision/bootstrap.csv`, 20,000 resamples).
-  Even the top of the range is below 90%.
-- **dev100 vs test.** 87.86% on dev100 and 86.25% on test, 1.6 points lower (round 1: 3.2 points lower).
-  - Line-item F1 fell from 61.73% to 55.34%.
-  - The guess written in `FINAL_CONFIG_ROUND2.md` before the test was 84–85%.
+The final model (round 3):
+- **Better than round 2 on the same receipts.**
+  - The paired difference in overall accuracy is +3.05 points (95% range +1.27 to +4.86,
+    `results/test_smol_round3_500m/compare_with_round2.csv`).
+  - Round 3 is better on 98 receipts, worse on 56 and the same on 216.
+  - Six of the 7 fields improved, most of all address (+7.3 points), tax_amount (+4.9) and tax_number (+4.3).
+    Date is 0.5 points lower (2 receipts).
+  - Against round 1 the difference is +10.08 points (95% range +8.03 to +12.16; better on 176 receipts, worse on 26,
+    `compare_with_round1.csv`).
+- **How certain the score is.** Resampling the 370 test receipts gives a 95% range of 87.72–90.81% for overall
+  accuracy and 84.36–87.57% for exact accuracy (`results/test_smol_round3_500m/bootstrap.csv`, 20,000 resamples).
+  The range includes 90%, so the test split alone cannot say whether the model is above or below the target on
+  receipts like these. The measured score is below it.
+- **dev100 vs test.** 90.29% on dev100 and 89.31% on test, 1.0 point lower (round 2: 1.6 points lower, round 1: 3.2).
+  - Line-item F1 fell from 61.93% to 60.54%.
+  - The guess written in `FINAL_CONFIG_ROUND3.md` before the test was 1 to 3 points below dev100.
 - **Per receipt, under the overall rule:**
-  - 174 of 370 test receipts (47.0%) have all 7 single-value fields right (round 1: 117).
-  - 102 have one field wrong, 58 have two wrong, and 30 have three or more wrong.
-  - 6 (the invalid answers) are wrong on every field.
+  - 201 of 370 test receipts (54.3%) have all 7 single-value fields right (round 2: 174, round 1: 117).
+  - 98 have one field wrong, 51 have two wrong, and 18 have three or more wrong.
+  - 2 (the invalid answers) are wrong on every field.
+- **Invalid answers (2 of 370)**, from `outputs/test_smol_round3_500m/timing.csv` and `raw/`:
+  - 1 starts a second `line_items` list inside an item, after copying the receipt line "QUANTITY : 7 UNITS" as a
+    description, so two brackets are never closed.
+  - 1 writes a quantity with a leading zero (`"quantity":084`), which JSON does not allow.
+- **Empty fields.**
+  - The model filled a field that the label leaves empty 2 times (round 2: 6, round 1: 17): tax_amount 2.
+  - It left a field empty that the label has 3 times (round 2: 9, round 1: 12): tax_number 2, service_charge 1
+    (17 test receipts have a service charge).
+- **What the score covers.** Receipts from the same collection as the training receipts: SROIE, Malaysian shop
+  receipts, mostly scanned. Other receipt types are not covered.
+
+All round-3 numbers come from `results/test_smol_round3_500m/` (`summary.csv`, `per_field.csv`, `bootstrap.csv`,
+`compare_with_round2.csv`, `compare_with_round1.csv`) and `outputs/test_smol_round3_500m/timing.csv`.
+
+### Round 2 (second test run), as reported before round 3
+
+- **Better than round 1 on the same receipts.** The paired difference in overall accuracy is +7.03 points (95% range
+  +4.83 to +9.23, `results/test_smol_round2_vision/compare_with_round1.csv`). Round 2 is better on 154 receipts, worse
+  on 46 and the same on 170. Every field improved, most of all address (+14.3 points) and total (+10.3).
+- **How certain the score is.** 95% range 84.40–88.07% for overall accuracy and 81.66–85.29% for exact accuracy
+  (`results/test_smol_round2_vision/bootstrap.csv`, 20,000 resamples). Even the top of the range is below 90%.
+- **dev100 vs test.** 87.86% on dev100 and 86.25% on test, 1.6 points lower. Line-item F1 fell from 61.73% to
+  55.34%. The guess written in `FINAL_CONFIG_ROUND2.md` before the test was 84–85%.
+- **Per receipt, under the overall rule:** 174 of 370 test receipts (47.0%) have all 7 single-value fields right;
+  102 have one field wrong, 58 have two wrong, 30 have three or more wrong, and 6 (the invalid answers) are wrong on
+  every field.
 - **Invalid answers (6 of 370)**, from `outputs/test_smol_round2_vision/timing.csv` and `raw/`:
   - 3 write a receipt line as an extra key inside an item: `{"description":"INVOICE NO":"18297/102/T0173", ...`.
   - 1 has a stray `)"` after a value: `"tax_number":"ENDAH PARADE")"`.
   - 1 stops right after the last line item, before closing the list.
   - 1 repeats line items until the 934-token limit: 26 items, only 10 of them different.
-- **Empty fields.**
-  - The model filled a field that the label leaves empty 6 times (round 1: 17): tax_number 3, tax_amount 3.
-  - It left a field empty that the label has 9 times (round 1: 12). 4 of these are service charges: 17 test
-    receipts have one.
-- **What the score covers.** Receipts from the same collection as the training receipts: SROIE, Malaysian shop
-  receipts, mostly scanned. Other receipt types are not covered.
+- **Empty fields.** The model filled a field that the label leaves empty 6 times (tax_number 3, tax_amount 3), and
+  left a field empty that the label has 9 times (4 of them service charges).
 
 All round-2 numbers come from `results/test_smol_round2_vision/` (`summary.csv`, `per_field.csv`, `bootstrap.csv`,
 `compare_with_round1.csv`) and `outputs/test_smol_round2_vision/timing.csv`.
@@ -119,76 +150,86 @@ and `outputs/test_smol_full_2560/timing.csv`.
 Both projects use the same train and test receipts, the same dev100 list, the same 498 fine-tuning receipts and the
 same scorer (`src/evaluate.py` is a byte-identical copy of the earlier project's scorer). Both ran on the same Mac.
 
-| | Qwen3-VL-4B | SmolVLM-256M, round 1 | **SmolVLM-256M, round 2 (final)** |
-|---|---|---|---|
-| Model size | 4 billion weights (8-bit, 4.8 GB) | 256 million weights (bf16, 0.5 GB) | the same |
-| dev100 overall, no fine-tuning | 91.86% | 0.29% | 0.29% |
-| dev100 overall, fine-tuned | 97.29% | 82.43% | 87.86% |
-| dev100 line-item F1, fine-tuned | 84.98% | 46.15% | 61.73% |
-| **Test overall accuracy** | **96.22%** (95.29–97.07%) | 79.23% (76.99–81.43%) | **86.25%** (84.40–88.07%) |
-| Test exact accuracy | 92.47% | 76.99% | 83.51% |
-| Test 95%-similar accuracy | 97.45% | 83.82% | 89.73% |
-| Test line-item F1 | 83.42% | 38.62% | 55.34% |
-| Test receipts with all 8 fields right | 44.32% | 11.35% | 19.46% |
-| Test valid JSON | 99.73% (369 of 370) | 97.57% (361 of 370) | 98.38% (364 of 370) |
-| Test address, overall / exact | 87.84% / 64.32% | 47.84% / 34.32% | 62.16% / 45.68% |
-| Speed per receipt (Apple GPU) | about 21 s | 1.71 s | 1.98 s (1.69 s on dev100) |
-| Peak memory | 6.4 GB | 2.59 GB | 2.58 GB |
+| | Qwen3-VL-4B | SmolVLM-256M, round 1 | SmolVLM-256M, round 2 | **SmolVLM-500M, round 3 (final)** |
+|---|---|---|---|---|
+| Model size | 4 billion weights (8-bit, 4.8 GB) | 256 million weights (bf16, 0.5 GB) | the same | 507 million weights (bf16, 1.0 GB) |
+| dev100 overall, no fine-tuning | 91.86% | 0.29% | 0.29% | not run |
+| dev100 overall, fine-tuned | 97.29% | 82.43% | 87.86% | 90.29% |
+| dev100 line-item F1, fine-tuned | 84.98% | 46.15% | 61.73% | 61.93% |
+| **Test overall accuracy** | **96.22%** (95.29–97.07%) | 79.23% (76.99–81.43%) | 86.25% (84.40–88.07%) | **89.31%** (87.72–90.81%) |
+| Test exact accuracy | 92.47% | 76.99% | 83.51% | 85.98% |
+| Test 95%-similar accuracy | 97.45% | 83.82% | 89.73% | 92.66% |
+| Test line-item F1 | 83.42% | 38.62% | 55.34% | 60.54% |
+| Test receipts with all 8 fields right | 44.32% | 11.35% | 19.46% | 22.43% |
+| Test valid JSON | 99.73% (369 of 370) | 97.57% (361 of 370) | 98.38% (364 of 370) | 99.46% (368 of 370) |
+| Test address, overall / exact | 87.84% / 64.32% | 47.84% / 34.32% | 62.16% / 45.68% | 69.46% / 48.65% |
+| Speed per receipt (Apple GPU) | about 21 s | 1.71 s | 1.98 s (1.69 s on dev100) | 2.67 s (2.72 s on dev100) |
+| Peak memory | 6.4 GB | 2.59 GB | 2.58 GB | 2.61 GB |
 
 Per field on the test split, overall rule (exact in brackets where it differs):
 
-| Field | Qwen3-VL-4B | SmolVLM round 1 | SmolVLM round 2 (final) | Gap, round 2 vs Qwen |
-|---|---|---|---|---|
-| company | 95.14% (92.43%) | 75.68% (73.78%) | 82.43% (79.73%) | −12.7 |
-| date | 98.92% | 90.00% | 94.59% | −4.3 |
-| address | 87.84% (64.32%) | 47.84% (34.32%) | 62.16% (45.68%) | −25.7 |
-| tax_number | 94.59% | 77.57% (77.30%) | 85.14% | −9.5 |
-| total | 98.65% | 80.27% | 90.54% | −8.1 |
-| tax_amount | 98.92% | 88.11% | 91.89% | −7.0 |
-| service_charge | 99.46% | 95.14% | 97.03% | −2.4 |
-| Receipts with all 7 single-value fields right | 78.1% (289 of 370) | 31.6% (117 of 370) | 47.0% (174 of 370) | −31.1 |
+| Field | Qwen3-VL-4B | SmolVLM round 1 | SmolVLM round 2 | SmolVLM round 3 (final) | Gap, round 3 vs Qwen |
+|---|---|---|---|---|---|
+| company | 95.14% (92.43%) | 75.68% (73.78%) | 82.43% (79.73%) | 85.41% (82.97%) | −9.7 |
+| date | 98.92% | 90.00% | 94.59% | 94.05% | −4.9 |
+| address | 87.84% (64.32%) | 47.84% (34.32%) | 62.16% (45.68%) | 69.46% (48.65%) | −18.4 |
+| tax_number | 94.59% | 77.57% (77.30%) | 85.14% | 89.46% | −5.1 |
+| total | 98.65% | 80.27% | 90.54% | 91.35% | −7.3 |
+| tax_amount | 98.92% | 88.11% | 91.89% | 96.76% | −2.2 |
+| service_charge | 99.46% | 95.14% | 97.03% | 98.65% | −0.8 |
+| Receipts with all 7 single-value fields right | 78.1% (289 of 370) | 31.6% (117 of 370) | 47.0% (174 of 370) | 54.3% (201 of 370) | −23.8 |
 
 Notes on the comparison:
 - Qwen ran with MLX (8-bit weights); SmolVLM ran with PyTorch (bf16 weights). Memory is measured differently in the two
   runtimes: SmolVLM's number is the GPU driver's allocated memory, sampled during each receipt.
 - Qwen's numbers come from the earlier project's README and results, not from a rerun here.
+- The 500M was not run on dev100 without fine-tuning. The 256M scored 0.29% that way (it cannot keep to the format),
+  and the round-3 plan went straight to fine-tuning.
 
 ## Verdict
 
-**SmolVLM-256M is still not good enough for this task.** The final model (round 2, vision encoder trained too)
-reaches 86.25% overall on the test split.
-- That is 10 points below Qwen3-VL-4B (96.22%).
-- The top of its 95% range (88.07%) is still below the 90% target.
-- Line items are the weakest part (F1 55.34% vs 83.42%).
-- Only 19.46% of receipts are fully right, against 44.32% for Qwen.
+**SmolVLM-500M comes close but does not reach the target.** The final model (round 3) reaches 89.31% overall on the
+test split.
+- That is 6.9 points below Qwen3-VL-4B (96.22%).
+- Its 95% range (87.72–90.81%) includes 90%, so the target is within the uncertainty of a 370-receipt test. The
+  measured score is 0.7 points short of it.
+- Line items are the weakest part (F1 60.54% vs 83.42%).
+- Only 22.43% of receipts are fully right, against 44.32% for Qwen.
 
-Round 2 was a real step up from round 1 (+7.03 points on the same receipts, 95% range +4.83 to +9.23), but not
-enough.
+Each round was a real step up on the same receipts: +7.03 points from round 1 to round 2, +3.05 from round 2 to
+round 3 (95% range +1.27 to +4.86).
 
 What it does well:
-- It is about 11 times faster (1.98 s vs about 21 s per receipt, and 1.69 s on dev100). It needs less than half the
-  memory (2.58 GB vs 6.4 GB).
-- After fine-tuning it almost always returns valid JSON in the right format (98.38%).
-- Date, total, tax amount and service charge are right 90–97% of the time.
+- It is about 8 times faster than Qwen (2.67 s vs about 21 s per receipt). It needs less than half the memory
+  (2.61 GB vs 6.4 GB).
+- After fine-tuning it almost always returns valid JSON in the right format (99.46%).
+- Date, total, tax amount and service charge are right 91–99% of the time; tax number 89%.
 
 Why it falls short:
 - Most errors are reading errors: one wrong letter or digit, lines skipped in long addresses, the wrong line taken as
-  the company (see [Error analysis](#error-analysis)). Address is still the weakest field: 62.16%, against 87.84% for
+  the company (see [Error analysis](#error-analysis)). Address is still the weakest field: 69.46%, against 87.84% for
   Qwen.
-- Better training settings closed part of the gap on dev100:
+- Better training settings and a bigger model closed most of the gap on dev100:
   - LoRA: 68%.
   - Full fine-tune: 77%.
   - Higher resolution and a longer schedule: 82%.
   - Training the vision encoder too: 88%.
+  - The 500M model: 90%.
 - The two biggest line-item gains both came from the image side: more pixels (F1 23% → 40%) and training the vision
-  encoder (F1 46% → 62%). This points to reading the image, not following the format, as the main limit.
-- Resolutions above 2560 were not tried. At 2560, the memory test for training the vision encoder already peaked at
-  10.59 of the 11.84 GiB allowed. A bigger machine might allow higher resolutions, but that was not tested.
+  encoder (F1 46% → 62%). The bigger language model of the 500M did not move line-item F1 on dev100 (62%): it finds
+  more of the items but gets more of their numbers wrong. This points to reading the image, not following the format,
+  as the main limit.
+- Resolutions above 2560 were not tried. At 2560, training the 500M already needed the vision encoder run in chunks
+  to fit in memory (see [Known limitations](#known-limitations)). A bigger machine might allow higher resolutions,
+  but that was not tested.
 
 Recommendation:
-- **Use Qwen3-VL-4B when the answers must be right.** It is slower, but it is the only one of the two that reaches
-  the target.
-- SmolVLM-256M only makes sense where speed or memory is the hard limit, and a person checks every answer.
+- **Use Qwen3-VL-4B when the answers must be right.** It is slower, but it is the only one of the models that
+  clearly reaches the target.
+- SmolVLM-500M makes sense where speed, memory or running on a small device is the hard limit, and a person checks
+  the answers. It gets 9 of 10 single-value fields right and is 8 times faster.
+- SmolVLM-256M (rounds 1 and 2) is no longer the better choice: the 500M costs 0.7 s more per receipt and is 3 points
+  better.
 
 ## Where everything is
 
@@ -196,11 +237,12 @@ Recommendation:
 .
 ├── README.md
 ├── FINAL_CONFIG.md                  round 1: the frozen settings, written before the first test run
-├── FINAL_CONFIG_ROUND2.md           round 2 (final model): the frozen settings, written before the second test run
+├── FINAL_CONFIG_ROUND2.md           round 2: the frozen settings, written before the second test run
+├── FINAL_CONFIG_ROUND3.md           round 3 (final model): the frozen settings, written before the third test run
 ├── requirements.txt                 exact Python packages used (Apple Silicon Mac)
 ├── train/receipt_images/            600 input images (receiptN.jpg)
 ├── train/receipt_labeled_text/      600 labels (receiptN.json)
-├── test/receipt_images/             370 input images, run at the end of each round (twice in all)
+├── test/receipt_images/             370 input images, run at the end of each round (three times in all)
 ├── test/receipt_labeled_text/       370 labels, opened only after the test run
 ├── reference/                       files from the earlier project: scorer, dev100 list, prompts
 ├── splits/
@@ -220,11 +262,12 @@ Recommendation:
 │   ├── bootstrap.py                 95% ranges by resampling receipts
 │   ├── compare_runs.py              paired difference between two runs on the same receipts
 │   ├── make_finetune_data.py        builds finetune/train.jsonl and val.jsonl
-│   └── finetune.py                  LoRA or full fine-tuning on this Mac
+│   └── finetune.py                  LoRA or full fine-tuning on this Mac (256M or 500M)
 ├── finetune/                        train.jsonl (498), val.jsonl (99); not in git, rebuilt by make_finetune_data.py
 ├── models/
 │   ├── SmolVLM-256M-Instruct/       official weights, 0.5 GB (not in git, see Setup)
-│   ├── SmolVLM-256M-Instruct.sha256 checksums of the downloaded files
+│   ├── SmolVLM-500M-Instruct/       official weights, 1.0 GB (not in git, see Setup)
+│   ├── SmolVLM-*-Instruct.sha256    checksums of the downloaded files
 │   └── ft/<name>/                   train_config.json and train_log.csv (in git); epochN/ weights (not in git)
 ├── outputs/<run>/receiptN.json      model output, same name as the input image
 ├── outputs/<run>/raw/receiptN.txt   raw model text for every image
@@ -232,7 +275,9 @@ Recommendation:
 ├── outputs/<run>/run_config.json    every setting of the run
 ├── results/<run>/                   summary.csv, per_field.csv, per_receipt.csv, errors.csv, line_items.csv
 ├── results/experiments.csv          one row per dev100 run
-└── notes/                           Phase 0 checks, runtime decision, suspected label errors, round-2 plan
+└── notes/                           Phase 0 checks, runtime decision, suspected label errors, the round-2 and
+    │                                round-3 plans, the round-3 first attempt's log (out of memory)
+    └── round3_scripts/              the scripts that ran round 3 overnight, and their log
 ```
 
 ## Setup
@@ -242,16 +287,22 @@ Python 3.13 on an Apple Silicon Mac.
 ```bash
 python3.13 -m venv .venv
 .venv/bin/pip install -r requirements.txt
-# Official weights, pinned to the revision used here
+# Official weights, pinned to the revisions used here
+.venv/bin/hf download HuggingFaceTB/SmolVLM-500M-Instruct --revision 753c1752602b5e739af7a7fa6947a635051897a3 \
+    --local-dir models/SmolVLM-500M-Instruct --exclude "onnx/*"
+(cd models/SmolVLM-500M-Instruct && shasum -a 256 -c ../SmolVLM-500M-Instruct.sha256)
+# model.safetensors must be d05b567eeaf534e83d375551f068ed57b5f52d37c657197f644af5ef9db091a2
 .venv/bin/hf download HuggingFaceTB/SmolVLM-256M-Instruct --revision 7e3e67edbbed1bf9888184d9df282b700a323964 \
     --local-dir models/SmolVLM-256M-Instruct
 (cd models/SmolVLM-256M-Instruct && shasum -a 256 -c ../SmolVLM-256M-Instruct.sha256)
 # model.safetensors must be 74dea5904032e5ae99a2e0eef5179e6ac0f1dedc3ab0c7c2a5d4d387c843203e
 ```
 
-The fine-tuned models are not in git (1.0 GB each):
-- `models/ft/full_vision_2560_5ep/epoch5/`: the final model (round 2). Rebuilding it takes about 5 h 40 min.
-- `models/ft/full_v1_2560_5ep/epoch3/`: the round-1 model. Rebuilding it takes about 80 minutes.
+The fine-tuned models are not in git (saved in fp32):
+- `models/ft/full500_vision_2560_5ep_lr3e-4/epoch5/`: the final model (round 3), 2.0 GB. Rebuilding it takes about
+  5 hours.
+- `models/ft/full_vision_2560_5ep/epoch5/`: the round-2 model, 1.0 GB. Rebuilding it takes about 5 h 40 min.
+- `models/ft/full_v1_2560_5ep/epoch3/`: the round-1 model, 1.0 GB. Rebuilding it takes about 80 minutes.
 
 Keep these folders, or rebuild them with the training commands below. Retraining on the same Mac and versions should
 give a very similar model, but GPU arithmetic is not guaranteed to be bit-identical.
@@ -260,12 +311,13 @@ give a very similar model, but GPU arithmetic is not guaranteed to be bit-identi
 
 ```bash
 caffeinate -i -s .venv/bin/python src/run_model.py --images-dir ~/Desktop/new_receipts --run new_receipts \
-    --model models/ft/full_vision_2560_5ep/epoch5 --longest-edge 2560
+    --model models/ft/full500_vision_2560_5ep_lr3e-4/epoch5 --base-model models/SmolVLM-500M-Instruct --longest-edge 2560
 ```
 
 The answers are written to `outputs/new_receipts/receiptN.json` (one per image, same name). Use the same
-`--longest-edge 2560` the model was trained with. The script never reads labels. Add `--device cpu` to run without
-the GPU (much slower, see [Speed](#speed)).
+`--longest-edge 2560` the model was trained with, and `--base-model` for the 500M's own tokenizer and image
+processor (the 256M models of rounds 1 and 2 run without it). The script never reads labels. Add `--device cpu` to
+run without the GPU (much slower, see [Speed](#speed)).
 
 `caffeinate -i -s` keeps the Mac awake. A closed lid still sleeps the Mac, so keep it open for long runs.
 
@@ -284,16 +336,24 @@ the GPU (much slower, see [Speed](#speed)).
 PYTORCH_MPS_HIGH_WATERMARK_RATIO=1.0 caffeinate -i -s .venv/bin/python src/finetune.py \
     --out models/ft/full_v1_2560_5ep --method full --lr 2e-5 --epochs 5 --longest-edge 2560
 
-# Final model (round 2): the same, but the vision encoder is trained too
+# Round 2 model: the same, but the vision encoder is trained too
 PYTORCH_MPS_HIGH_WATERMARK_RATIO=1.0 caffeinate -i -s .venv/bin/python src/finetune.py \
     --out models/ft/full_vision_2560_5ep --method full --train-vision --grad-checkpoint \
     --lr 2e-5 --epochs 5 --longest-edge 2560
 
-# dev100 run and score of one epoch
+# Final model (round 3): the 500M, the same recipe, Adafactor, the vision encoder run 8 tiles at a time.
+# The plan's learning-rate rule tried lr 1e-3 first (stopped after epoch 1: validation loss 0.1472 > 0.1323),
+# then lr 3e-4, which was continued to 5 epochs:
+PYTORCH_MPS_HIGH_WATERMARK_RATIO=1.0 caffeinate -i -s .venv/bin/python src/finetune.py \
+    --out models/ft/full500_vision_2560_5ep_lr3e-4 --base-model models/SmolVLM-500M-Instruct --method full \
+    --train-vision --grad-checkpoint --vision-chunk 8 --optimizer adafactor --lr 3e-4 --epochs 5 --longest-edge 2560
+
+# dev100 run and score of one epoch (round 3; the 256M rounds use the same commands without --base-model)
 caffeinate -i -s .venv/bin/python src/run_model.py --split train --names-file splits/dev100.txt \
-    --run dev100_ft_full_vision_2560_5ep_ep5 --model models/ft/full_vision_2560_5ep/epoch5 --longest-edge 2560
-.venv/bin/python src/evaluate.py --split train --names-file splits/dev100.txt --run dev100_ft_full_vision_2560_5ep_ep5
-.venv/bin/python src/log_experiment.py --run dev100_ft_full_vision_2560_5ep_ep5 --change "..."
+    --run dev100_ft_full500_vision_2560_5ep_lr3e-4_ep5 --model models/ft/full500_vision_2560_5ep_lr3e-4/epoch5 \
+    --base-model models/SmolVLM-500M-Instruct --longest-edge 2560
+.venv/bin/python src/evaluate.py --split train --names-file splits/dev100.txt --run dev100_ft_full500_vision_2560_5ep_lr3e-4_ep5
+.venv/bin/python src/log_experiment.py --run dev100_ft_full500_vision_2560_5ep_lr3e-4_ep5 --change "..."
 
 # Round 1 test run (Phase 4)
 caffeinate -i -s .venv/bin/python src/run_model.py --split test --run test_smol_full_2560 \
@@ -311,17 +371,33 @@ caffeinate -i -s .venv/bin/python src/run_model.py --split test --run test_smol_
 .venv/bin/python src/bootstrap.py --run test_smol_round2_vision
 .venv/bin/python src/compare_runs.py --a test_smol_full_2560 --b test_smol_round2_vision \
     --out results/test_smol_round2_vision/compare_with_round1.csv
+
+# Round 3 test run (the third test run, see Result); run by notes/round3_scripts/round3_select_and_test.py
+caffeinate -i -s .venv/bin/python src/run_model.py --split test --run test_smol_round3_500m \
+    --model models/ft/full500_vision_2560_5ep_lr3e-4/epoch5 --base-model models/SmolVLM-500M-Instruct --longest-edge 2560
+.venv/bin/python src/evaluate.py --split test --run test_smol_round3_500m
+.venv/bin/python src/bootstrap.py --run test_smol_round3_500m
+.venv/bin/python src/compare_runs.py --a test_smol_round2_vision --b test_smol_round3_500m \
+    --out results/test_smol_round3_500m/compare_with_round2.csv
+.venv/bin/python src/compare_runs.py --a test_smol_full_2560 --b test_smol_round3_500m \
+    --out results/test_smol_round3_500m/compare_with_round1.csv
 ```
 
 `run_model.py` and `finetune.py` can be stopped and restarted: `run_model.py` skips images it has already done, and
 `finetune.py --resume` continues from the last safety copy (every 25 optimizer steps).
+
+Round 3 ran overnight without anyone watching, by `notes/round3_scripts/overnight_round3.sh`: it applied the
+learning-rate rule, kept the training alive, scored epochs 3–5 on dev100 (`score_round3.sh`), applied the selection
+rule, wrote and committed `FINAL_CONFIG_ROUND3.md`, and ran, scored and committed the test
+(`round3_select_and_test.py`). Its log is `notes/round3_scripts/overnight_round3.log`.
 
 ## How it works
 
 **Input.** The image is loaded at its original size, with EXIF rotation applied. The image processor (PIL backend,
 LANCZOS) resizes it so that the longest edge is 2560 pixels and cuts it into 512×512 tiles plus one small global
 view. Each tile becomes 64 image tokens. A typical receipt has 16 tiles (counting the global view), so about 1,024
-image tokens.
+image tokens. The 256M and the 500M have the same vision encoder and the same tokenizer; the 500M's language model
+is 2.7 times bigger (362 million weights against 135 million).
 
 **Prompt.** One sentence (`src/prompt_short.txt`):
 "Extract the information from this receipt as one JSON object with the keys company, date, address, tax_number,
@@ -342,17 +418,23 @@ is changed by them):
 **Fine-tuning.**
 - Data: 498 train receipts, one example each. The target is the label JSON in compact form.
 - Loss: on the answer tokens only, not on the image or prompt.
-- What is trained: all 256 million weights, including the vision encoder (the final model, round 2).
+- What is trained: all 507 million weights of the 500M, including the vision encoder (the final model, round 3).
   - Gradient checkpointing is on, so that it fits in memory. It recomputes some values instead of storing them:
     slower, same result.
-  - The round-1 model trained only the language model and the connector (170 million), with the vision encoder
-    frozen. Everything else below is the same for both.
-- Optimizer: AdamW, learning rate 2e-5, no weight decay. 10 warmup steps, then a cosine decay over a 5-epoch
-  schedule. 4 receipts per optimizer step, gradient clipping 1.0, seed 0.
+  - The vision encoder runs on 8 tiles at a time (`--vision-chunk 8`). The tiles are independent in the encoder, so
+    the result is the same up to floating-point rounding (checked: bit-identical in fp32), and the peak memory of
+    the heaviest steps falls from 11.3–11.6 to 7.2–9.0 GiB (measured on the steps that had failed).
+  - Round 2 trained all 256 million weights of the 256M the same way (without chunking). The round-1 model trained
+    only the language model and the connector (170 million), with the vision encoder frozen.
+- Optimizer: Adafactor, learning rate 3e-4, no weight decay (round 3). Adafactor was used because AdamW's two
+  fp32 states for 507 million weights (4 GB) do not fit next to the model, gradients and activations. Its learning
+  rate is a relative step, so it is not comparable with rounds 1 and 2 (AdamW, 2e-5). 10 warmup steps, then a
+  cosine decay over a 5-epoch schedule. 4 receipts per optimizer step, gradient clipping 1.0, seed 0.
 - Precision: fp32 weights with bf16 autocast.
 - Images: longest edge 2560, the same as at inference.
-- Chosen checkpoint: epoch 5 of 5, by dev100 overall accuracy (epochs 3, 4 and 5 were scored). It also had the
-  lowest validation loss (0.0909). In round 1 it was epoch 3 (validation loss 0.1120).
+- Chosen checkpoint: epoch 5 of 5, by dev100 overall accuracy (epochs 3, 4 and 5 were scored). Its validation loss
+  (0.0840) is not the lowest: epoch 3 had 0.0763, but scored 1.4 points lower on dev100. In round 2 epoch 5 also won
+  (validation loss 0.0909, the lowest); in round 1 it was epoch 3 (0.1120).
 
 ## Scoring rules
 
@@ -415,7 +497,10 @@ are in `outputs/<run>/run_config.json`, and each training's settings in `models/
 | dev100_ft_full_v1_2560_5ep_ep5 | same, epoch 5 | 80.57% | 78.71% | 48.00% | 96% | 1.79 |
 | dev100_ft_full_vision_2560_5ep_ep3 | round 2: the same, but the vision encoder is trained too, epoch 3 of 5 | 86.43% | 83.71% | 48.84% | 100% | not valid* |
 | dev100_ft_full_vision_2560_5ep_ep4 | same, epoch 4 | 85.29% | 82.71% | 63.06% | 96% | 1.65 |
-| **dev100_ft_full_vision_2560_5ep_ep5** | **same, epoch 5 (final model)** | **87.86%** | **84.43%** | **61.73%** | **99%** | **1.69** |
+| **dev100_ft_full_vision_2560_5ep_ep5** | **same, epoch 5 (round-2 final)** | **87.86%** | **84.43%** | **61.73%** | **99%** | **1.69** |
+| dev100_ft_full500_vision_2560_5ep_lr3e-4_ep3 | round 3: SmolVLM-500M, the same recipe, Adafactor lr 3e-4, vision chunk 8, epoch 3 of 5 | 88.86% | 86.29% | 60.41% | 100% | 2.67 |
+| dev100_ft_full500_vision_2560_5ep_lr3e-4_ep4 | same, epoch 4 | 89.86% | 86.29% | 62.63% | 100% | 2.71 |
+| **dev100_ft_full500_vision_2560_5ep_lr3e-4_ep5** | **same, epoch 5 (final model)** | **90.29%** | **87.00%** | **61.93%** | **100%** | **2.72** |
 
 \* The Mac slept many times during this run (on battery, overnight), so its time per receipt (227.20 s in
 `experiments.csv`) is mostly sleep. The answers are not affected: decoding is greedy, and the run continued where it
@@ -431,6 +516,9 @@ Commands for the training runs (all with `caffeinate -i -s .venv/bin/python src/
 | models/ft/full_v1_2560_5ep | `--out models/ft/full_v1_2560_5ep --method full --lr 2e-5 --epochs 5 --longest-edge 2560` (cap 1.0) | 80 min |
 | models/ft/full_vision_v1 | `--out models/ft/full_vision_v1 --method full --train-vision --grad-checkpoint --lr 2e-5 --save-every 50` (cap 0.8) | failed, see below |
 | models/ft/full_vision_2560_5ep | `--out models/ft/full_vision_2560_5ep --method full --train-vision --grad-checkpoint --lr 2e-5 --epochs 5 --longest-edge 2560` (cap 1.0) | 5 h 40 min |
+| models/ft/full500_vision_2560_5ep, first attempt | `--out models/ft/full500_vision_2560_5ep --base-model models/SmolVLM-500M-Instruct --method full --train-vision --grad-checkpoint --optimizer adafactor --lr 1e-3 --epochs 5 --longest-edge 2560` (cap 1.0) | out of memory at step 39 of 625; its 38 steps are in `notes/round3_attempt1_oom_train_log.csv` |
+| models/ft/full500_vision_2560_5ep | the same with `--vision-chunk 8` (cap 1.0) | stopped after epoch 1 (66 min) by the learning-rate rule: validation loss 0.1472 |
+| models/ft/full500_vision_2560_5ep_lr3e-4 | the same with `--vision-chunk 8 --lr 3e-4` (cap 1.0; the final model) | 5 h 04 min |
 
 "Cap" is `PYTORCH_MPS_HIGH_WATERMARK_RATIO`, the share of the recommended GPU memory that PyTorch may use (default in
 `finetune.py`: 0.8). Training times are from the last row of each `train_log.csv`.
@@ -456,12 +544,27 @@ What each step taught:
   - A likely reason, not tested on its own: until round 2 the vision encoder kept its original weights. Trained, it
     can adapt to this small, dense receipt print. This fits the earlier finding that reading the image is the main
     limit.
+- **The 500M model adds 2.4 points on dev100** (round 3: 87.86% → 90.29%; test: +3.05 points, paired).
+  - On the same 100 receipts the round-3 model is better on 26 receipts and worse on 16. The difference is
+    +2.43 points (95% range −0.14 to +5.14, `results/dev100_ft_full500_vision_2560_5ep_lr3e-4_ep5/compare_with_round2_dev100.csv`),
+    so on dev100 alone it is not certain; the paired test difference (+1.27 to +4.86) is.
+  - The vision encoder is the same as the 256M's, so the gain comes from the bigger language model (together with
+    Adafactor and its learning rate, which could not be separated from it).
+  - Line-item F1 on dev100 did not move (61.73% → 61.93%): the 500M misses far fewer items (27 → 7 of 293) but gets
+    more numbers wrong (see [Error analysis](#error-analysis)).
+  - The validation loss was lower than round 2's at every epoch (0.0961 after epoch 1, against 0.1323), and lowest
+    at epoch 3 (0.0763); epochs 4 and 5 rose a little (0.0790, 0.0840) while dev100 kept improving, so the rule
+    picked epoch 5.
+  - The learning-rate rule fixed in the plan mattered: lr 1e-3 was too high (validation loss 0.1472 after epoch 1,
+    above the 0.1323 bar), lr 3e-4 was continued.
+  - Training took 5 h 04 min, less than round 2 (5 h 40 min) despite the bigger model. The reason was not
+    measured; during round 3 the Mac was on the charger and otherwise idle the whole time.
 
 ## Error analysis
 
 All examples are dev100 receipts scored with the round-1 model (`results/dev100_ft_full_v1_2560_5ep_ep3/errors.csv`
-and `outputs/dev100_ft_full_v1_2560_5ep_ep3/`). No test errors were looked at. How the final (round-2) model does
-on the same examples is shown after example 8.
+and `outputs/dev100_ft_full_v1_2560_5ep_ep3/`). No test errors were looked at. How the round-2 and the final
+(round-3) models do on the same examples is shown after example 8.
 
 **1. A few letters misread.**
 receipt2: company "INDAH GIFT & HOME DECO" → "INDIA GIFT & HOME DECO"; address "JALAN DEDAP 13" → "JALAN DEHAR 12".
@@ -502,47 +605,66 @@ of the next row (KAYA-PANDN, 3 × 2.40 = 7.20). Earlier in the same receipt, "O.
 receipt85: the 4 items are right (one description has a single wrong letter, "HSB" for "HSS"), but the model adds a
 fifth item "LSG TWIST DRILL 10/400" with the previous item's price.
 
-**The final (round-2) model on the same examples** (`results/dev100_ft_full_vision_2560_5ep_ep5/per_receipt.csv`).
-12 of the 16 errors above are gone:
+**The later models on the same examples** (`results/dev100_ft_full_vision_2560_5ep_ep5/` and
+`results/dev100_ft_full500_vision_2560_5ep_lr3e-4_ep5/`, `errors.csv`). Of the 16 errors above, round 2 fixed 12 and
+the final model fixes 10:
 
-| Example | Round 2 |
-|---|---|
-| 1. receipt2 company and address, receipt107 address | all right |
-| 2. receipt410 and receipt21 address | still wrong. receipt410 now has the whole address, but with "BHD. 946207-D" inserted and "NANCING" for "NANDING". receipt21 skips "IJOK, 45600 BESTARI JAYA", writes "KOALA" for "KUALA" and adds the phone number |
-| 3. receipt551 and receipt583 company | right |
-| 3. receipt38 company | still "BREWERY TAP" |
-| 4. receipt13 and receipt905 tax_number | right |
-| 5. receipt309 and receipt230 total | right |
-| 6. receipt488 and receipt658 (invalid JSON) | valid now; 7 of 7 and 6 of 7 fields right. The only invalid dev100 answer is now receipt539 |
-| 7. receipt341 line items | all right |
-| 8. receipt85 line items | still wrong |
+| Example | Round 2 | Round 3 (final) |
+|---|---|---|
+| 1. receipt2 company and address, receipt107 address | all right | receipt107 right. receipt2 wrong again, one letter each: "INDHA" for "INDAH", "DEDAR" for "DEDAP" |
+| 2. receipt410 and receipt21 address | still wrong. receipt410 now has the whole address, but with "BHD. 946207-D" inserted and "NANCING" for "NANDING". receipt21 skips "IJOK, 45600 BESTARI JAYA", writes "KOALA" for "KUALA" and adds the phone number | still wrong. receipt410 drops "KG." and writes "NANCING". receipt21 writes "JOKA" for "IJOK, 45600" |
+| 3. receipt551 and receipt583 company | right | right |
+| 3. receipt38 company | still "BREWERY TAP" | still "BREWERY TAP" |
+| 4. receipt13 and receipt905 tax_number | right | right |
+| 5. receipt309 and receipt230 total | right | right |
+| 6. receipt488 and receipt658 (invalid JSON) | valid now; 7 of 7 and 6 of 7 fields right. The only invalid dev100 answer is now receipt539 | valid; 7 of 7 fields right on both. No invalid answer in dev100 |
+| 7. receipt341 line items | all right | all right |
+| 8. receipt85 line items | still wrong | still wrong: the 4 items are right, but a fifth, "LG32-42 - 10/400", is added with the previous item's price |
+
+The final model also makes new errors on these receipts that the earlier models did not: a wrong digit in
+receipt38's tax number, a wrong letter in receipt21's company ("MINH") and receipt13's address ("U13/EG"), the date
+of receipt230 ("15-03-13" for "15-03-18"), and receipt309's company mixed with its address ("AEON CO. (M) TAMAN
+MALURI SC"). The same kinds of error as before, on different receipts.
 
 These examples were picked because round 1 got them wrong, so a new model would fix some of them by chance alone.
-The fair measure is the whole of dev100: 34 receipts better, 13 worse (see [All runs](#all-runs)).
-What is left is mostly the same kind of error as before: long addresses and picking the company line.
+The fair measure is the whole of dev100: round 2 is better than round 1 on 34 receipts and worse on 13; round 3 is
+better than round 2 on 26 and worse on 16 (see [All runs](#all-runs)).
+What is left is mostly the same kind of error as before: single misread letters, long addresses and picking the
+company line.
 
 **Line items on dev100, by cause.** The label items are paired with the predicted items using the scorer's own
 pairing; one item can have several causes.
 
-| | Round 1 | Round 2 (final) |
-|---|---|---|
-| Label items | 293 | 293 |
-| Right | 132 (45%) | 175 (60%) |
-| Description less than 95% similar | 83 | 58 |
-| Unit price wrong (in brackets: the label has no unit price, the model gave one) | 48 (22) | 20 (3) |
-| Amount wrong | 40 | 20 |
-| Quantity wrong (in brackets: the label has no quantity, the model gave one) | 38 (10) | 20 (2) |
-| Missing (no predicted item paired) | 26 | 27 |
-| In invalid answers | 4 (2 answers) | 6 (1 answer) |
-| Extra predicted items (no label item paired) | 16 | 14 |
+| | Round 1 | Round 2 | Round 3 (final) |
+|---|---|---|---|
+| Label items | 293 | 293 | 293 |
+| Right | 132 (45%) | 175 (60%) | 183 (62%) |
+| Description less than 95% similar | 83 | 58 | 62 |
+| Unit price wrong (in brackets: the label has no unit price, the model gave one) | 48 (22) | 20 (3) | 32 (10) |
+| Amount wrong | 40 | 20 | 32 |
+| Quantity wrong (in brackets: the label has no quantity, the model gave one) | 38 (10) | 20 (2) | 19 (4) |
+| Missing (no predicted item paired) | 26 | 27 | 7 |
+| In invalid answers | 4 (2 answers) | 6 (1 answer) | 0 |
+| Extra predicted items (no label item paired) | 16 | 14 | 12 |
 
 The description has to be at least 95% similar, so one wrong letter in a short name makes the whole item wrong.
-In round 1, wrong numbers were mostly the row-shift of example 7. Round 2 halves the wrong numbers and has 30% fewer
-wrong descriptions.
+In round 1, wrong numbers were mostly the row-shift of example 7. Round 2 halved the wrong numbers and had 30% fewer
+wrong descriptions. The final model finds almost every item (7 missing instead of 27) and has no invalid answer,
+but it gets more unit prices and amounts wrong, 10 of them by giving a unit price where the label has none.
 
 ## Speed
 
-**Final model (round 2), Apple GPU.**
+**Final model (round 3, SmolVLM-500M), Apple GPU.**
+- **Test run:** 2.67 s per receipt (median 2.54 s, max 6.25 s), peak memory 2.61 GB
+  (`outputs/test_smol_round3_500m/timing.csv`). 2.72 s per receipt on dev100. No receipt was slowed by sleep: the
+  Mac was on the charger with the lid open, and the slowest receipt took 6.25 s.
+- **Why it is slower than the 256M:** the language model is 2.7 times bigger. The answers are not longer (220
+  output tokens on average, against 216 in round 2). Per output token the run took 12.13 ms, against 9.16 ms in the
+  round-2 test run and 7.67–7.99 ms in the other 256M runs.
+- Still about 8 times faster than Qwen3-VL-4B (about 21 s per receipt).
+- The CPU check was not repeated for rounds 2 and 3.
+
+**Round 2 (SmolVLM-256M), Apple GPU.**
 - **Test run:** 1.98 s per receipt (median 1.92 s, max 5.65 s), peak memory 2.58 GB
   (`outputs/test_smol_round2_vision/timing.csv`). No receipt was slowed by sleep: the slowest took 5.65 s.
 - **Why it is slower than round 1's 1.71 s:** not the model.
@@ -551,7 +673,6 @@ wrong descriptions.
   - The same model took 1.69 s per receipt on dev100 a few minutes before.
   - Per output token this run took 9.16 ms, against 7.67–7.99 ms in the other runs, so the Mac itself was slower
     during it. It was charging from 15% after a night on battery.
-- The CPU check was not repeated for round 2: the work per token is the same as for the round-1 model.
 
 **Round 1, Apple GPU and CPU.** Same model, settings and bf16 weights on both:
 
@@ -576,11 +697,13 @@ Files: `outputs/test_smol_full_2560/timing.csv` (GPU) and `outputs/test_smol_ful
 
 ## Known limitations
 
-- **The 90% target is not reached.** See [Verdict](#verdict).
-- **dev100 was used for many choices**: 17 runs.
+- **The 90% target is not reached on the test split** (89.31%; 90.29% on dev100, where the model was chosen). See
+  [Verdict](#verdict).
+- **dev100 was used for many choices**: 20 runs.
   - 2 prompts without fine-tuning.
-  - 15 fine-tuned checkpoints from 5 training runs: 12 in round 1 and 3 in round 2.
-  - Picking the best of them on the same 100 receipts makes the dev100 score a little optimistic.
+  - 18 fine-tuned checkpoints from 6 training runs: 12 in round 1, 3 in round 2 and 3 in round 3.
+  - Picking the best of them on the same 100 receipts makes the dev100 score a little optimistic. In each round the
+    test score was below dev100 (by 3.2, 1.6 and 1.0 points).
   - `FINAL_CONFIG.md` says "15 fine-tuned checkpoints or settings" for round 1. That was a miscount: round 1 had 12,
     as listed in [All runs](#all-runs). The file is left as it was frozen.
 - **Resolutions above 2560 were not tried.** At 2560, training already came close to the GPU memory limit (see
@@ -597,9 +720,18 @@ Files: `outputs/test_smol_full_2560/timing.csv` (GPU) and `outputs/test_smol_ful
   - The 2560 run first ran out of memory at step 47 under cap 0.9. It was resumed from its safety copy at step 25
     with cap 1.0 (`mps_memory_history` in its `train_config.json`). Before that, the loss was changed to compute
     scores only at the answer positions, which gives the same value and uses about 1 GB less.
+  - The 500M (round 3) does not fit with AdamW at all: its two fp32 optimizer states take 4 GB. Adafactor was used
+    instead. The first 500M run still ran out of memory at step 39: with 4 receipts per optimizer step, the earlier
+    receipts' gradients stay in memory, and a receipt with 21 image tiles as the 2nd to 4th of a step peaked at
+    11.3–11.6 GiB. The fix was to run the vision encoder on 8 tiles at a time (`--vision-chunk 8`), which gives the
+    same result up to rounding and peaked at 9.0 GiB on the same steps (9.6 GB at most over the whole run,
+    `train_log.csv`). The failed attempt's log is kept
+    (`notes/round3_attempt1_oom_train_log.csv`); the measurements are in `notes/round3_plan.md`.
 - **Files deleted during the project.** On 2026-11-13 the `notes/` folder and 4 output folders were deleted by
   something outside this project's scripts. They were restored from git (`git checkout HEAD -- ...`) and are
   unchanged.
+- **Running on a phone was not tested.** The user plans an on-device app later. The final model's saved weights are
+  2.0 GB in fp32 (1.0 GB in bf16); no export, quantization or phone timing was done in this project.
 - **Assistant access.** The pipeline itself is fully local. The coding assistant that wrote the scripts read train
   labels and model outputs as text while debugging and for the error analysis. It never opened a receipt image.
   This is everything it saw of the test split:
@@ -608,20 +740,25 @@ Files: `outputs/test_smol_full_2560/timing.csv` (GPU) and `outputs/test_smol_ful
     - counts made from the per-receipt scores, such as the empty-field counts
     - the model's own text for the 9 invalid answers
     - the one label value that the schema check printed (receipt348's total)
-  - **Between the two test runs:** one row of the round-1 per-receipt file, printed by mistake (receipt1's company
-    label and the round-1 prediction). Every round-2 setting was already fixed by then.
+  - **Between the first two test runs:** one row of the round-1 per-receipt file, printed by mistake (receipt1's
+    company label and the round-1 prediction). Every round-2 setting was already fixed by then.
   - **Round 2, after its test answers were written:** the same kinds of totals, and the model's own text near the
     error in the 6 invalid answers.
+  - **Round 3, after its test answers were written:** the same kinds of totals (summary, per-field, bootstrap and
+    paired-comparison files, counts from the per-receipt flags, timing), and the model's own text near the error in
+    the 2 invalid answers. Nothing of the test split was seen between the round-2 and round-3 runs beyond what is
+    listed above (the full list is also in `notes/round3_plan.md`).
   - `notes/round2_plan.md` and `FINAL_CONFIG_ROUND2.md` say only the summary scores were seen between the runs.
-    That is incomplete; the list above is the full one. None of it was used for a round-2 choice.
-- **Test reruns: one second run, with a new model.** The test split was run twice: round 1 with `FINAL_CONFIG.md`
-  and round 2 with `FINAL_CONFIG_ROUND2.md`.
-  - Round 2 is not the same settings run again. It is a new model, trained after the round-1 test result was known,
-    because the user asked to keep improving.
+    That is incomplete; the list above is the full one. None of it was used for a round-2 or round-3 choice.
+- **Test reruns: two more runs, each with a new model.** The test split was run three times: round 1 with
+  `FINAL_CONFIG.md`, round 2 with `FINAL_CONFIG_ROUND2.md` and round 3 with `FINAL_CONFIG_ROUND3.md`.
+  - Rounds 2 and 3 are not the same settings run again. Each is a new model, trained after the previous test result
+    was known, because the user asked to keep improving.
   - That is a change after seeing a test result. The brief does not allow that without saying so, so it is said here.
-  - The round-1 result is reported unchanged next to it. Nothing was changed after the round-2 result.
-  - The round-2 model is the final model because the fixed rule picked it on dev100, not because of its test score.
+  - The earlier results are reported unchanged next to the later ones. Nothing was changed after the round-3 result.
+  - The round-3 model is the final model because the fixed rule picked it on dev100 (its dev100 score had to beat
+    round 2's 87.86% for the test to be run at all), not because of its test score.
   - The round-1 CPU speed check has 2 timings spoiled by the Mac sleeping (see [Speed](#speed)). They were left out,
     not rerun.
-- **Timing depends on what else the Mac is doing.** The same kind of model measured between 1.65 and 2.35 s per
-  receipt across dev100 runs, and 1.71 s and 1.98 s in the two test runs.
+- **Timing depends on what else the Mac is doing.** The 256M measured between 1.65 and 2.35 s per receipt across
+  dev100 runs, and 1.71 s and 1.98 s in its two test runs; the 500M measured 2.67–2.72 s.

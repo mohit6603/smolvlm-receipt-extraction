@@ -1,0 +1,5 @@
+metric,a_dev100_ft_full_vision_2560_5ep_ep5,b_dev100_ft_full500_vision_2560_5ep_lr3e-4_ep5,difference_points,low_2.5pct,high_97.5pct,receipts_b_higher,receipts_b_lower,receipts_same
+overall_accuracy_pct,87.86,90.29,+2.43,-0.14,+5.14,26,16,58
+exact_accuracy_pct,84.43,87.00,+2.57,+0.00,+5.29,27,16,57
+resamples,20000,,,,,,,
+seed,0,,,,,,,

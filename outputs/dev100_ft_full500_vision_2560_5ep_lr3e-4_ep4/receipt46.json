@@ -1,0 +1,17 @@
+{
+    "company": "RESTAURANT SIN BU",
+    "date": "09/03/2018",
+    "address": "K3-113,JL IBRAHIM SULTAN 80300 JOHOR BAHRU JOHOR",
+    "tax_number": null,
+    "line_items": [
+        {
+            "description": "0000007259 CASHIER01",
+            "quantity": null,
+            "unit_price": null,
+            "amount": "149.00"
+        }
+    ],
+    "total": "170.00",
+    "tax_amount": null,
+    "service_charge": null
+}
