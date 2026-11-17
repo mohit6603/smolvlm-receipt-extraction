@@ -1,0 +1,17 @@
+{
+    "company": "LIM SENG THO HARDWARE TRADING",
+    "date": "03/02/2018",
+    "address": "No 7, Simpàng Off Batu Village., Jalan ipoh Batu 5, 51200 Kuala Lumpur, MALAYSIA",
+    "tax_number": "002231061T",
+    "line_items": [
+        {
+            "description": "BEG GUNI 10.00 NOS",
+            "quantity": 7,
+            "unit_price": "0.70",
+            "amount": "0.00"
+        }
+    ],
+    "total": "10.00",
+    "tax_amount": "7.00",
+    "service_charge": null
+}

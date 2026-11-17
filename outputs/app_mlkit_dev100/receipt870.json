@@ -1,0 +1,23 @@
+{
+    "company": "99 SPEED MART S/B",
+    "date": "19/08/2016",
+    "address": "LOT P.T. 33198, 8ATU 4, JALAN KAPAR, MUKIM KAPAR, 42100 KLANG, SELAWGOR, 1237-THN INDAH PERDAMA",
+    "tax_number": null,
+    "line_items": [
+        {
+            "description": "8050 GARDENIA MHOLEMEAL",
+            "quantity": 1,
+            "unit_price": "400.00",
+            "amount": "2.99"
+        },
+        {
+            "description": "9180 GARDENIA CREAK ROLL CH",
+            "quantity": 1,
+            "unit_price": "1.70",
+            "amount": "1.70"
+        }
+    ],
+    "total": "4.69",
+    "tax_amount": null,
+    "service_charge": null
+}

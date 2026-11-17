@@ -1,0 +1,17 @@
+{
+    "company": "SKL DAMANSARA ENTERP RISE",
+    "date": null,
+    "address": "69G, JALAN SS21/B0, DAMANSARA UTAMA, 47400 PETALING JAYA, SELANGOR.",
+    "tax_number": "000784498688",
+    "line_items": [
+        {
+            "description": "TelFc 03-7IZ",
+            "quantity": 1,
+            "unit_price": "5198.00",
+            "amount": "5198.00"
+        }
+    ],
+    "total": "28.80",
+    "tax_amount": "1.63",
+    "service_charge": null
+}

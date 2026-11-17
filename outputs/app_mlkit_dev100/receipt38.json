@@ -1,0 +1,29 @@
+{
+    "company": "Dwner by Castle Blue S/B",
+    "date": "30/03/2018",
+    "address": "(1935683-T}",
+    "tax_number": null,
+    "line_items": [
+        {
+            "description": "Tiger 2 Bucket - HH",
+            "quantity": 1,
+            "unit_price": "95.09",
+            "amount": "95.09"
+        },
+        {
+            "description": "Chicken wings",
+            "quantity": 1,
+            "unit_price": "22.09",
+            "amount": "22.09"
+        },
+        {
+            "description": "Tiger Bucket- HH",
+            "quantity": 1,
+            "unit_price": "50.00",
+            "amount": "50.00"
+        }
+    ],
+    "total": "189.75",
+    "tax_amount": "10.74",
+    "service_charge": null
+}

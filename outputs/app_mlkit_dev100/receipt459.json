@@ -1,0 +1,53 @@
+{
+    "company": "Dimiliki Oleh: Dove Holdings Sdn Bhd",
+    "date": "26/05/2018",
+    "address": "Lot S25, AEON Tebrau City Jusco, No 1, Jn Desa Tebrau, Tmn Desa Tebrau, 81100 Johor Bahru, Johor",
+    "tax_number": null,
+    "line_items": [
+        {
+            "description": "SR",
+            "quantity": 2,
+            "unit_price": "6.10",
+            "amount": "12.20"
+        },
+        {
+            "description": "SR",
+            "quantity": 1,
+            "unit_price": "12.90",
+            "amount": "12.90"
+        },
+        {
+            "description": "SR",
+            "quantity": 1,
+            "unit_price": "14.90",
+            "amount": "14.90"
+        },
+        {
+            "description": "SR",
+            "quantity": 2,
+            "unit_price": "34.90",
+            "amount": "69.80"
+        },
+        {
+            "description": "SR",
+            "quantity": 1,
+            "unit_price": "19.90",
+            "amount": "19.90"
+        },
+        {
+            "description": "SR",
+            "quantity": 1,
+            "unit_price": "18.90",
+            "amount": "18.90"
+        },
+        {
+            "description": "SR",
+            "quantity": 1,
+            "unit_price": "6.90",
+            "amount": "6.90"
+        }
+    ],
+    "total": "80.00",
+    "tax_amount": "31.00",
+    "service_charge": null
+}

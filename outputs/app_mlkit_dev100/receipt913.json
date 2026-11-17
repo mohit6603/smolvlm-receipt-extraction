@@ -1,0 +1,35 @@
+{
+    "company": "Gerbang Alaf Restaurants Sdn Bhd",
+    "date": "26/05/2018",
+    "address": "Licensee of McDonald's, Level 6, Bangunan TH, Damansara Uptown3, No.3, Jalan SS21/39,47400 Petaling Jaya, Selangor",
+    "tax_number": "000504664064",
+    "line_items": [
+        {
+            "description": "M SpicyDeluxe",
+            "quantity": 1,
+            "unit_price": "12.95",
+            "amount": "12.95"
+        },
+        {
+            "description": "M Milo",
+            "quantity": 1,
+            "unit_price": "2.00",
+            "amount": "2.00"
+        },
+        {
+            "description": "McChicDeluxe",
+            "quantity": 1,
+            "unit_price": "50.00",
+            "amount": "50.00"
+        },
+        {
+            "description": "CheeseBurger",
+            "quantity": 2,
+            "unit_price": "4.90",
+            "amount": "9.80"
+        }
+    ],
+    "total": "32.25",
+    "tax_amount": "1.83",
+    "service_charge": null
+}

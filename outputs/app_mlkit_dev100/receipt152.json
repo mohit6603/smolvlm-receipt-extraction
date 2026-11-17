@@ -1,0 +1,23 @@
+{
+    "company": "C0. (M) SDN BHD",
+    "date": "08/02/2018",
+    "address": "(UST Beg No. u0l49299200ui, Ao 8, Jalan 7/1 l88, esa Tun Ra Zith, 56000 Kuäla lLuHpur. Ma lassia, KSL CITY",
+    "tax_number": null,
+    "line_items": [
+        {
+            "description": "(CORR. PEN XL",
+            "quantity": 1,
+            "unit_price": "7.63",
+            "amount": "7.63"
+        },
+        {
+            "description": "PB F/ RING F||: /(CLI",
+            "quantity": 1,
+            "unit_price": "0.99",
+            "amount": "0.99"
+        }
+    ],
+    "total": "4.64",
+    "tax_amount": null,
+    "service_charge": null
+}

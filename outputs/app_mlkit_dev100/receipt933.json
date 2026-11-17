@@ -1,0 +1,29 @@
+{
+    "company": "THONG RECIPE",
+    "date": "27/06/2018",
+    "address": "16G BLOCK B „ZENITH CORPORATE PARK, JALAN SS7/26, 47301, PETALING JAYA SELANGOR",
+    "tax_number": "001076076544",
+    "line_items": [
+        {
+            "description": "SET C",
+            "quantity": 1,
+            "unit_price": "49.90",
+            "amount": "49.90"
+        },
+        {
+            "description": "HERBAL TEA / BARLI MADU",
+            "quantity": 3,
+            "unit_price": "2.00",
+            "amount": "6.00"
+        },
+        {
+            "description": "Item Count",
+            "quantity": 1,
+            "unit_price": "4.00",
+            "amount": "4.00"
+        }
+    ],
+    "total": "58.70",
+    "tax_amount": null,
+    "service_charge": null
+}

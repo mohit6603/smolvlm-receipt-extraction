@@ -1,0 +1,23 @@
+{
+    "company": "99 SPEED MART S/B (S19537-X)",
+    "date": "20/11/2017",
+    "address": "LOT P.7. 2811, JALAN ANGSA, TAMAN BERKELEY, 41150 KLANG, SELANGOR, 1413-5E7IA ALAM 2",
+    "tax_number": null,
+    "line_items": [
+        {
+            "description": "WILO 2k6",
+            "quantity": 89,
+            "unit_price": "0.39",
+            "amount": "34.90"
+        },
+        {
+            "description": "2709 ZING HEING OA7 & WREAT RNG",
+            "quantity": 1,
+            "unit_price": "10.00",
+            "amount": "3.00"
+        }
+    ],
+    "total": "200.00",
+    "tax_amount": null,
+    "service_charge": null
+}

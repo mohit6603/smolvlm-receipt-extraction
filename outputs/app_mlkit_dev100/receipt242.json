@@ -1,0 +1,29 @@
+{
+    "company": "Golden Arches Restaurants Sởn Bhd",
+    "date": null,
+    "address": "Level 6, Bangunan TH, Damansara Upton3, No.3, Jalan SS21/39,47400 Petaling Jaya, Selangor, McDonald's Kota Damansara DT(#178)",
+    "tax_number": "000504664064",
+    "line_items": [
+        {
+            "description": "L FiletoF ish",
+            "quantity": 2,
+            "unit_price": "10.59",
+            "amount": "21.18"
+        },
+        {
+            "description": "L Fries 6Nuggets",
+            "quantity": 1,
+            "unit_price": "7.10",
+            "amount": "7.10"
+        },
+        {
+            "description": "Small Cone",
+            "quantity": 1,
+            "unit_price": "1.00",
+            "amount": "1.00"
+        }
+    ],
+    "total": "1.66",
+    "tax_amount": null,
+    "service_charge": null
+}

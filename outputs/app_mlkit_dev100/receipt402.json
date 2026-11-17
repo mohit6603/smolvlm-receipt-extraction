@@ -1,0 +1,17 @@
+{
+    "company": "Areka Irtertrade Marketing Sdn Bhd",
+    "date": "19/05/2016",
+    "address": "Wellmart @ KP2, Lot No2, Jaian Utarid U5/13, Seksyen U5, 40150 Snah Alan, Selangor Darul Ensan, Malaysia",
+    "tax_number": "001532760064",
+    "line_items": [
+        {
+            "description": "SIEW PAK CHOY +/- ikat 7070184 0.942 C00",
+            "quantity": 1,
+            "unit_price": "3.78",
+            "amount": "3.78"
+        }
+    ],
+    "total": null,
+    "tax_amount": "83.00",
+    "service_charge": null
+}

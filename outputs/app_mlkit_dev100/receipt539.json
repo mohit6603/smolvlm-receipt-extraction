@@ -1,0 +1,47 @@
+{
+    "company": "LAVENDER CONFECTEDNERY & BAKERY S/B",
+    "date": "17/06/2018",
+    "address": "COMPANY N): 439702-V, LOT G29 & G30, AEON Mall TEBRAU CITY, NO. 1, JALAN DESA TEBRAU, TAMAN DESA \"EERAU, 81100 JOHOR BAHRU.",
+    "tax_number": null,
+    "line_items": [
+        {
+            "description": "HONEY SOFT TOAST",
+            "quantity": 1,
+            "unit_price": "30.00",
+            "amount": "30.00"
+        },
+        {
+            "description": "XIAO GE GE",
+            "quantity": 1,
+            "unit_price": "5.40",
+            "amount": "5.40"
+        },
+        {
+            "description": "PARMESAN CHEDDAR CHEES",
+            "quantity": 1,
+            "unit_price": "4.15",
+            "amount": "4.15"
+        },
+        {
+            "description": "TOFFEE CANISH 5",
+            "quantity": 1,
+            "unit_price": "45.00",
+            "amount": "45.00"
+        },
+        {
+            "description": "EGG TART",
+            "quantity": 2,
+            "unit_price": "2.55",
+            "amount": "5.10"
+        },
+        {
+            "description": "0TAK CHEESE BUN",
+            "quantity": 1,
+            "unit_price": "3.10",
+            "amount": "3.10"
+        }
+    ],
+    "total": "8.00",
+    "tax_amount": "1872379904.00",
+    "service_charge": null
+}

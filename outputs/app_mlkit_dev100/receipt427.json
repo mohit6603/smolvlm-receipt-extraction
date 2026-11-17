@@ -1,0 +1,17 @@
+{
+    "company": "UNIHAKKA INTERNATIONAL SDN BHD",
+    "date": "14/05/2018",
+    "address": null,
+    "tax_number": "000656195584",
+    "line_items": [
+        {
+            "description": "SR I00100000065-Add Meats",
+            "quantity": 2,
+            "unit_price": "0.90",
+            "amount": "1.80"
+        }
+    ],
+    "total": "8.90",
+    "tax_amount": "1.00",
+    "service_charge": null
+}

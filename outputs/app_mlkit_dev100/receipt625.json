@@ -1,0 +1,29 @@
+{
+    "company": "Gerbang Alaf Restaurants Sdn Bhd",
+    "date": "18/01/2018",
+    "address": "formerly known as, Golden Arches Restaurants Sdn Bhd, Licensee of McDonald's, Level 6, Bangunan TH, Damansara Uptown3",
+    "tax_number": "000504664064",
+    "line_items": [
+        {
+            "description": "M SpicyDeluxe",
+            "quantity": 2,
+            "unit_price": "12.70",
+            "amount": "25.40"
+        },
+        {
+            "description": "M GrilChicBgr",
+            "quantity": 1,
+            "unit_price": "12.50",
+            "amount": "12.50"
+        },
+        {
+            "description": "Small Cone",
+            "quantity": 1,
+            "unit_price": "1.00",
+            "amount": "1.00"
+        }
+    ],
+    "total": "2.20",
+    "tax_amount": null,
+    "service_charge": null
+}

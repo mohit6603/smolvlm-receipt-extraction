@@ -1,0 +1,23 @@
+{
+    "company": "Guar dian Health And Peauty Sdn Ehd",
+    "date": "11/02/2016",
+    "address": "First World Thene Park, Lot F/L2A.4, Level 24, First World Plaza. First World",
+    "tax_number": "000899874816",
+    "line_items": [
+        {
+            "description": "RM 2X",
+            "quantity": 1,
+            "unit_price": "2.20",
+            "amount": "2.20"
+        },
+        {
+            "description": "0092000 GDN MATER 500L",
+            "quantity": 1,
+            "unit_price": "4.40",
+            "amount": "4.40"
+        }
+    ],
+    "total": "2.56",
+    "tax_amount": null,
+    "service_charge": null
+}

@@ -1,0 +1,23 @@
+{
+    "company": "HIGH FIVE ENTERPRISE",
+    "date": "05/04/2018",
+    "address": "Jalan Bi dara, Taman Bidara, Selayang, 68100, Batu Caves, Selangor, Site : 2059",
+    "tax_number": "001215471616",
+    "line_items": [
+        {
+            "description": "43.40 1itre Pump #",
+            "quantity": 1,
+            "unit_price": "11.00",
+            "amount": "11.00"
+        },
+        {
+            "description": "Fuel Save",
+            "quantity": 95,
+            "unit_price": "1.01",
+            "amount": "95.48"
+        }
+    ],
+    "total": "48.00",
+    "tax_amount": "2014.00",
+    "service_charge": null
+}

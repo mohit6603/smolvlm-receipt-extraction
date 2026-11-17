@@ -1,0 +1,47 @@
+{
+    "company": "99 SPEED MART S/B",
+    "date": "22/11/2017",
+    "address": "LOT P.T. 2811, JALAN NGSA, TAMAN BERKELEY, 41150 KLANG, SELANGOR, 1214-JINJANG UTARA",
+    "tax_number": null,
+    "line_items": [
+        {
+            "description": "HELANG NINYAK NASAK SKG",
+            "quantity": 261,
+            "unit_price": "0.19",
+            "amount": "48.70"
+        },
+        {
+            "description": "2829 LIFEBUOY COOL FRESH SO",
+            "quantity": 1,
+            "unit_price": "13.98",
+            "amount": "13.98"
+        },
+        {
+            "description": "PIPIT BLEACH 281KG TP",
+            "quantity": 820,
+            "unit_price": "0.01",
+            "amount": "4.20"
+        },
+        {
+            "description": "X RH",
+            "quantity": 10,
+            "unit_price": "9.00",
+            "amount": "90.00"
+        },
+        {
+            "description": "NESCAFE CLASSIC ARABICA",
+            "quantity": 551,
+            "unit_price": "0.12",
+            "amount": "67.80"
+        },
+        {
+            "description": "X RN",
+            "quantity": 83,
+            "unit_price": "0.27",
+            "amount": "22.60"
+        }
+    ],
+    "total": "181.98",
+    "tax_amount": null,
+    "service_charge": null
+}

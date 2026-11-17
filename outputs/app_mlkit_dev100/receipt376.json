@@ -1,0 +1,17 @@
+{
+    "company": "MR. D.I.Y. (KUCHAI) SDN BHD",
+    "date": "17/04/2016",
+    "address": "LOT 1851-A & 1851-B, JALAN KPB 6, KAWASAN PERINDUSTRIAN BALAKONG, 43300 SERI KEMBANGAN, SELANGOR, SPONGE DISHES 6103#",
+    "tax_number": "000473792512",
+    "line_items": [
+        {
+            "description": "UH14-21-32 - 12/120",
+            "quantity": 1,
+            "unit_price": "3.30",
+            "amount": "3.30"
+        }
+    ],
+    "total": "0.19",
+    "tax_amount": null,
+    "service_charge": null
+}

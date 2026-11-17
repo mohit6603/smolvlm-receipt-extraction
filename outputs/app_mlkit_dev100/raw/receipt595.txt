@@ -1,0 +1,33 @@
+ONE ONE THREE SEAF00D RESTAURANT SDN BHD
+(1120908-M)
+NO.1, AMAN SRI DENGKIL, JALAN AIR HITAM
+43800 DENGKIL, SELANGOR.
+(GST Reg. No : 000670224384)
+Tax Invoice
+Table 03
+Bill::vO01-539233  Order#: 139336
+Date  28-05- 2018 23:28:57
+Cashier: 113 CASHTER  Pax(s): 0
+Qty  Descrin n  Total TAX
+! 70.00 SR
+Grouper
+D 15.00 SR
+Vege item
+1  8.00 SR
+Umellete Itea
+1  D  8.00 SR
+White Rice
+1  D  5.00 SR
+Beverage
+Total (Excluding GST):  106.00
+GST Payable:  6.36
+Total (Inclusive of GST):  112.36
+Rounding Adj:  -0.01
+TOTAL:  112.35
+Closed: 1  28-05-2018  23:50:00
+Server: 113 CASHIER
+CASH :  112.35
+GST  Sumnary  Amount (RM)  Tax(RM)
+SR  (0 6X)  106.00  6.36
+t*** Thank You ****
+Please 'ome Aga in

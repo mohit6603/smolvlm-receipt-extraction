@@ -1,0 +1,17 @@
+{
+    "company": "99 SPEED MART S/B",
+    "date": "17/02/2018",
+    "address": "LOT P.T. 2811, JALAN ANGSA, TAMAN BERKELEY, 41150 KLANG, SELANGOR, 1181-TMN SRI SINAR",
+    "tax_number": null,
+    "line_items": [
+        {
+            "description": "CARLSBERG CAN 4161320ML",
+            "quantity": 483,
+            "unit_price": "0.22",
+            "amount": "106.50"
+        }
+    ],
+    "total": "213.00",
+    "tax_amount": null,
+    "service_charge": null
+}

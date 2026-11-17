@@ -1,0 +1,41 @@
+{
+    "company": "PASAR MINI JIN SENG",
+    "date": "15/04/2018",
+    "address": "379, JALAN PERMAS SATU, BANDAR BARU PERMAS JAYA, 81750 PLENTONG, JOHOR.",
+    "tax_number": "000150511616",
+    "line_items": [
+        {
+            "description": "SEAFDOD",
+            "quantity": 1,
+            "unit_price": "23.40",
+            "amount": "40.00"
+        },
+        {
+            "description": "KENKO BEBOLA IKAN 200G",
+            "quantity": 1,
+            "unit_price": "2.40",
+            "amount": "2.40"
+        },
+        {
+            "description": "SILKEN TOFU 300G",
+            "quantity": 1,
+            "unit_price": "1.10",
+            "amount": "1.10"
+        },
+        {
+            "description": "MAS GOOD MELAKA NOODLES",
+            "quantity": 1,
+            "unit_price": "3.20",
+            "amount": "3.20"
+        },
+        {
+            "description": "Item Count",
+            "quantity": 1,
+            "unit_price": "9.00",
+            "amount": "9.00"
+        }
+    ],
+    "total": "55.10",
+    "tax_amount": "0.38",
+    "service_charge": null
+}

@@ -1,0 +1,23 @@
+{
+    "company": "29 SPEED MART S/D (519537- X)",
+    "date": null,
+    "address": "LOT P.T. 2811, JALAM ANGSA, TAMAN BERKELEY, 41150 KLANG, SCLANGOR, 1317 TRILLIUN S6 BESI",
+    "tax_number": "000101747712",
+    "line_items": [
+        {
+            "description": "2506 YOHCCHUN LOKAM MNDRN S",
+            "quantity": 1,
+            "unit_price": "62.50",
+            "amount": "62.50"
+        },
+        {
+            "description": "es",
+            "quantity": 1,
+            "unit_price": "15.80",
+            "amount": "15.80"
+        }
+    ],
+    "total": "141.50",
+    "tax_amount": null,
+    "service_charge": null
+}

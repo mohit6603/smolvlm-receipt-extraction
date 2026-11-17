@@ -1,0 +1,17 @@
+{
+    "company": "99 SPEED MART S/B (S19537-X)",
+    "date": "20/09/2016",
+    "address": "LOT P.T. 33198, BATU 4, JALAN KAPAR, MUKIH KAPAR, 42100 KLANG, SELANGOR, 1558-THN PUSAT KEPONG",
+    "tax_number": null,
+    "line_items": [
+        {
+            "description": "S59 TIGER BEER 80TTLE 660ML",
+            "quantity": 1,
+            "unit_price": "14.20",
+            "amount": "14.20"
+        }
+    ],
+    "total": "14.20",
+    "tax_amount": null,
+    "service_charge": null
+}

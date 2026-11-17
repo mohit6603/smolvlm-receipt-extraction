@@ -1,0 +1,17 @@
+{
+    "company": "SDN. BHD.",
+    "date": "06/02/2018",
+    "address": "NO.17.18 & 41, JALAN BESAR, 39100 BRINCHANG, CAMERON HIGHLANDS, PAHANG",
+    "tax_number": "002120876032",
+    "line_items": [
+        {
+            "description": "1UNIT *",
+            "quantity": 1,
+            "unit_price": "0.00",
+            "amount": "13.50"
+        }
+    ],
+    "total": "13.50",
+    "tax_amount": null,
+    "service_charge": null
+}

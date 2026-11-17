@@ -1,0 +1,23 @@
+{
+    "company": "RESTAURANT SIN S",
+    "date": "09/03/2018",
+    "address": "K3-113. JL IBRAHIH SULTAN, 80300 JOHOR BAHRU, JOHOR",
+    "tax_number": null,
+    "line_items": [
+        {
+            "description": "OPT .05 RA",
+            "quantity": 1,
+            "unit_price": "149.00",
+            "amount": "149.00"
+        },
+        {
+            "description": "DP[. O4",
+            "quantity": 1,
+            "unit_price": "21.00",
+            "amount": "21.00"
+        }
+    ],
+    "total": null,
+    "tax_amount": null,
+    "service_charge": null
+}

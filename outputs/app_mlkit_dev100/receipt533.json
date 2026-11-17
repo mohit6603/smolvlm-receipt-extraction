@@ -1,0 +1,17 @@
+{
+    "company": "UNIHAKKA INTERNATIONAL SDN BHD",
+    "date": "18/06/2018",
+    "address": null,
+    "tax_number": "000656195584",
+    "line_items": [
+        {
+            "description": "SR I00100000170- Imported Veggies",
+            "quantity": 1,
+            "unit_price": "1.50",
+            "amount": "1.50"
+        }
+    ],
+    "total": "8.19",
+    "tax_amount": null,
+    "service_charge": null
+}

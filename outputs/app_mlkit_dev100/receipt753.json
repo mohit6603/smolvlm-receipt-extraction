@@ -1,0 +1,35 @@
+{
+    "company": "IMAGE PRINTEC (M) SDN BHD",
+    "date": "23/02/2018",
+    "address": null,
+    "tax_number": "416123U",
+    "line_items": [
+        {
+            "description": "COLOR COPY A4",
+            "quantity": 2,
+            "unit_price": "1.00",
+            "amount": "2.00"
+        },
+        {
+            "description": "PHOTOCOPY A4",
+            "quantity": 2,
+            "unit_price": "0.10",
+            "amount": "0.20"
+        },
+        {
+            "description": "LAMINATE A4",
+            "quantity": 2,
+            "unit_price": "2.50",
+            "amount": "5.00"
+        },
+        {
+            "description": "Type",
+            "quantity": 6,
+            "unit_price": "0.50",
+            "amount": "3.00"
+        }
+    ],
+    "total": "7.65",
+    "tax_amount": "1241862187.00",
+    "service_charge": null
+}

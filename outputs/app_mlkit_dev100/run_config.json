@@ -1,0 +1,5 @@
+{
+  "pipeline": "Flutter app extractor: Google ML Kit text recognition (Latin, on device) + rule parser (app/receipt_scanner/lib/services/receipt_parser.dart)",
+  "device": "iOS simulator on the Mac (timings are the simulator's, not a phone's)",
+  "log": "/private/tmp/claude-501/-Users-mohitpatle-Downloads-Project-Receipt-Data-Extraction-Project---SmolVLM/13f8df31-1199-42c5-af68-56562a93e7b9/scratchpad/it_dev100.log"
+}
