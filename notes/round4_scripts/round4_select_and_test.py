@@ -15,9 +15,19 @@ import time
 from pathlib import Path
 
 ROOT = Path("/Users/mohitpatle/Downloads/Project-Receipt Data Extraction Project - SmolVLM")
+# Hold added 2026-11-23 20:47 when the user asked to keep 10 test images aside: wait until the 360/10 split is set up,
+# then restart this script so the updated code runs.
+GO = Path(__file__).with_name("GO_360")
+if not GO.exists():
+    print(f"{datetime.datetime.now():%H:%M:%S} waiting for {GO.name} (360/10 test split being set up)", flush=True)
+    while not GO.exists():
+        time.sleep(15)
+    os.execv(sys.executable, [sys.executable, *sys.argv])
 MODEL_DIR = "models/ft/full256_ocr_2560_5ep"
 NAME = Path(MODEL_DIR).name
 RUN = "test_smol_round4_ocr"
+TEST_NAMES, MANUAL_NAMES = "splits/test360.txt", "splits/test_manual10.txt"  # 360 tested, 10 kept aside by the user
+EARLIER = [("test_smol_round2_vision", "round2"), ("test_smol_round3_500m", "round3"), ("test_smol_full_2560", "round1")]
 BAR = 87.86
 R2_DEV, R3_DEV = "dev100_ft_full_vision_2560_5ep_ep5", "dev100_ft_full500_vision_2560_5ep_lr3e-4_ep5"
 SIMULATOR = "5F6ABBBF-958D-441B-BA25-11B554EBDAA7"  # iPhone 17 simulator used for all OCR so far
@@ -99,9 +109,14 @@ Nothing in this file may change after the test run. The round-1 to round-3 files
 stay in the README as they are.
 
 **Why there is a round 4.** The user asked for their OCR + SmolVLM design: ML Kit OCR text with the position of each
-line, the image and the prompt go into SmolVLM-256M (the 500M cannot be used in the app). This is a **fourth test run
-on the same 370 test receipts**; the README reports all four. What was seen of the test split before this round is
-listed in `notes/round4_plan.md`; nothing more was seen since.
+line, the image and the prompt go into SmolVLM-256M (the 500M cannot be used in the app). This is a **fourth test run,
+on 360 of the same 370 test receipts**: on 2026-11-23 at 20:47, while the dev100 scoring was running and before any
+dev100 or test score of this round had been seen, the user asked to keep 10 test images aside for their own manual
+testing. They are listed in `splits/test_manual10.txt`: the 7 the user had already copied to `new_receipts/` (receipt1,
+3, 4, 7, 8, 12 and 16) and 3 drawn at random with seed 0 from the other 363 (receipt71, 567 and 611). The other 360
+are in `splits/test360.txt`. The earlier test runs are scored again on the same 360, so the comparison stays like for
+like; the README reports all four. What was seen of the test split before this round is listed in
+`notes/round4_plan.md`; nothing more was seen since.
 
 ## Model
 
@@ -182,27 +197,36 @@ Run by `notes/round4_scripts/round4_select_and_test.py` right after this file is
 `notes/round4_scripts/overnight_round4.sh`).
 
 ```bash
-# 1. OCR of the 370 test images (images only; labels are not read); display kept on, as for the train OCR
+# 1. OCR of all 370 test images (images only; labels are not read; the 10 kept aside get OCR for manual testing);
+#    display kept on, as for the train OCR
 (cd app/receipt_scanner && caffeinate -d -u -i -s ~/flutter/bin/flutter test integration_test/ocr_lines_test.dart -d {SIMULATOR} \\
     --dart-define=LIST="$PWD/../../notes/round4_scripts/test_images.txt" > ../../notes/round4_scripts/ocr_test.log)
 .venv/bin/python src/collect_ocr.py notes/round4_scripts/ocr_test.log --images-dir test/receipt_images --out ocr/mlkit/test
-# 2. Inference on all 370 test receipts
-caffeinate -i -s .venv/bin/python src/run_model.py --split test --run {RUN} \\
+# 2. Inference on the 360 test receipts (not the 10 in {MANUAL_NAMES})
+caffeinate -i -s .venv/bin/python src/run_model.py --split test --names-file {TEST_NAMES} --run {RUN} \\
     --model {MODEL_DIR}/epoch{best} --longest-edge 2560 --ocr-dir ocr/mlkit/test
 # 3. Score and 95% ranges (20,000 bootstrap resamples), as before
-.venv/bin/python src/evaluate.py --split test --run {RUN}
+.venv/bin/python src/evaluate.py --split test --names-file {TEST_NAMES} --run {RUN}
 .venv/bin/python src/bootstrap.py --run {RUN}
-# 4. Paired comparisons with the earlier test runs on the same 370 receipts
-.venv/bin/python src/compare_runs.py --a test_smol_round2_vision --b {RUN} --out results/{RUN}/compare_with_round2.csv
-.venv/bin/python src/compare_runs.py --a test_smol_round3_500m --b {RUN} --out results/{RUN}/compare_with_round3.csv
-.venv/bin/python src/compare_runs.py --a test_smol_full_2560 --b {RUN} --out results/{RUN}/compare_with_round1.csv
+# 4. The earlier test runs scored again on the same 360 (their own results folders are not touched), then paired
+#    comparisons on the 360
+for OLD in test_smol_round2_vision test_smol_round3_500m test_smol_full_2560; do
+  .venv/bin/python src/evaluate.py --split test --names-file {TEST_NAMES} --run $OLD --res-dir results/{RUN}/same360_$OLD
+  .venv/bin/python src/bootstrap.py --run {RUN}/same360_$OLD
+done
+.venv/bin/python src/compare_runs.py --a {RUN}/same360_test_smol_round2_vision --b {RUN} --out results/{RUN}/compare_with_round2.csv
+.venv/bin/python src/compare_runs.py --a {RUN}/same360_test_smol_round3_500m --b {RUN} --out results/{RUN}/compare_with_round3.csv
+.venv/bin/python src/compare_runs.py --a {RUN}/same360_test_smol_full_2560 --b {RUN} --out results/{RUN}/compare_with_round1.csv
 ```
 """
 
+t360, m10 = ((ROOT / f).read_text().split() for f in (TEST_NAMES, MANUAL_NAMES))
+all370 = {p.stem for p in (ROOT / "test/receipt_images").glob("*.jpg")}
+assert len(t360) == 360 and len(m10) == 10 and not set(t360) & set(m10) and set(t360) | set(m10) == all370
 assert not (ROOT / "outputs" / RUN).exists() and not (ROOT / "results" / RUN).exists(), "test run folder exists"
 assert not (ROOT / "ocr/mlkit/test").exists(), "test OCR exists already"
 (ROOT / "FINAL_CONFIG_ROUND4.md").write_text(TEXT)
-git("add", "FINAL_CONFIG_ROUND4.md")
+git("add", "FINAL_CONFIG_ROUND4.md", TEST_NAMES, MANUAL_NAMES)
 git("commit", "-q", "-m", f"Round 4 freeze: SmolVLM-256M + OCR epoch {best} (dev100 {b['overall']:.2f}%), "
                           f"before the fourth test run{ATTRIBUTION}")
 print(f"frozen and committed; test OCR starts {datetime.datetime.now():%H:%M:%S}", flush=True)
@@ -245,14 +269,21 @@ for attempt in (1, 2, 3):
     print(f"OCR saved for {n_ocr} of 370 test images", flush=True)
 assert n_ocr == 370, f"test OCR failed after 3 attempts ({n_ocr} of 370 images saved)"
 
-# 2-4. Inference, scoring, comparisons
-sh(["caffeinate", "-i", "-s", ".venv/bin/python", "src/run_model.py", "--split", "test", "--run", RUN,
-    "--model", f"{MODEL_DIR}/epoch{best}", "--longest-edge", "2560", "--ocr-dir", "ocr/mlkit/test"],
+# 2-4. Inference on the 360 (not the 10 kept aside) and scoring; the earlier test runs scored again on the same 360
+# into results/{RUN}/same360_<run>/ (their own folders untouched); paired comparisons on the 360
+sh(["caffeinate", "-i", "-s", ".venv/bin/python", "src/run_model.py", "--split", "test", "--names-file", TEST_NAMES,
+    "--run", RUN, "--model", f"{MODEL_DIR}/epoch{best}", "--longest-edge", "2560", "--ocr-dir", "ocr/mlkit/test"],
    log=ROOT / "outputs" / f"{RUN}.log")
-sh([".venv/bin/python", "src/evaluate.py", "--split", "test", "--run", RUN])
+n_raw = len(list((ROOT / "outputs" / RUN / "raw").glob("*.txt")))
+assert n_raw == 360, f"{n_raw} answers written, expected 360"
+sh([".venv/bin/python", "src/evaluate.py", "--split", "test", "--names-file", TEST_NAMES, "--run", RUN])
 sh([".venv/bin/python", "src/bootstrap.py", "--run", RUN])
-for other, tag in [("test_smol_round2_vision", "round2"), ("test_smol_round3_500m", "round3"), ("test_smol_full_2560", "round1")]:
-    sh([".venv/bin/python", "src/compare_runs.py", "--a", other, "--b", RUN, "--out", f"results/{RUN}/compare_with_{tag}.csv"])
+for other, tag in EARLIER:
+    same = f"{RUN}/same360_{other}"
+    sh([".venv/bin/python", "src/evaluate.py", "--split", "test", "--names-file", TEST_NAMES, "--run", other,
+        "--res-dir", f"results/{same}"])
+    sh([".venv/bin/python", "src/bootstrap.py", "--run", same])
+    sh([".venv/bin/python", "src/compare_runs.py", "--a", same, "--b", RUN, "--out", f"results/{RUN}/compare_with_{tag}.csv"])
 s = summary(RUN)
 boot = {r["metric"]: r for r in csv.DictReader(open(ROOT / "results" / RUN / "bootstrap.csv"))}
 ov = boot["overall_accuracy_pct"]
@@ -260,8 +291,9 @@ git("add", f"outputs/{RUN}", f"results/{RUN}", "ocr/mlkit/test")
 git("commit", "-q", "-m",
     f"Round 4 test run: {ov['value']}% overall ({ov['low_2.5pct']}-{ov['high_97.5pct']}%), "
     f"line-item F1 {metric(s, 'line_items_f1_pct'):.2f}%\n\nSmolVLM-256M + ML Kit OCR (FINAL_CONFIG_ROUND4.md), run once on "
-    f"the 370 test receipts, scored, bootstrapped and compared (paired) with the round-2, round-3 and round-1 test "
-    f"runs. README to follow.{ATTRIBUTION}")
+    f"360 of the 370 test receipts (10 kept aside for the user's manual testing: {MANUAL_NAMES}), scored, "
+    f"bootstrapped and compared (paired, on the same 360) with the round-2, round-3 and round-1 test runs. "
+    f"README to follow.{ATTRIBUTION}")
 print(f"TEST DONE {datetime.datetime.now():%H:%M:%S}: overall {ov['value']}% ({ov['low_2.5pct']}-{ov['high_97.5pct']}%), "
       f"exact {metric(s, 'macro_exact_accuracy_pct'):.2f}%, F1 {metric(s, 'line_items_f1_pct'):.2f}%, "
       f"all 8 {metric(s, 'receipts_all_fields_correct_pct'):.2f}%, valid {metric(s, 'valid_json_pct'):.2f}%", flush=True)
