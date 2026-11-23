@@ -1,0 +1,41 @@
+{
+    "company": "TIMZELESS KITZENETTE SDN BHD",
+    "date": "2018-03-23",
+    "address": "LOT 50, FLOOR T2,SKY AVEYNEGO GENTING HIGHLANDS PAHANG, 69000 PAHANG MALAYSIA",
+    "tax_number": "0000 6771 0976",
+    "line_items": [
+        {
+            "description": "RIBS PLATTER",
+            "quantity": 1,
+            "unit_price": null,
+            "amount": "259.90"
+        },
+        {
+            "description": "Naughty SPARE RIB",
+            "quantity": 1,
+            "unit_price": null,
+            "amount": "106.90"
+        },
+        {
+            "description": "Sour Apple Mojito",
+            "quantity": 1,
+            "unit_price": null,
+            "amount": "18.90"
+        },
+        {
+            "description": "FURYRITE GARDEN SALAD",
+            "quantity": 2,
+            "unit_price": null,
+            "amount": "74.90"
+        },
+        {
+            "description": "HH ASAI 1+/2",
+            "quantity": 1,
+            "unit_price": null,
+            "amount": "77.80"
+        }
+    ],
+    "total": "593.10",
+    "tax_amount": "33.57",
+    "service_charge": null
+}

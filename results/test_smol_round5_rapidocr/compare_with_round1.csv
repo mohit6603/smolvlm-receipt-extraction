@@ -1,0 +1,5 @@
+metric,a_test_smol_round4_ocr/same360_test_smol_full_2560,b_test_smol_round5_rapidocr,difference_points,low_2.5pct,high_97.5pct,receipts_b_higher,receipts_b_lower,receipts_same
+overall_accuracy_pct,79.33,90.36,+11.03,+8.97,+13.10,182,21,157
+exact_accuracy_pct,77.06,86.83,+9.76,+7.70,+11.87,171,33,156
+resamples,20000,,,,,,,
+seed,0,,,,,,,

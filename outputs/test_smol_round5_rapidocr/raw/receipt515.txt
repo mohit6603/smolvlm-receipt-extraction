@@ -1,0 +1,1 @@
+ {"company":"RAPID RAIL SUNBHD","date":"18/06/2018","address":"NO.1 JALAN PJU 1AV46, OFF JALAN LAPANGAN TERBANG SUBANG PETALING JAYA SELANGOR 47301","tax_number":"001345261568","line_items":[{"description":"MEDIANB MB","quantity":30,"unit_price":"3097352783","amount":"30.00"}],"total":"30.00","tax_amount":"0.00","service_charge":null}

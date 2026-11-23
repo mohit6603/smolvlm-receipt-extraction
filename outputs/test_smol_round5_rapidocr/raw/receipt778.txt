@@ -1,0 +1,1 @@
+ {"company":"KELANA JAYA.","date":"11/16/2018","address":"SELANGOR DARUL EHSAN","tax_number":"001410277376","line_items":[{"description":"SWEETIE BAN KACANG MERAH RM","quantity":null,"unit_price":null,"amount":"3.20"},{"description":"SWEETIE POTATO BUN","quantity":null,"unit_price":null,"amount":"3.20"}],"total":"6.40","tax_amount":"0.36","service_charge":null}

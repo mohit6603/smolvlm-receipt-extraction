@@ -1,0 +1,1 @@
+ {"company":"LIVE9 PHARMACY SDN BHD","date":"31/03/2017","address":"69 JALAN NOVA US/N, SEKSTYEN US SUBANG BB","tax_number":"000988880896","line_items":[{"description":"HURIXS","quantity":1,"unit_price":"5.50","amount":"6.50"},{"description":"HURIIS","quantity":1,"unit_price":"5.60","amount":"6.60"}],"total":"12.15","tax_amount":"0.69","service_charge":"0.00"}

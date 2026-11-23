@@ -1,0 +1,17 @@
+{
+    "company": "TRIPLE SIX POINT ENTERPRISE 666",
+    "date": "25-03-2018",
+    "address": "NO 14&16 JALAN PERMAS 4/3 BANDAR BARU PERMAS JAY7666",
+    "tax_number": null,
+    "line_items": [
+        {
+            "description": "2X HEY SONG",
+            "quantity": 2,
+            "unit_price": "4.30",
+            "amount": "7.60"
+        }
+    ],
+    "total": "7.60",
+    "tax_amount": null,
+    "service_charge": null
+}

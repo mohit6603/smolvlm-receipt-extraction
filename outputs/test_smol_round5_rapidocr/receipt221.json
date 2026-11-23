@@ -1,0 +1,35 @@
+{
+    "company": "POPULAR BOOK CO. (M) SDN BHD",
+    "date": "27/02/18",
+    "address": "NO 8, JALAN 7/118B, DESA TUN RAZAK 56000 KUALA LUMPUR, MALAYSIA AEON SHAH ALAM",
+    "tax_number": "001492992000",
+    "line_items": [
+        {
+            "description": "2PC 1.15",
+            "quantity": 2,
+            "unit_price": "1.15",
+            "amount": "2.30"
+        },
+        {
+            "description": "PB PVC A4 L-FLD PBA4L25",
+            "quantity": 2,
+            "unit_price": "3.90",
+            "amount": "7.80"
+        },
+        {
+            "description": "CANON CAL AS120V GREY MEMBER DISCOUNT",
+            "quantity": 2,
+            "unit_price": "29.90",
+            "amount": "29.90"
+        },
+        {
+            "description": "NASI'APR16/SEASHORE",
+            "quantity": 2,
+            "unit_price": "5.00",
+            "amount": "0.00"
+        }
+    ],
+    "total": "41.00",
+    "tax_amount": "2.04",
+    "service_charge": null
+}

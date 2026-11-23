@@ -1,0 +1,1 @@
+ {"company":"GUARDIAN HEALTH AND BEAUTY SDN AHD III MALL","date":"09/03/18","address":"631 & 632, BRD F1R, 101 MALL","tax_number":null,"line_items":[{"description":"GUARDIAN HEALTH AND BEAUTY SDN AHD III MALL","quantity":null,"unit_price":null,"amount":"9.95"}],"total":"9.95","tax_amount":"0.56","service_charge":null}

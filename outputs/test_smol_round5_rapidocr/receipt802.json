@@ -1,0 +1,23 @@
+{
+    "company": "THE GEOVENTURE",
+    "date": "6/4/2018",
+    "address": "1122485-W C1 SEAFONT, BERJAYA WATERFORD COMPLEX, 88 JALAN IJALAM SULTAN, STULANG Laut 80300, JOHOR BAHRU, JOHOR",
+    "tax_number": "001699237888",
+    "line_items": [
+        {
+            "description": "S SPECIAL TG TOWER Q1",
+            "quantity": 1,
+            "unit_price": "75.47",
+            "amount": "75.47"
+        },
+        {
+            "description": "S ICOD CAFE LATTE BNA22",
+            "quantity": 1,
+            "unit_price": "8.58",
+            "amount": "8.58"
+        }
+    ],
+    "total": "98.00",
+    "tax_amount": "5.54",
+    "service_charge": "8.41"
+}
