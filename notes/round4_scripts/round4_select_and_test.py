@@ -11,6 +11,7 @@ import os
 import re
 import subprocess
 import sys
+import time
 from pathlib import Path
 
 ROOT = Path("/Users/mohitpatle/Downloads/Project-Receipt Data Extraction Project - SmolVLM")
@@ -28,6 +29,19 @@ def sh(cmd, log=None, cwd=ROOT, env=None):
     print("$", " ".join(cmd), flush=True)
     out = open(log, "a") if log else None
     subprocess.run(cmd, cwd=cwd, check=True, stdout=out, stderr=subprocess.STDOUT if out else None, env=env)
+
+
+def git(*args):
+    """git with retries: VS Code's own git calls can hold .git/index.lock for a moment."""
+    for _ in range(20):
+        r = subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True)
+        if r.returncode == 0 or "index.lock" not in r.stderr:
+            break
+        time.sleep(3)
+    print("$ git", *args, flush=True)
+    if (r.stdout + r.stderr).strip():
+        print((r.stdout + r.stderr).strip(), flush=True)
+    r.check_returncode()
 
 
 def sha256(path):
@@ -168,8 +182,8 @@ Run by `notes/round4_scripts/round4_select_and_test.py` right after this file is
 `notes/round4_scripts/overnight_round4.sh`).
 
 ```bash
-# 1. OCR of the 370 test images (images only; labels are not read)
-(cd app/receipt_scanner && ~/flutter/bin/flutter test integration_test/ocr_lines_test.dart -d {SIMULATOR} \\
+# 1. OCR of the 370 test images (images only; labels are not read); display kept on, as for the train OCR
+(cd app/receipt_scanner && caffeinate -d -u -i -s ~/flutter/bin/flutter test integration_test/ocr_lines_test.dart -d {SIMULATOR} \\
     --dart-define=LIST="$PWD/../../notes/round4_scripts/test_images.txt" > ../../notes/round4_scripts/ocr_test.log)
 .venv/bin/python src/collect_ocr.py notes/round4_scripts/ocr_test.log --images-dir test/receipt_images --out ocr/mlkit/test
 # 2. Inference on all 370 test receipts
@@ -188,26 +202,48 @@ caffeinate -i -s .venv/bin/python src/run_model.py --split test --run {RUN} \\
 assert not (ROOT / "outputs" / RUN).exists() and not (ROOT / "results" / RUN).exists(), "test run folder exists"
 assert not (ROOT / "ocr/mlkit/test").exists(), "test OCR exists already"
 (ROOT / "FINAL_CONFIG_ROUND4.md").write_text(TEXT)
-sh(["git", "add", "FINAL_CONFIG_ROUND4.md"])
-sh(["git", "commit", "-q", "-m", f"Round 4 freeze: SmolVLM-256M + OCR epoch {best} (dev100 {b['overall']:.2f}%), "
-                                 f"before the fourth test run{ATTRIBUTION}"])
+git("add", "FINAL_CONFIG_ROUND4.md")
+git("commit", "-q", "-m", f"Round 4 freeze: SmolVLM-256M + OCR epoch {best} (dev100 {b['overall']:.2f}%), "
+                          f"before the fourth test run{ATTRIBUTION}")
 print(f"frozen and committed; test OCR starts {datetime.datetime.now():%H:%M:%S}", flush=True)
 
-# 1. OCR of the test images
+# 1. OCR of the test images. The display is switched on and kept on while the simulator runs (caffeinate -d -u), as
+# it was during the train OCR; up to 3 attempts. Only the Flutter tool's own lines of the log are printed, no OCR text.
 images = sorted((ROOT / "test/receipt_images").glob("*.jpg"), key=lambda p: [int(t) if t.isdigit() else t for t in re.split(r"(\d+)", p.stem)])
 assert len(images) == 370
 lst = ROOT / "notes/round4_scripts/test_images.txt"
 lst.write_text("\n".join(str(p) for p in images) + "\n")
-subprocess.run(["xcrun", "simctl", "boot", SIMULATOR], capture_output=True)  # fails harmlessly when already booted
 env = dict(os.environ, GIT_CONFIG_COUNT="1", GIT_CONFIG_KEY_0="credential.helper", GIT_CONFIG_VALUE_0="",
            GIT_TERMINAL_PROMPT="0")
 ocr_log = ROOT / "notes/round4_scripts/ocr_test.log"
-ocr_log.write_text("")
-sh([FLUTTER, "test", "integration_test/ocr_lines_test.dart", "-d", SIMULATOR, f"--dart-define=LIST={lst}"],
-   log=ocr_log, cwd=ROOT / "app/receipt_scanner", env=env)
-sh([".venv/bin/python", "src/collect_ocr.py", str(ocr_log), "--images-dir", "test/receipt_images", "--out", "ocr/mlkit/test"])
-n_ocr = len(list((ROOT / "ocr/mlkit/test").glob("*.json")))
-assert n_ocr == 370, f"OCR saved for {n_ocr} of 370 test images"
+ocr_cmd = ["caffeinate", "-d", "-u", "-i", "-s", FLUTTER, "test", "integration_test/ocr_lines_test.dart",
+           "-d", SIMULATOR, f"--dart-define=LIST={lst}"]
+n_ocr = 0
+for attempt in (1, 2, 3):
+    if attempt > 1:  # clean restart: stray flutter run, simulator
+        subprocess.run(["pkill", "-f", "integration_test/ocr_lines_test.dart"], capture_output=True)
+        subprocess.run(["xcrun", "simctl", "shutdown", SIMULATOR], capture_output=True)
+        time.sleep(10)
+    subprocess.run(["xcrun", "simctl", "boot", SIMULATOR], capture_output=True)  # fails harmlessly when already booted
+    print(f"$ {' '.join(ocr_cmd)}  (attempt {attempt}, {datetime.datetime.now():%H:%M:%S})", flush=True)
+    with open(ocr_log, "w") as out:
+        try:
+            code = subprocess.run(ocr_cmd, cwd=ROOT / "app/receipt_scanner", stdout=out, stderr=subprocess.STDOUT,
+                                  env=env, timeout=90 * 60).returncode
+        except subprocess.TimeoutExpired:
+            code = "timeout after 90 min"
+    tool = [ln[:300] for ln in ocr_log.read_text(errors="replace").splitlines()
+            if "OCRLINES" not in ln and '","' not in ln and not ln.lstrip().startswith("[")]
+    print(f"flutter test exit {code} at {datetime.datetime.now():%H:%M:%S}; last tool lines:\n" + "\n".join(tool[-12:]),
+          flush=True)
+    if code != 0:
+        continue
+    sh([".venv/bin/python", "src/collect_ocr.py", str(ocr_log), "--images-dir", "test/receipt_images", "--out", "ocr/mlkit/test"])
+    n_ocr = len(list((ROOT / "ocr/mlkit/test").glob("*.json")))
+    if n_ocr == 370:
+        break
+    print(f"OCR saved for {n_ocr} of 370 test images", flush=True)
+assert n_ocr == 370, f"test OCR failed after 3 attempts ({n_ocr} of 370 images saved)"
 
 # 2-4. Inference, scoring, comparisons
 sh(["caffeinate", "-i", "-s", ".venv/bin/python", "src/run_model.py", "--split", "test", "--run", RUN,
@@ -220,12 +256,12 @@ for other, tag in [("test_smol_round2_vision", "round2"), ("test_smol_round3_500
 s = summary(RUN)
 boot = {r["metric"]: r for r in csv.DictReader(open(ROOT / "results" / RUN / "bootstrap.csv"))}
 ov = boot["overall_accuracy_pct"]
-sh(["git", "add", f"outputs/{RUN}", f"results/{RUN}", "ocr/mlkit/test"])
-sh(["git", "commit", "-q", "-m",
+git("add", f"outputs/{RUN}", f"results/{RUN}", "ocr/mlkit/test")
+git("commit", "-q", "-m",
     f"Round 4 test run: {ov['value']}% overall ({ov['low_2.5pct']}-{ov['high_97.5pct']}%), "
     f"line-item F1 {metric(s, 'line_items_f1_pct'):.2f}%\n\nSmolVLM-256M + ML Kit OCR (FINAL_CONFIG_ROUND4.md), run once on "
     f"the 370 test receipts, scored, bootstrapped and compared (paired) with the round-2, round-3 and round-1 test "
-    f"runs. README to follow.{ATTRIBUTION}"])
+    f"runs. README to follow.{ATTRIBUTION}")
 print(f"TEST DONE {datetime.datetime.now():%H:%M:%S}: overall {ov['value']}% ({ov['low_2.5pct']}-{ov['high_97.5pct']}%), "
       f"exact {metric(s, 'macro_exact_accuracy_pct'):.2f}%, F1 {metric(s, 'line_items_f1_pct'):.2f}%, "
       f"all 8 {metric(s, 'receipts_all_fields_correct_pct'):.2f}%, valid {metric(s, 'valid_json_pct'):.2f}%", flush=True)
