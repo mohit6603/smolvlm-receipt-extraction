@@ -62,3 +62,46 @@ def sha256_file(path):
 
 def read_names(path):
     return Path(ROOT / path).read_text().split()
+
+
+# ---- OCR text with positions in the prompt (round 4: OCR + SmolVLM) ----
+OCR_FORMAT = "ocr-lines-box1000-v1"
+OCR_HEADER = ("Text found by OCR, one line each, with its box [left,top,right,bottom] on a 0-1000 scale "
+              "(the OCR can be wrong):")
+
+
+def ocr_reading_order(lines):
+    """Rows top to bottom (lines whose vertical centres are within half a line height), left to right in a row."""
+    rows = []
+    for ln in sorted(lines, key=lambda x: (x["box"][1] + x["box"][3]) / 2):
+        cy, h = (ln["box"][1] + ln["box"][3]) / 2, ln["box"][3] - ln["box"][1]
+        if rows:
+            r = rows[-1]
+            rcy = sum((x["box"][1] + x["box"][3]) / 2 for x in r) / len(r)
+            rh = max(x["box"][3] - x["box"][1] for x in r)
+            if abs(cy - rcy) < 0.5 * max(h, rh):
+                r.append(ln)
+                continue
+        rows.append([ln])
+    return [ln for r in rows for ln in sorted(r, key=lambda x: x["box"][0])]
+
+
+def ocr_lines_text(doc, tokenizer=None, max_tokens=None):
+    """'[l,t,r,b] text' per OCR line, boxes scaled to 0-1000 of the image size. With tokenizer and max_tokens,
+    lines are dropped from the bottom until the block fits (none of the 600 train receipts needs it at 3072)."""
+    w, h = doc["image_size"]
+
+    def q(v, d):
+        return max(0, min(1000, round(v * 1000 / d)))
+
+    out = [f"[{q(l, w)},{q(t, h)},{q(r, w)},{q(b, h)}] {ln['text']}"
+           for ln in ocr_reading_order(doc["lines"]) for (l, t, r, b) in [ln["box"]]]
+    if tokenizer is not None and max_tokens:
+        while out and len(tokenizer("\n".join(out), add_special_tokens=False)["input_ids"]) > max_tokens:
+            out.pop()
+    return "\n".join(out)
+
+
+def ocr_prompt(prompt, doc, tokenizer=None, max_tokens=None):
+    """The OCR block first, then the instruction; the image comes before both in the chat turn."""
+    return f"{OCR_HEADER}\n{ocr_lines_text(doc, tokenizer, max_tokens)}\n\n{prompt}"
