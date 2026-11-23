@@ -1,0 +1,1 @@
+ {"company":"DIGI TELECOMMUNICATIONS SDN BHD","date":"13/10/2017","address":"LOT LG 315, 1-UTAMA SHOPPING CENTRE, LEBUH BANDAR UTAMA-BANDAR UTAMA, PETALING JAYA, 47800","tax_number":"001211957248","line_items":[{"description":"POS LOGIN ID: DMGR34013","quantity":null,"unit_price":null,"amount":"234.40"}],"total":"234.40","tax_amount":"0.00","service_charge":null}

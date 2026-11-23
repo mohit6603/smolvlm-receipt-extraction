@@ -1,0 +1,1 @@
+ {"company":"BROEDVIEW MARKETING SDN BHD","date":"03/06/2017","address":"NO. 9-G, JALAN DINAR D U3/D TAMAN SUBANG PENDANA, SEKU, 40150 SHAH ALAM,SELANGOR D.E.","tax_number":"000203587584","line_items":[{"description":"HM BAG 00+ 24 X35 (29)","quantity":1,"unit_price":"18.00","amount":"18.00"}],"total":"18.00","tax_amount":"1.02","service_charge":null}

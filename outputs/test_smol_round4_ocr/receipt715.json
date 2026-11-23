@@ -1,0 +1,35 @@
+{
+    "company": "GREEN LANE PHARMACY SDN BHD",
+    "date": "18-001641",
+    "address": "33 JLN BANGAU 1,KEPONG BARU, 52100 KEPONG,KL",
+    "tax_number": "001888309248",
+    "line_items": [
+        {
+            "description": "JUAMOD6K AMOXICAF 500MG CAPSU",
+            "quantity": 1,
+            "unit_price": "6.00",
+            "amount": "6.00"
+        },
+        {
+            "description": "NOFLUX TAB 90MG 10",
+            "quantity": 2,
+            "unit_price": "4.51",
+            "amount": "9.01"
+        },
+        {
+            "description": "IRUPROFEN 400MG 10",
+            "quantity": 3,
+            "unit_price": "3.00",
+            "amount": "9.00"
+        },
+        {
+            "description": "4.00 X 2.70",
+            "quantity": null,
+            "unit_price": null,
+            "amount": "10.80"
+        }
+    ],
+    "total": "34.80",
+    "tax_amount": "0.51",
+    "service_charge": null
+}

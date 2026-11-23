@@ -1,0 +1,17 @@
+{
+    "company": "FIRST CITY PARKING SDN BHD",
+    "date": "16/04/2018",
+    "address": "A-09-10 PRIMA AVENAUE THE TUBE, 1/39, DATANEPRima 47301 PETALING JAYA SELANGOR DE",
+    "tax_number": "001656262656",
+    "line_items": [
+        {
+            "description": "P/S #03 A INV-NO. 2003160418000001",
+            "quantity": 22,
+            "unit_price": "10/0",
+            "amount": "8:21"
+        }
+    ],
+    "total": "6.00",
+    "tax_amount": "0.40",
+    "service_charge": null
+}

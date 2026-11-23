@@ -1,0 +1,23 @@
+{
+    "company": "TANJONGHAS BOOKCENTRE (PJ) SDN BHD",
+    "date": "02/24/2017",
+    "address": "LOT F15, GIANT BANDAR PUTERI JALAN PUTERI 1/1, BODR PUTERI 47180 830864",
+    "tax_number": "60214703368",
+    "line_items": [
+        {
+            "description": "INK CHINESE KIN'S ASTAR",
+            "quantity": 1,
+            "unit_price": "2.30",
+            "amount": "2.30"
+        },
+        {
+            "description": "DOLPHIN PURE GOAT CHINESE",
+            "quantity": 1,
+            "unit_price": "2.00",
+            "amount": "2.00"
+        }
+    ],
+    "total": "4.30",
+    "tax_amount": "8.24",
+    "service_charge": null
+}

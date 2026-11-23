@@ -1,0 +1,23 @@
+{
+    "company": "THE GEOVENTURE (FREEDOM OPTIMUM SDN BHD)",
+    "date": "6/4/2018",
+    "address": "1122485-W",
+    "tax_number": "001699237888",
+    "line_items": [
+        {
+            "description": "S SPECIAL TG TOWER 01",
+            "quantity": 1,
+            "unit_price": "75.47",
+            "amount": "75.47"
+        },
+        {
+            "description": "ICOED CAFE LATTE BNA22",
+            "quantity": 1,
+            "unit_price": "8.58",
+            "amount": "8.58"
+        }
+    ],
+    "total": "98.00",
+    "tax_amount": "5.54",
+    "service_charge": "8.41"
+}

@@ -1,0 +1,1 @@
+ {"company":"MRT","date":"18/06/2018","address":"NO.1 JALAN PJU IA/46, OFF JALAN LAPANGAN TERBANG SUBANG PETALING JAYA SELANGOR 47301","tax_number":"001345261568","line_items":[{"description":"BALANCE BEFORE","quantity":30,"unit_price":"1.90","amount":"1.90"}],"total":"30.00","tax_amount":"0.00","service_charge":null}

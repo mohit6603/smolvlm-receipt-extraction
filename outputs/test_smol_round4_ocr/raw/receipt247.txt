@@ -1,0 +1,1 @@
+ {"company":"HINDICRAFT & TAI TAI","date":"27/03/2018","address":"19, JALAN KANCIL, OFF JALAN PUDU, 100 KUALA LUMPUR MALAYSIA","tax_number":"0019&853276","line_items":[{"description":"NONA M ACRYI YARN","quantity":10,"unit_price":"13.00","amount":"130.00"}],"total":"122.64","tax_amount":"7.36","service_charge":null}

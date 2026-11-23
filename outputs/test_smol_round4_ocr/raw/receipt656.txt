@@ -1,0 +1,1 @@
+ {"company":"PASARAYA BORONG PINTAŘ SDN BHD","date":"14/03/2018","address":"NO 19-G&19-1&19-2 JALAN TASIKUTAMA 4, MEDAN NIAGA TASIK DAMAI","tax_number":"000089555","line_items":[{"description":"GB CR-CORN","quantity":1,"unit_price":"0.90","amount":"0.90"}],"total":"0.90","tax_amount":"0.90","service_charge":null}

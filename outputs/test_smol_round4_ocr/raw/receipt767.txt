@@ -1,0 +1,1 @@
+ {"company":"GUARDIAN YUILD AND BEAUTY SDN BHD","date":"01/01/18","address":"NO.8 & 10, FOLARIS MOUNT KIARA JLN SOLARIS 5","tax_number":"000899874816","line_items":[{"description":"121092943 FREEMAN BK/CH 60Z","quantity":null,"unit_price":null,"amount":"22.44"}],"total":"22.45","tax_amount":"1.27","service_charge":null}

@@ -1,0 +1,47 @@
+{
+    "company": "KEDAI UBAT & RUNCIT HONG",
+    "date": "24/12/18",
+    "address": "NO8,JALAN LANG KUNING, KEPONG BARU, 32100 KULAYA LUMPUR",
+    "tax_number": "002006 l43436",
+    "line_items": [
+        {
+            "description": "YIJIN PLAN",
+            "quantity": 1,
+            "unit_price": "2.83",
+            "amount": "3.00"
+        },
+        {
+            "description": "TLAN QI",
+            "quantity": 1,
+            "unit_price": "18.87",
+            "amount": "20.00"
+        },
+        {
+            "description": "GARDENIA CR-CHOCLT",
+            "quantity": 1,
+            "unit_price": "0.85",
+            "amount": "0.85"
+        },
+        {
+            "description": "MAS&IMO DUE-COFFEE",
+            "quantity": 1,
+            "unit_price": "0.83",
+            "amount": "0.83"
+        },
+        {
+            "description": "MASSIMO DUE-COFFEE",
+            "quantity": 1,
+            "unit_price": "0.85",
+            "amount": "0.85"
+        },
+        {
+            "description": "MAS&IMO DUE-COFFEE",
+            "quantity": 1,
+            "unit_price": "0.83",
+            "amount": "0.85"
+        }
+    ],
+    "total": "24.10",
+    "tax_amount": "1.43",
+    "service_charge": null
+}

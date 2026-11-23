@@ -1,0 +1,17 @@
+{
+    "company": "GUARDIAN HEALTH AND BEAUTY SDN BHD",
+    "date": "09/03/2018",
+    "address": "121048373 GH UR PLS 100+20",
+    "tax_number": "00089987486",
+    "line_items": [
+        {
+            "description": "GON DR WR PLS 100+20",
+            "quantity": null,
+            "unit_price": null,
+            "amount": "9.95"
+        }
+    ],
+    "total": "9.95",
+    "tax_amount": "0.56",
+    "service_charge": null
+}

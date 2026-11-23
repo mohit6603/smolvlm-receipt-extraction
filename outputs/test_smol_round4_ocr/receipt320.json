@@ -1,0 +1,23 @@
+{
+    "company": "MAXINCOME RESOURCES SDN BHD",
+    "date": "16/04/2018",
+    "address": "NO 16A, JALAN ASTAKA U/83, BUKIT JELUTONG, 40150 SHAH AAM, SELANGOR, D.E",
+    "tax_number": "00023122",
+    "line_items": [
+        {
+            "description": "MARLBOROMEGAICEBLOCKBOX",
+            "quantity": null,
+            "unit_price": null,
+            "amount": "17.00"
+        },
+        {
+            "description": "ALLADDIN SILK LLOGO 2.58",
+            "quantity": null,
+            "unit_price": null,
+            "amount": "1.80"
+        }
+    ],
+    "total": "18.80",
+    "tax_amount": "1.06",
+    "service_charge": null
+}

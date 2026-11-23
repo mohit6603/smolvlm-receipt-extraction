@@ -1,0 +1,1 @@
+ {"company":"UNIT G-SB,"date":"27/03/2016","address":"NO 21, JALAN PINGANG, 50450 KUALA LUMPUR, MALAYSIA","tax_number":"002121732098","line_items":[{"description":"PLASIC LAMINATION A","quantity":2,"unit_price":"2.00","amount":"4.24"},{"description":"A4 COL SIMILAR 80GS","quantity":2,"unit_price":"2.00","amount":"4.24"}],"total":"8.48","tax_amount":"0.48","service_charge":null}
