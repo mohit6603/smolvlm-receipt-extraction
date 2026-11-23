@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Receipt Reader</title>
+<style>
+  :root {
+    --bg: #f6f7f9; --card: #ffffff; --ink: #16181d; --muted: #5d6470; --line: #e3e6eb;
+    --accent: #1f6feb; --accent-ink: #ffffff; --ok: #1a7f37; --warn: #b35900; --bad: #c62828; --chip: #eef2f7;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #0f1115; --card: #171a21; --ink: #e8eaee; --muted: #9aa3b2; --line: #2a2f3a;
+            --accent: #4c8dff; --accent-ink: #0b0d12; --ok: #3fb950; --warn: #e3a03a; --bad: #ff6b6b; --chip: #222733; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  header { padding: 18px 20px 6px; max-width: 1180px; margin: 0 auto; }
+  h1 { font-size: 20px; margin: 0; letter-spacing: -0.01em; }
+  .sub { color: var(--muted); font-size: 13px; margin-top: 2px; }
+  main { max-width: 1180px; margin: 0 auto; padding: 12px 16px 40px; display: grid; gap: 16px; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+  @media (max-width: 860px) { main { grid-template-columns: 1fr; } }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px; }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  select, button, .file { font: inherit; border-radius: 10px; border: 1px solid var(--line); background: var(--card); color: var(--ink); padding: 9px 12px; }
+  button.primary, .file { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); cursor: pointer; font-weight: 600; }
+  button:disabled { opacity: .5; cursor: default; }
+  .file input { display: none; }
+  .imgbox { margin-top: 12px; border-radius: 10px; overflow: auto; max-height: 72vh; background: var(--chip); display: grid; place-items: center; min-height: 220px; }
+  .imgbox img { max-width: 100%; display: block; }
+  .imgbox .empty { color: var(--muted); padding: 30px; text-align: center; }
+  .status { margin-top: 10px; font-size: 13px; color: var(--muted); min-height: 20px; }
+  .chips { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+  .chip { background: var(--chip); border-radius: 999px; padding: 3px 10px; font-size: 12px; color: var(--muted); }
+  .chip.ok { color: var(--ok); } .chip.bad { color: var(--bad); } .chip.warn { color: var(--warn); }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 12px; }
+  @media (max-width: 520px) { .grid { grid-template-columns: 1fr; } }
+  label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; font-weight: 600; letter-spacing: .02em; text-transform: uppercase; }
+  input.f, textarea.f { width: 100%; font: inherit; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 9px; padding: 8px 10px; }
+  textarea.f { min-height: 64px; resize: vertical; }
+  .wide { grid-column: 1 / -1; }
+  input.f:focus, textarea.f:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
+  .edited { border-color: var(--warn) !important; }
+  h2 { font-size: 14px; margin: 18px 0 8px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+  table { width: 100%; border-collapse: collapse; }
+  th { text-align: left; font-size: 12px; color: var(--muted); font-weight: 600; padding: 4px 6px; border-bottom: 1px solid var(--line); }
+  td { padding: 3px 4px; border-bottom: 1px solid var(--line); }
+  td input { width: 100%; font: inherit; color: var(--ink); background: transparent; border: 1px solid transparent; border-radius: 6px; padding: 5px 6px; }
+  td input:focus { border-color: var(--accent); outline: none; background: var(--bg); }
+  td.num input { text-align: right; }
+  .x { border: none; background: none; color: var(--muted); cursor: pointer; font-size: 16px; padding: 4px 8px; }
+  details { margin-top: 12px; border-top: 1px solid var(--line); padding-top: 10px; }
+  summary { cursor: pointer; color: var(--muted); font-size: 13px; font-weight: 600; }
+  pre { white-space: pre-wrap; word-break: break-word; background: var(--bg); border: 1px solid var(--line); border-radius: 9px; padding: 10px; font-size: 12.5px; max-height: 320px; overflow: auto; }
+  .err { color: var(--bad); font-weight: 600; }
+  .spinner { display: inline-block; width: 14px; height: 14px; border: 2px solid var(--line); border-top-color: var(--accent); border-radius: 50%; animation: spin .8s linear infinite; vertical-align: -2px; margin-right: 6px; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Receipt Reader</h1>
+  <div class="sub" id="modelinfo">SmolVLM-256M, fine-tuned on this project's receipts. Runs on this Mac.</div>
+</header>
+<main>
+  <section class="card">
+    <div class="row">
+      <select id="sample"><option value="">Kept-aside test receipts…</option></select>
+      <button class="primary" id="runSample" disabled>Extract</button>
+      <label class="file">Upload / take photo<input type="file" id="file" accept="image/*" capture="environment"></label>
+    </div>
+    <div class="imgbox" id="imgbox"><div class="empty">Pick a receipt or upload a photo</div></div>
+    <div class="status" id="status"></div>
+  </section>
+  <section class="card">
+    <div class="chips" id="chips"></div>
+    <div class="grid" id="form">
+      <div class="wide"><label for="company">Company</label><input class="f" id="company"></div>
+      <div><label for="date">Date</label><input class="f" id="date"></div>
+      <div><label for="tax_number">Tax number</label><input class="f" id="tax_number"></div>
+      <div class="wide"><label for="address">Address</label><textarea class="f" id="address"></textarea></div>
+      <div><label for="total">Total</label><input class="f" id="total" inputmode="decimal"></div>
+      <div><label for="tax_amount">Tax amount</label><input class="f" id="tax_amount" inputmode="decimal"></div>
+      <div><label for="service_charge">Service charge</label><input class="f" id="service_charge" inputmode="decimal"></div>
+    </div>
+    <h2>Line items</h2>
+    <table>
+      <thead><tr><th style="width:52%">Description</th><th>Qty</th><th>Unit price</th><th>Amount</th><th></th></tr></thead>
+      <tbody id="items"></tbody>
+    </table>
+    <div class="row" style="margin-top:8px"><button id="addItem">+ Add item</button><button id="copy">Copy JSON</button></div>
+    <details><summary>JSON (with your edits)</summary><pre id="json"></pre></details>
+    <details><summary>OCR text given to the model</summary><pre id="ocr"></pre></details>
+    <details><summary>Model output (raw)</summary><pre id="raw"></pre></details>
+  </section>
+</main>
+<script>
+const FIELDS = ["company", "date", "address", "tax_number", "total", "tax_amount", "service_charge"];
+const ITEM = ["description", "quantity", "unit_price", "amount"];
+const $ = (id) => document.getElementById(id);
+let original = null;
+
+function setStatus(html) { $("status").innerHTML = html; }
+function chips(list) { $("chips").innerHTML = list.map(([t, c]) => `<span class="chip ${c || ""}">${t}</span>`).join(""); }
+function showImage(url) { $("imgbox").innerHTML = `<img alt="receipt" src="${url}">`; }
+
+function itemRow(it = {}) {
+  const tr = document.createElement("tr");
+  tr.innerHTML = ITEM.map((k, i) => `<td class="${i ? "num" : ""}"><input data-k="${k}" value="${(it[k] ?? "").toString().replace(/"/g, "&quot;")}"></td>`).join("")
+    + `<td><button class="x" title="Remove">×</button></td>`;
+  tr.querySelector(".x").onclick = () => { tr.remove(); refreshJson(); };
+  tr.querySelectorAll("input").forEach((el) => el.oninput = refreshJson);
+  return tr;
+}
+
+function current() {
+  const out = {};
+  for (const k of FIELDS) { const v = $(k).value.trim(); out[k] = v === "" ? null : v; }
+  out.line_items = [...$("items").querySelectorAll("tr")].map((tr) => {
+    const it = {};
+    tr.querySelectorAll("input").forEach((el) => { const v = el.value.trim(); it[el.dataset.k] = v === "" ? null : (el.dataset.k === "quantity" && /^\d+$/.test(v) ? Number(v) : v); });
+    return it;
+  });
+  const order = ["company", "date", "address", "tax_number", "line_items", "total", "tax_amount", "service_charge"];
+  return Object.fromEntries(order.map((k) => [k, out[k]]));
+}
+
+function refreshJson() {
+  $("json").textContent = JSON.stringify(current(), null, 2);
+  if (!original) return;
+  for (const k of FIELDS) $(k).classList.toggle("edited", ($(k).value.trim() || null) !== (original[k] == null ? null : String(original[k])));
+}
+
+function fill(fields) {
+  original = fields;
+  for (const k of FIELDS) { $(k).value = fields && fields[k] != null ? fields[k] : ""; $(k).classList.remove("edited"); }
+  $("items").innerHTML = "";
+  ((fields && fields.line_items) || []).forEach((it) => $("items").appendChild(itemRow(it)));
+  refreshJson();
+}
+
+function show(res) {
+  showImage(res.image_url);
+  fill(res.fields);
+  $("ocr").textContent = res.ocr_text || "(no OCR text)";
+  $("raw").textContent = res.raw;
+  const c = [[res.valid ? "valid JSON" : "invalid JSON", res.valid ? "ok" : "bad"], [`model ${res.model_seconds} s`]];
+  if (res.ocr_seconds != null) c.push([`OCR ${res.ocr_seconds} s`]);
+  c.push([res.ocr_source || ""]);
+  if (res.error && res.valid) c.push([res.error, "warn"]);
+  chips(c);
+  setStatus(res.valid ? `Done: ${res.name}. Fields are editable; changed fields are outlined.`
+                      : `<span class="err">The model's answer is not valid JSON (${res.error}).</span> Fill the fields by hand; the raw output is below.`);
+}
+
+async function call(url, opts) {
+  setStatus(`<span class="spinner"></span>Reading the receipt…`);
+  $("runSample").disabled = true;
+  try {
+    const r = await fetch(url, opts);
+    const res = await r.json();
+    if (!r.ok) throw new Error(res.error || r.statusText);
+    show(res);
+  } catch (e) { setStatus(`<span class="err">Error: ${e.message}</span>`); }
+  finally { $("runSample").disabled = !$("sample").value; }
+}
+
+$("sample").onchange = () => { const n = $("sample").value; $("runSample").disabled = !n; if (n) showImage(`/img/sample/${n}.jpg`); };
+$("runSample").onclick = () => call("/api/extract/sample", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ name: $("sample").value }) });
+$("file").onchange = () => {
+  const f = $("file").files[0]; if (!f) return;
+  showImage(URL.createObjectURL(f));
+  call("/api/extract/upload", { method: "POST", headers: { "Content-Type": f.type || "application/octet-stream" }, body: f });
+  $("file").value = "";
+};
+$("addItem").onclick = () => { $("items").appendChild(itemRow()); refreshJson(); };
+$("copy").onclick = async () => { try { await navigator.clipboard.writeText(JSON.stringify(current(), null, 2)); setStatus("JSON copied."); } catch { setStatus("Copy failed: select the JSON below instead."); } };
+FIELDS.forEach((k) => $(k).oninput = refreshJson);
+
+fetch("/api/info").then((r) => r.json()).then((info) => {
+  $("modelinfo").textContent = `SmolVLM-256M fine-tuned (${info.model}), OCR: ${info.ocr === "txt" ? "RapidOCR row text" : "none"}, ${info.device.toUpperCase()}, longest edge ${info.longest_edge}. Runs on this Mac.`;
+  info.samples.forEach((n) => { const o = document.createElement("option"); o.value = n; o.textContent = n; $("sample").appendChild(o); });
+  if (!info.rapidocr && info.ocr === "txt") $("file").closest("label").title = "RapidOCR is not installed (.venv-ocr)";
+}).catch(() => setStatus(`<span class="err">The server is not reachable.</span>`));
+</script>
+</body>
+</html>
