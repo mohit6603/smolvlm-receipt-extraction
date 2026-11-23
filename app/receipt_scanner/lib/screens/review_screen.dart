@@ -143,7 +143,7 @@ class _ReviewScreenState extends State<ReviewScreen> {
               const Text('Text read from the photo', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
               const SizedBox(height: 4),
               Text(
-                'Read in ${(widget.result!.elapsed.inMilliseconds / 1000).toStringAsFixed(1)} s on this phone.',
+                'Read in ${(widget.result!.elapsed.inMilliseconds / 1000).toStringAsFixed(1)} s ${widget.result!.where}.',
                 style: const TextStyle(fontSize: 12, color: AppColors.muted),
               ),
               const SizedBox(height: 12),

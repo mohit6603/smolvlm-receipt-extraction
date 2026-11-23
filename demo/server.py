@@ -2,7 +2,7 @@
 as an editable form.
 
 Usage (from the project folder):
-    caffeinate -i -s .venv/bin/python demo/server.py --model models/ft/full256_rapidocr_2560_5ep/epochN
+    caffeinate -i -s .venv/bin/python demo/server.py --model models/ft/full256_rapidocr_2560_5ep/epoch4
     then open http://127.0.0.1:8000 in a browser on this Mac.
     --host 0.0.0.0 also lets a phone on the same Wi-Fi open http://<this Mac's IP>:8000 (and use its camera).
     --ocr none runs a model trained without OCR text (round 2: models/ft/full_vision_2560_5ep/epoch5).
@@ -110,12 +110,29 @@ def make_handler(engine, info):
                     return self.send(200, f.read_bytes(), "image/jpeg")
             return self.send(404, {"error": "not found"})
 
+        def read_body(self):
+            """The request body, with Content-Length or chunked transfer encoding (Dart's HttpClient default)."""
+            if "chunked" in (self.headers.get("Transfer-Encoding") or "").lower():
+                parts, total = [], 0
+                while True:
+                    size = int(self.rfile.readline().split(b";")[0].strip() or b"0", 16)
+                    if size == 0:
+                        while self.rfile.readline() not in (b"\r\n", b"\n", b""):
+                            pass
+                        return b"".join(parts)
+                    total += size
+                    if total > MAX_UPLOAD:
+                        return None
+                    parts.append(self.rfile.read(size))
+                    self.rfile.readline()
+            n = int(self.headers.get("Content-Length") or 0)
+            return None if n > MAX_UPLOAD else self.rfile.read(n)
+
         def do_POST(self):
             try:
-                n = int(self.headers.get("Content-Length") or 0)
-                if n > MAX_UPLOAD:
+                body = self.read_body()
+                if body is None:
                     return self.send(413, {"error": "image larger than 25 MB"})
-                body = self.rfile.read(n)
                 if self.path == "/api/extract/sample":
                     name = json.loads(body or b"{}").get("name")
                     if name not in SAMPLES:

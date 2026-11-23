@@ -18,7 +18,7 @@ class CameraScreen extends StatefulWidget {
 class _CameraScreenState extends State<CameraScreen> with WidgetsBindingObserver {
   CameraController? _controller;
   final ImagePicker _picker = ImagePicker();
-  final ReceiptExtractor _extractor = MlKitExtractor();
+  final ReceiptExtractor _extractor = defaultExtractor();
   bool _busy = false;
   bool _torch = false;
   String? _cameraMessage;
@@ -113,6 +113,7 @@ class _CameraScreenState extends State<CameraScreen> with WidgetsBindingObserver
     try {
       final result = await _extractor.extract(path);
       if (!mounted) return;
+      if (result.note != null) _toast(result.note!);
       final saved = await Navigator.of(context).push<bool>(
         MaterialPageRoute(builder: (_) => ReviewScreen(result: result)),
       );

@@ -10,11 +10,11 @@ model, and the answer is checked and cleaned by the same code. Nothing leaves th
 # once: RapidOCR for new photos, in its own environment (the project's .venv stays as it is)
 python3.13 -m venv .venv-ocr && .venv-ocr/bin/pip install rapidocr onnxruntime
 
-caffeinate -i -s .venv/bin/python demo/server.py --model models/ft/full256_rapidocr_2560_5ep/epochN
+caffeinate -i -s .venv/bin/python demo/server.py --model models/ft/full256_rapidocr_2560_5ep/epoch4
 # wait for "ready: http://127.0.0.1:8000"
 ```
 
-- `epochN`: the epoch chosen in `FINAL_CONFIG_ROUND5.md`.
+- `epoch4`: the round-5 model frozen in `FINAL_CONFIG_ROUND5.md` (test: 90.36% overall on 360 receipts).
 - A model trained without OCR text (round 2) runs with `--model models/ft/full_vision_2560_5ep/epoch5 --ocr none`.
 - `--host 0.0.0.0` also lets a phone on the same Wi-Fi open `http://<this Mac's IP>:8000`, so it can use the phone
   camera. Office Wi-Fi often blocks this; the USB route below avoids it.
