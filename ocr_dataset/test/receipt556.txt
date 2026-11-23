@@ -1,0 +1,23 @@
+RESTORAN WAN SHENG
+002043319-W
+No.2, Jalan Temenggung 19/9,
+Seksyen 9, Bandar Mahkota Cheras,
+43200Cheras, Selangor
+GST REG NO: 001335787520
+Tax  Invoice
+INV No.: 1188875 Cashier: Nicole
+Date  12-06-201817:46:16
+Descr ipt ion  Qty  U.price  Total TAX
+Teh (B)
+1 x  2.10  2.10 ZRL
+Cham (B)
+1x  2.10  2.10ZRL
+Take Away
+2 x  0.20  0.40 ZRL
+Total QTY: 4
+Total (ExcludingGST):  4.60
+Total (Inclusive of GST):  4.60
+TOTAL:  4.60
+CASH :  4.60
+GST Summary  Amount(RM)  Tax(RM)
+ZRL  (@ 0%)  4.60  0.00

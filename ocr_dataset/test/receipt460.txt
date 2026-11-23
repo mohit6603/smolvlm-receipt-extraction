@@ -1,0 +1,37 @@
+A05117
+OLD TOWN WHITE COFFE
+Old Town Kopitiam Sdn Bhd
+(716269-X)
+No,35, Jalan Kebudayaan 8,
+Taman University,81300 Skudai, Johor
+Tel:07-5550139
+OUTLET: J18 TAMAN UNIVERSITY
+MHNTA
+GST ID:000801587200
+2 COUNTER1  2003 RAJAN
+Check:24382  Cover:2
+05 May 18 18:06:40
+Table:20
+---- Dine In
+ST15  10.28 S
+DN3 Dry Curry EN  S
+TF16 (H) Soya MIIk  S
+LB2 Spring Roll Bkt  5 19 S
+FS2 Org Yog Smot  8.96 S
+Sub Total  24.43
+10% Srv Chg:  2.45
+GST @6%  1.61
+Total:  28.49
+Rounding:  0.01
+Total:  28.50
+Paid:  50.00
+CASH  50.00
+Change Due:  21.50
+INCLUSIVE  00 0  本
+---4004 CLOSED 05 May 18 20:16:19-
+THANK YOU
+PLEASE COME AGAIN
+GST @6% included in total
+GSTSummary  Amount(RM)  GST(RM)
+S=GST 06%: 26.88  1.61
+Z=GST 00%: 0.00  0.00

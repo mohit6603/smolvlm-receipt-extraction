@@ -1,0 +1,30 @@
+YHM Aeon Tebrau City  A03064
+S117, Second Floor,
+Aeon Tebrau City,
+1, Jalan Desa Tebrau,
+Taman Desa Tebrau,
+81100 Johor Bahru, Johor.
+002105827328
+* TAX INVOICE *
+Order No.  Receipt No.:003-1220845  Cashier  :Cashier  1000249 11/03/2018 07:09 PM  Pax:
+Eat in
+Iteni  Qty  U.Price  Ánount Tax
+Green Tea  FG-A00019  1  1.50  1.50 SR
+FG-Y00030  1  12.80  12.80  SR
+Yakiniku Bowl R
+FG-Y00183  2  15.80  31.60  SR
+Negi Tama Beef Bowi R
+Miso/Wakame+Green Tea  FG-Y00102  3.60  3.80  SR
+Miso Soup  FG-Y00264  0.00  0.00 SR
+SubTotal  49.70
+Total  49.70
+TOTAL:MYR  Total Excluded Tax  49.70  46.90
+2.60
+Payment Details
+Cash  50.00
+Cash Change  0.0
+Tax Summary
+Tax Code %  Amount(WYR)  Tax(MYR)
+SR  6  46.90  2.80
+**** Thank You ****
+Please Come Again.

@@ -105,3 +105,20 @@ def ocr_lines_text(doc, tokenizer=None, max_tokens=None):
 def ocr_prompt(prompt, doc, tokenizer=None, max_tokens=None):
     """The OCR block first, then the instruction; the image comes before both in the chat turn."""
     return f"{OCR_HEADER}\n{ocr_lines_text(doc, tokenizer, max_tokens)}\n\n{prompt}"
+
+
+# ---- OCR row text in the prompt (round 5: the user's RapidOCR text, ocr_dataset/<split>/<name>.txt) ----
+OCR_TXT_FORMAT = "ocr-rows-txt-v1"
+OCR_TXT_HEADER = "Text found by OCR, one row of the receipt per line (the OCR can be wrong):"
+
+
+def ocr_txt_prompt(prompt, text, tokenizer=None, max_tokens=None):
+    """The OCR text as given (one receipt row per line, the pieces of a row joined by two spaces; trailing spaces and
+    leading/trailing blank lines removed), then the instruction; the image comes before both in the chat turn. With
+    tokenizer and max_tokens, rows are dropped from the bottom until the text fits (no train receipt needs it at 3072:
+    the longest has 961 tokens)."""
+    rows = [r.rstrip() for r in text.strip("\n").splitlines()]
+    if tokenizer is not None and max_tokens:
+        while rows and len(tokenizer("\n".join(rows), add_special_tokens=False)["input_ids"]) > max_tokens:
+            rows.pop()
+    return f"{OCR_TXT_HEADER}\n" + "\n".join(rows) + f"\n\n{prompt}"

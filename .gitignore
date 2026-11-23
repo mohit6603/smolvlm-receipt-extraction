@@ -22,3 +22,4 @@ finetune_ocr/
 
 # Console logs of long runs (timing.csv and train_log.csv keep the numbers)
 *.log
+finetune_ocr5/

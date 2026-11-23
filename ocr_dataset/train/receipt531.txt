@@ -1,0 +1,49 @@
+A06069.
+GRANDMA HOMES RESTAURANT
+(JM0840871-W)
+NO. 3 & 5, JALAN PERMAS 11,
+BANDAR BARU PERMAS JAYA,
+81750 MASAI,
+JOHOR
+GST ID :
+TAX INVOICE
+Receipt #:  CS00001615  Table:  12
+Staff:  Date:  13/06/2018
+Cashier:  USER  Time:  19:47:00
+Dencrip.ion  Qty  Price  Amt  Tax
+4  3.50  14.00  SR-
+3.00  3.00  SR-
+3.00  3.00  SR-
+8.00  8.00  SR-
+2.50  2.50  SR-
+34.00  34.00  SR-
+35.00  35.00  SR-
+28.00  28.00  SR-
+(OFFER)  12.90  12.90  SR-
+108.00  108.00  SR-
+85.00  85.00  SR-
+52.00  52.00  SR-
+24.00  24.00  SR-
+2.50  2.50  SR-
+(OFFER)  1  12.90  12.90  SR-
+1  4.50  4.50  SR-
+T02  2  17.50  35.00  SR-
+1  3,00  3.00  SR-
+1  3.00  3.00  SR-
+1  3.00  3.00  SR-
+Total:  2  473.30
+Total Sales (Excluding GST) :  473.30
+Discount :  0.00
+Service Charge  0.00
+Total GST :  0.00
+Rounding :  0.00
+Total Sales (Inclusive of GST)  473.30
+CASH  500.00
+CHANGE  26.70
+GST SUMMARY
+Tax Code  %  Amt (RM)  Tax (RM)
+SR-0  0  473.30  0.00
+Total :  473.30  0.00
+# indicated this tax code belong to service
+charges.
+GOODS SOLD ARE NOT RETURNABLE, THANK YOU.

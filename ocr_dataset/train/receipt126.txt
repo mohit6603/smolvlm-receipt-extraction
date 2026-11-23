@@ -1,0 +1,29 @@
+31802.01.6
+SYARIKAT PERNIAGAAN GIN KEE
+(81109-A)
+NO 290, JALANAIR PANAS.
+SETAPAK,
+53200, KUALA LUMPUR.
+TEL:03-40210276
+GST ID:000750673920
+SIMPLIFIED TAXINVOICE
+CASH
+Doc No.  CS00012693  Date:  12/01/2018
+Cashier  USER  Time:  13:02:00
+Salesperson  Ref. :
+Item  Qty  S/Price  Amount  Tax
+3483  1  795  7.95  SR
+11/2" SANCORA PAINT BRUSH
+Total Qty:  1  7.95
+Total Sales (Excluding GST):  7.50
+Discount  0.00
+Total GST  0.45
+Rounding  0.00
+Total Sales (Inclusive of GST) :  7.95
+CASH :  7.95
+0.00
+G
+I  Amt (RM)  Tax(RM)
+S  6  7.50  045
+Total:  7.50  0.45
+GCODS SOLD  ARE NOT RETURNABLE THANK YOU

@@ -1,0 +1,32 @@
+MRT
+aperatad by
+rapidkL
+TAX INVOICE
+RAPID RAIL SUNBHD
+No.1 JALAN PJU 1AV46,
+OFF JALAN LAPANGAN TERBANG SUBANG
+PETALING JAYA SELANGOR 47301
+GST Reg. No: 001345261568
+OTP Sale receipt
+TSC:22MG00SUBS---11002
+Agent ID : 114500
+SHIFT ID:38599
+Transaction: 89
+Date:18/06/2018 08:18.00
+Description  Quantity Amount  Tax
+(RM)  code
+Media nb  3097352783
+Balance before  RM 1.90
+Balance after  RM 31.40
+TNG Reload RM 30  1  RM 29.50  ES
+Reload Fee  1  RM 0.50  SR
+Total  RM 30.00
+Rounding  RM 0.00
+Including GST  RM 0.00
+GST Summary  Amount  GST
+SR=GST 0.00%:  RM 0.50  RM 0.00
+ES=GST 0.00%  RM 29.50  RM 0.00
+Payment mode  Amount
+Cash  RM 30.00
+Please retain receipt for reference  文大大
+Date printed 18/06/2018 08:18:01  JK

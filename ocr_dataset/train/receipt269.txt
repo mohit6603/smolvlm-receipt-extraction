@@ -1,0 +1,23 @@
+%0 = 7  4.00  00
+NIVOV S ISIA OU ON NOK YNAI
+Cashier [P.NISANTHI]  Machine [003]
+[19/06/17] [11:37]
+FIVE  STAR CASH & CARRY
+(1365663-P)
+G.23 & G.22, Plaza Seri Setia,
+No.1 Jalan SS 9/1, 47300 PJ, Selangor.
+Tel/Fax : 603-7877 9712  (POS 3)
+(GST No.: 000610435072)
+INVOICE
+RECEIPT NO.[00550388]  19/06/17 11:43
+9555339300051  X  ←  45.00 S
+[AKS]APPALAM 3KG
+Quantity Out : 1  oX
+NET  TOTAL  45.00
+CASH  45.00
+GST Summary  Amount(RM)  Tax(RM)
+S = 6%  42.45  2.55
+Z = 0%  0.00  0.00
+...THANK YOU AND DO VISIT US AGAIN..
+Cashier [P.NISANTHI]  Machine [003]
+[19/06/17] [11:43]

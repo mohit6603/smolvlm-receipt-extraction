@@ -1,0 +1,39 @@
+Vorsar  25iux1.
+31
+**TAX INVOICE**
+Kechara Oasis
+Kechara Vegetarian Restaurant S/B
+(835643-A)
+63&67-P1, Block D,
+The Suite, Jaya One,
+No.72A, Jalan Universiti,
+46200,Petaling Jaya, Selangor.
+Te1:03-79681818
+GST ID : (000619970560)
+*F  Receipt *
+Check 21485-00  15/05/18 13:06
+Table31  2 Guest(s) Teh Guat Hee
+Butter Mushrooms (S)  1  16.80S
+Mix Vegetable Curry (S)  1  15.80S
+Brown Rice  1  3.00S
+Plain Water (Hot)  1  1.00S
+Longan Sea Coconut (S (Bar))  1  6.80S
+Special Day Set Lunch  1  11.90S
+Bak Kut Teh  1
+Chinese Tea (Hot)  1
+1
+Sub-total  55.30
+Service Charge  5.53
+GST at 6%  3.65
+Total  64.50
+GST Taxable Amt  60.83
+GST 6%  3.65
+Zero Taxable Amt  0.00
+Stn 0115/05/18 13:07:00
+Payment 0000003  Check 21485-00
+Bill Amt  64.50
+Bill Amt  Tips  Pay Amt
+CASH  64.50  0.00  100.00
+Change  -35.50
+M
+Thank You! Please Come Again!

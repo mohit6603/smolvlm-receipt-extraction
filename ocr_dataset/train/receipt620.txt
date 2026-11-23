@@ -1,0 +1,35 @@
+ONE ONE THREE SEAFOOD RESTAURANT SDN BHD
+(1120908-M)
+NO.1, TAMAN SRI DENGKIL, JALAN AIR HITAM
+43800 DENGKIL, SELANGOR.
+(GST Reg. No : 000670224384)
+Tax Invoice
+Table 33
+Bi11#:V001-541021  Order#: 141126
+Date  23-06-2018 20:52:16
+Cashier: 113 CASHIER  Pax(s):  0
+Qty  Description  Total TAX
+1  D  30.00 SR
+Yam Iten
+1  D  30.00SR
+S.Soup Lala Item (XL)
+1  D 77.00 SR
+Fish Item
+1  D  15.00 SR
+Omellete Item
+1  D  7,50 SR
+White Rice
+1  D  15.00 SR
+Vege Item (M)
+1  D  5.00 SR
+Beverage
+Total (Excluding GST):  179.50
+Total (Inclusiveof GST):  179.50
+TOTAL:  179.50
+Closed: 1  23-06-2018  21:29:23
+Server: 113 CASHIER
+CASH :  179.50
+GST Sumnary  Amount(RM)  Tax(RM)
+SR  (@ 0%)  179.50  0.00
+**** Thank You ****
+Please Come Again

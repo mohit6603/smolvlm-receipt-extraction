@@ -1,0 +1,28 @@
+V d ey
+lot T-015b, Level 3,
+Mid Valley City,
+L ngkaran Syed Putra,
+59201 Kuala Lumpur Malaysia.
+002105827328
+* TAX INVOICE *
+Ord  0.  1000758 15/12/2017 08:00 PM
+Rece pt No.:001-1402935  Pax:  1
+Cashier  :Ca:hier
+Eat In
+Item  Q1y  U.Price  Amount Tax
+FG-H00030  一  3.80  3.80  3R
+Karaage
+FG-H00088  一  17.80  17.80  SR
+ntm Beef Bukkale L
+SubTotal  21.60
+Total  21.60
+TOTAL:M'R  Total Excluded Tax  21.60  20.37
+123
+Payment Detail:
+Cas  22.00
+Cash-change  0.40
+TaxSummary
+Tax Code %  Amount(MYR)  Tax(MYR)
+SR  6  20.37  1.23
+*** Thank You ****
+Please Come Again

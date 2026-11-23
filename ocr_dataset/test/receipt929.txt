@@ -1,0 +1,25 @@
+3180502
+Super Ninety Nine Sdn.Bhd.
+(619657-U)
+No.3343, Ground Floor, Jalan 18/32,
+Taman Sri Serdang,
+43300 Seri Kembangan,
+603-9545 1212
+GST Reg No: 001428234240
+Bill No  SD-126668
+Date  31/05/2018 12:43:21 PM
+Cashier  123
+Description  Qty  Price  Amount
+1  SR RED POLE  1  2.99  2.99
+Total:  2.99
+0.00
+Total Sales inclusive GST :  2.99
+Rounding Adjustment:  0.01
+Amount To Be Paid:  3.00
+Cash Received :  3.00
+GST Summary
+Tax Code  %  Taxable Amount  GST
+SR  6.00  2.82  0.17
+GST:  0.17
+* GST Include Item  CHECKED
+Thank You. Please Come Again.

@@ -1,0 +1,21 @@
+De Maximum Thai Express Sdn Bhd
+1241045-D
+Blk 2, Unit G1 & G2, Bestari Terrace,
+L.ot PTD 182908 & PTD 143216,
+Jalan Danga, Taman Nusa Bestari, 81300
+TAX INVOICE NO  6
+6485
+Date: 17/05/2018 10:54:21 PM
+Cashier: s201
+Waiter: ANJO
+Qty Code/Desc  Unit Price  Total RM
+D15  8.90  17.80
+THAI ICE TEA
+1  FR01  12.90  12.90
+BELACAN FRIED RICE
+Total Amount :  30.70
+Rounding Adj :  0.00
+Total Amount:  30.70
+TOTAL:  RM 30.70
+Type 2  Qty: 3  17/05/2018
+... Xposmart WiFiPOS Since 1985 ...

@@ -1,0 +1,24 @@
+e
+Kedai Uhat Dan Runcit CHONG HWA
+3, Jalan Perdana 5, Taman Indah Perdana,
+Kepong, 52100 KL.
+Telephone No, 03-62801198
+GST No. 001379917824
+Receipt:  33037
+Date:  Oct 3, 2016 12:16:25 PM
+Terminal:  CW01
+Served by:  Employee
+Item  Price  Qty  Value
+Liquid Medicine  RM33.90  x1  RM33.90
+Items count: 1
+Total Sales Incl, GST @ 6%  RM33.90
+Cash
+Tendered:  RM100.00
+Change:  RM66.10
+Nett of Tax:  RM31.98
+GST  6%:  RM1.92
+SR  RM31.98  RM1.92
+Standard Rated Tax  RM0.00  RM0.00
+ZR  RMO.00  RMO.00
+Zero Rated Tax (ZR  RMO.00  RMO.00
+Thank You

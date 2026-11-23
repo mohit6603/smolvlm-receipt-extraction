@@ -1,0 +1,25 @@
+IKANO HANDEL SDN BHD
+(1074617K)
+IKEA Cheras
+No 2A Jalan Cochrane
+Taman Maluri
+55100 KUALA LUMPUR
+GST No.: 000115154944
+TAX INVOICE
+S1ip: 000000001000140428
+Date:09/08/17
+Time:1:06
+Trans: 311140123  Staff:  96728
+Description  Amount TX
+30169728 BAGIS COAT-HANGER CH
+2 pc @ 4.90  9.80  SRM
+70350938 TEODORES CH  90.00 SR S
+Total RM Including GST 6%  99.80
+Rounding Adj.  0.00
+TotalRounded  08.66
+Mastercard  -99.80
+GST SR  6%  99.80  5.64
+Amt. Excl. GST  94.16
+No. of Items  3
+Thank you. Please come again.
+*T3620000011000140428*

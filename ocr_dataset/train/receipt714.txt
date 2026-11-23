@@ -1,0 +1,35 @@
+HENG KEE DELIGHTS BAK KUT  TEH.
+NO31, JALAN 3/62A,
+BANDAR MENJALARA
+KEPONG.52100KUALALUMPUR
+GSTNO:000403890176
+H/P: 016-6555553
+TAX INVOICE :TB011530
+TABLE:TAKE AWAY
+DATE:04/01/2018 7:42:10 AM
+TransaotionBy:admin
+EMS Reference:
+180104074210_TB011530_djf8537854+23
+DESCRIPTION  AMOUNT  AX
+2.00 X 17.00  34.00  SR
+Bak Kut Teh Soup (
+2.00 X 1.50  3.00  SR
+White Rice (B)
+1.00X4.00  4.00  SR
+Tofu(B)
+2.00 X 0.50  1.00  SR
+Chinese Tea/ Water
+Subtotal (GST Incl)  42.00
+Voucher Discount.  0.00
+Redeem Point Discount  0.00
+Deposit  0.00
+Rounding  0.00
+Total:  RM 42.00
+--Payment Summary--
+Cash  42.00
+Change  0.00
+--GST Summary--
+Amount(SR)  39.62
+Tax(SR)  2.38
+THANK YOU
+PLEASE COME AGAIN

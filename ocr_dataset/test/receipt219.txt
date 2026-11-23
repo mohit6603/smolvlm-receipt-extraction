@@ -1,0 +1,29 @@
+PRINT EXPERT SDN BHD
+(989625-A)
+NO 18, 20, 22, JALAN BUNGA TANJONG 2/16,
+40000 SHAH ALAM, SELANGOR
+TEL03-55250588
+GST ID:000886677504
+TAX INVOICE
+Receipt #:  CS00489817  Table:  13
+Staff:  ELYN  Date  12/01/2018
+Cashier  USER  Time  16:57:00
+Description  Qty  Price  Amt  Tax
+A4 CLR COPY  8  0.53  吃  SR
+Totai  8  4.24
+Total Sales (Excluding GST)  4.00
+Discount  0.00
+Service Charge  0.00
+Total GST  024
+Rounding  0.01
+Total Sales (inclusive of GST)  4.25
+CASH  4.30
+CHANGE  0.05
+GST SUMMARY
+Tax Code  %  Amt(RM)  Tax(RM)
+SR  6  4.00  0.24
+Total:  4.00  0.24
+# indicated this tax code belong to service
+charges.
+GOODS SOLD ARE NOT RETURNABLE, ITEM NOT
+va. ar picnoere

@@ -1,0 +1,32 @@
+A03061
+YHM Aeon Tebrau City
+S117, Second Floor,
+Aeon Tebrau City,
+1, Jalan Desa Tebrau,
+Taman Desa Tebrau,
+81100 Johor Bahru, Johor.
+002105827328
+* TAX INVOICE  *
+Order No. 1000219 11/03/2018 06:20 PM
+Receipt No.:003-1220815  Pax:
+Cashier  :Cashier
+Eat In
+Item  Qty  U.Price  Amount Tax
+FG-A00019  1.50  1.50  SR
+Green Tea
+FG-H00001  8.80  8.80  SS
+Kake Udon R
+FG-H00100  2.80  2.80 SR
+Enoki Tempura
+SubTotal  13.10
+Total  13.10
+TOTAL:MYR  Total Excluded Tax  13.10  12.36
+0.74
+Payment Details
+Cash  20.10
+Cash Change  7.00
+Tax Summary
+Tax Code  Amount (MYR)  Tax(MYR)
+SR  6  136  0.74
+**** Thank You ****
+Please Come Again.

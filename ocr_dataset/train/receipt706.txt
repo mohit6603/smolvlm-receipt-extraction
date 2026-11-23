@@ -1,0 +1,23 @@
+3-1708032
+GM Rack Enterprise
+Roc: 002016014-D
+Lot 7F-7.02/7.03, KWCJalan Gelugor .
+Jalan Kenanga ,55200 Kuala Lumpur.
+Tel:014-9684661 Fax:03-92246324
+Email: gmrack100@yahoo.com
+GST Reg No: 000019693568
+Invoice No: KNG01-1032303
+Date  : 20/03/2018 5:10:20 PM
+Cashier  :123
+Description  Qty  Price Amount
+TQ(6X9-500PCS)H0019  5  16.00  80.00 SR
+2  TQ(8X11-300PCS)H0018  5  16.00  80.00 SR
+Total Item Discount  0.00
+Total Sales Inclusive GST@ 6.00%  160.00
+Rounding Adjustment:  0.00
+TOTAL:  160.00
+CASH  160.00
+GST Summar  %  Amount(RM)  Tax(RM)
+SR  6.00  150.94  9.06
+**
+Please Come Again.

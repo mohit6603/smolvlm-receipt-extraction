@@ -1,0 +1,29 @@
+A06098
+MOONLIGHT CAKE HOUSE SDN BHD 862725-U
+(GST Reg No: 001559298048)
+No.1, Jalan Permas 10/5, Bandar Baru Permas Jaya
+81750 Johor Bahru, Johor.
+www.moonlightcake.com
+Table  : Counter
+Invoice No: SP-ru11-18/06/20-1022050
+Date  :20/06/2018 18:07:10
+Payment Type: Cash
+Member Number: 3000000100068587
+TAKE AWAY
+T-Butter slice Cheese *#  RM4.15 ST
+T-Green Tea Mochi *#  Discount  RM-0.41  RM3.30 ST
+T-Honey WaInut *#  Discount  Discount  RM-0.33  RM-0.37  RM3.70 ST
+T-Saha Bread *#  RM4.60 ST
+Discount  RM-0.46
+Total (Incl GST, 0%)  RM14.18
+Rounding  RM0.02
+Grand Tota)RM14.20
+Total Paid  RM20.20
+Change  RM6.00
+Oiscount Summary
+Birthday Discount  RM1.57
+GST Summary
+GST Summary  Item  Amount(RM)  GST(RM)
+ST = 0%  4  14.18  0.00
+NS = 0%  0  0.00  0.00
+20/06/2018 18:07:10

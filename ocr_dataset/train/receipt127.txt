@@ -1,0 +1,31 @@
+3180001.6
+SYARIKAT PERNIAGAAN GIN KEE
+(81109-A)
+NO 290, JALAN AIRPANAS.
+SETAPAK,
+53200, KUALA LUMPUR.
+TEL:03-40210276
+GST ID: 000750673920
+SIMPLIFIED TAX INVOICE
+CASH
+Doc No.  CS00013066  Date: 31/01/2018
+Cashier  USER  Time:11:33:00
+Salesperson  Ref. :
+Item  Qty  S/Price  Amount  Tax
+1701  5  6.36  31.80  SR
+6/8 BATU (BAG)
+2167  1  50.88  50.88  SR
+4.5KG RENDEROC PLUG
+Total Qty:  6  82.68
+Total Sales (Excluding GST)  78.00
+Discount  0.00
+TotalGST  4.68
+Rounding  0.00
+Total Sales (Inclusive of GST) :  82.68
+CASH :  82.68
+Change :  0.00
+GST SUMMARY
+Tax Code  %  Amt (RM)  Tax(RM)
+SR  6  78.00  4.68
+Total :  78.00  4.68
+GOODSSOLD ARE NOT RETURNABLE. THANK YOU

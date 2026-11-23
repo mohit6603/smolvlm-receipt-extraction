@@ -8,6 +8,8 @@ Usage (from the project folder):
     .venv/bin/python src/run_model.py --images-dir ~/Desktop/new_receipts --run new_receipts --model models/ft/NAME/epoch2
     add --device cpu for a CPU-only run (speed check)
     add --ocr-dir ocr/mlkit/<split> for a model trained with OCR lines in the prompt (round 4; src/common.py::ocr_prompt)
+    add --ocr-txt-dir ocr_dataset/<split> for a model trained with OCR row text in the prompt (round 5;
+        src/common.py::ocr_txt_prompt)
 
 Writes outputs/<run>/:
     receiptN.json     parsed, checked and cleaned prediction (only when the answer is valid)
@@ -38,8 +40,8 @@ from importlib.metadata import version
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from common import (BASE_MODEL, IMAGE_TYPES, ITEM_KEYS, KEYS, OCR_FORMAT, ROOT, load_image, load_processor,  # noqa: E402
-                    messages, natural_key, ocr_prompt, sha256_file)
+from common import (BASE_MODEL, IMAGE_TYPES, ITEM_KEYS, KEYS, OCR_FORMAT, OCR_TXT_FORMAT, ROOT, load_image,  # noqa: E402
+                    load_processor, messages, natural_key, ocr_prompt, ocr_txt_prompt, sha256_file)
 
 AMOUNT_KEYS = ("total", "tax_amount", "service_charge")
 
@@ -199,8 +201,11 @@ def main():
     ap.add_argument("--device", default="mps", choices=["mps", "cpu"])
     ap.add_argument("--dtype", default="bfloat16", choices=["bfloat16", "float16"])
     ap.add_argument("--ocr-dir", help="OCR JSON folder (src/collect_ocr.py): its lines and boxes go into each prompt")
+    ap.add_argument("--ocr-txt-dir", help="OCR row text folder (<name>.txt, round 5): the text goes into each prompt")
     ap.add_argument("--max-ocr-tokens", type=int, default=3072)
     args = ap.parse_args()
+    if args.ocr_dir and args.ocr_txt_dir:
+        ap.error("use --ocr-dir or --ocr-txt-dir, not both")
     if args.longest_edge % 512:
         ap.error("--longest-edge must be a multiple of 512")
 
@@ -239,8 +244,9 @@ def main():
         "longest_edge": args.longest_edge, "image_processor": "Idefics3 PIL backend (LANCZOS), 512x512 tiles + global image",
         "max_tokens": args.max_tokens, "decoding": "greedy (do_sample=False, num_beams=1)",
         "device": args.device, "dtype": args.dtype,
-        "ocr_dir": args.ocr_dir, "ocr_format": OCR_FORMAT if args.ocr_dir else None,
-        "max_ocr_tokens": args.max_ocr_tokens if args.ocr_dir else None,
+        "ocr_dir": args.ocr_dir or args.ocr_txt_dir,
+        "ocr_format": OCR_FORMAT if args.ocr_dir else OCR_TXT_FORMAT if args.ocr_txt_dir else None,
+        "max_ocr_tokens": args.max_ocr_tokens if (args.ocr_dir or args.ocr_txt_dir) else None,
         "runtime": "PyTorch + transformers", "cleanup": "clean_values rules 1-5 (src/run_model.py)",
         "versions": {"python": platform.python_version(), "torch": torch.__version__,
                      "transformers": transformers.__version__, "peft": version("peft"), "pillow": version("pillow")},
@@ -279,6 +285,10 @@ def main():
                 doc = json.loads((ROOT / args.ocr_dir / f"{p.stem}.json").read_text())
                 text_in = processor.apply_chat_template(
                     messages(ocr_prompt(prompt, doc, processor.tokenizer, args.max_ocr_tokens)), add_generation_prompt=True)
+            elif args.ocr_txt_dir:
+                text = (ROOT / args.ocr_txt_dir / f"{p.stem}.txt").read_text(encoding="utf-8")
+                text_in = processor.apply_chat_template(
+                    messages(ocr_txt_prompt(prompt, text, processor.tokenizer, args.max_ocr_tokens)), add_generation_prompt=True)
             inputs = processor(text=text_in, images=[img], size={"longest_edge": args.longest_edge}, return_tensors="pt")
             inputs["pixel_values"] = inputs["pixel_values"].to(dtype)
             inputs = inputs.to(args.device)
