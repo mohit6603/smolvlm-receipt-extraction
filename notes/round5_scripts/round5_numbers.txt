@@ -1,0 +1,183 @@
+
+=== round 1 (360): results/test_smol_round4_ocr/same360_test_smol_full_2560
+  receipts: 360
+  valid_json_pct: 97.50
+  schema_ok_pct: 97.50
+  overall_accuracy_pct (7 scalar fields, spaces and punctuation ignored): 79.33
+  macro_exact_accuracy_pct (7 scalar fields): 77.06
+  macro_fuzzy_accuracy_pct (7 scalar fields, text >= 95% similar): 83.93
+  receipts_all_fields_correct_pct: 11.39
+  avg_wrong_fields_per_receipt: 2.37
+  line_items_precision_pct: 40.67
+  line_items_recall_pct: 36.67
+  line_items_f1_pct: 38.57
+  line_items_receipt_exact_pct: 23.33
+  matched_item_description_accuracy_pct: 67.80
+  matched_item_quantity_accuracy_pct: 82.14
+  matched_item_unit_price_accuracy_pct: 74.85
+  matched_item_amount_accuracy_pct: 85.55
+  bootstrap overall_accuracy_pct: 79.33 (77.06-81.55)
+  bootstrap exact_accuracy_pct: 77.06 (74.80-79.25)
+  bootstrap resamples: 20000 (-)
+  bootstrap seed: 0 (-)
+  field company: exact 73.61, overall 75.56, fuzzy 80.28, label_null 0, hallucinated 0, missed 0
+  field date: exact 89.72, overall 89.72, fuzzy 89.72, label_null 0, hallucinated 0, missed 0
+  field address: exact 35.00, overall 48.61, fuzzy 68.89, label_null 0, hallucinated 0, missed 0
+  field tax_number: exact 77.22, overall 77.50, fuzzy 84.72, label_null 12, hallucinated 7, missed 2
+  field total: exact 80.28, overall 80.28, fuzzy 80.28, label_null 0, hallucinated 0, missed 0
+  field tax_amount: exact 88.61, overall 88.61, fuzzy 88.61, label_null 11, hallucinated 7, missed 1
+  field service_charge: exact 95.00, overall 95.00, fuzzy 95.00, label_null 344, hallucinated 0, missed 9
+  field line_items: exact 23.33, overall 23.33, fuzzy 23.33, label_null 0, hallucinated 0, missed 0
+  receipts 360; invalid answers 9; valid answers with 0/1/2/3+ wrong fields: 115/104/75/57; invalid answers wrong on all 7: 9
+  timing over 360: mean 1.71 s, median 1.60 s, max 5.58 s, peak memory 2.59 GB, mean output tokens 223, ms per output token 7.68, mean prompt tokens 1123, hit max tokens 5
+
+=== round 2 (360): results/test_smol_round4_ocr/same360_test_smol_round2_vision
+  receipts: 360
+  valid_json_pct: 98.33
+  schema_ok_pct: 98.33
+  overall_accuracy_pct (7 scalar fields, spaces and punctuation ignored): 86.35
+  macro_exact_accuracy_pct (7 scalar fields): 83.53
+  macro_fuzzy_accuracy_pct (7 scalar fields, text >= 95% similar): 89.76
+  receipts_all_fields_correct_pct: 19.72
+  avg_wrong_fields_per_receipt: 1.76
+  line_items_precision_pct: 57.01
+  line_items_recall_pct: 53.78
+  line_items_f1_pct: 55.35
+  line_items_receipt_exact_pct: 39.72
+  matched_item_description_accuracy_pct: 74.65
+  matched_item_quantity_accuracy_pct: 90.70
+  matched_item_unit_price_accuracy_pct: 85.56
+  matched_item_amount_accuracy_pct: 90.27
+  bootstrap overall_accuracy_pct: 86.35 (84.40-88.21)
+  bootstrap exact_accuracy_pct: 83.53 (81.59-85.40)
+  bootstrap resamples: 20000 (-)
+  bootstrap seed: 0 (-)
+  field company: exact 80.00, overall 82.78, fuzzy 86.39, label_null 0, hallucinated 0, missed 0
+  field date: exact 94.44, overall 94.44, fuzzy 94.44, label_null 0, hallucinated 0, missed 0
+  field address: exact 46.11, overall 63.06, fuzzy 77.78, label_null 0, hallucinated 0, missed 0
+  field tax_number: exact 84.72, overall 84.72, fuzzy 90.28, label_null 12, hallucinated 3, missed 3
+  field total: exact 90.56, overall 90.56, fuzzy 90.56, label_null 0, hallucinated 0, missed 0
+  field tax_amount: exact 91.94, overall 91.94, fuzzy 91.94, label_null 11, hallucinated 2, missed 2
+  field service_charge: exact 96.94, overall 96.94, fuzzy 96.94, label_null 344, hallucinated 0, missed 4
+  field line_items: exact 39.72, overall 39.72, fuzzy 39.72, label_null 0, hallucinated 0, missed 0
+  receipts 360; invalid answers 6; valid answers with 0/1/2/3+ wrong fields: 172/98/54/30; invalid answers wrong on all 7: 6
+  timing over 360: mean 1.99 s, median 1.92 s, max 5.65 s, peak memory 2.58 GB, mean output tokens 216, ms per output token 9.21, mean prompt tokens 1123, hit max tokens 1
+
+=== round 3 (360): results/test_smol_round4_ocr/same360_test_smol_round3_500m
+  receipts: 360
+  valid_json_pct: 99.44
+  schema_ok_pct: 99.44
+  overall_accuracy_pct (7 scalar fields, spaces and punctuation ignored): 89.33
+  macro_exact_accuracy_pct (7 scalar fields): 86.07
+  macro_fuzzy_accuracy_pct (7 scalar fields, text >= 95% similar): 92.70
+  receipts_all_fields_correct_pct: 22.50
+  avg_wrong_fields_per_receipt: 1.53
+  line_items_precision_pct: 60.69
+  line_items_recall_pct: 61.15
+  line_items_f1_pct: 60.92
+  line_items_receipt_exact_pct: 44.72
+  matched_item_description_accuracy_pct: 79.52
+  matched_item_quantity_accuracy_pct: 91.95
+  matched_item_unit_price_accuracy_pct: 85.59
+  matched_item_amount_accuracy_pct: 92.35
+  bootstrap overall_accuracy_pct: 89.33 (87.70-90.83)
+  bootstrap exact_accuracy_pct: 86.07 (84.44-87.66)
+  bootstrap resamples: 20000 (-)
+  bootstrap seed: 0 (-)
+  field company: exact 83.06, overall 85.28, fuzzy 89.72, label_null 0, hallucinated 0, missed 0
+  field date: exact 93.89, overall 93.89, fuzzy 93.89, label_null 0, hallucinated 0, missed 0
+  field address: exact 49.17, overall 69.72, fuzzy 86.94, label_null 0, hallucinated 0, missed 0
+  field tax_number: exact 89.44, overall 89.44, fuzzy 91.39, label_null 12, hallucinated 0, missed 2
+  field total: exact 91.39, overall 91.39, fuzzy 91.39, label_null 0, hallucinated 0, missed 0
+  field tax_amount: exact 96.94, overall 96.94, fuzzy 96.94, label_null 11, hallucinated 1, missed 0
+  field service_charge: exact 98.61, overall 98.61, fuzzy 98.61, label_null 344, hallucinated 0, missed 1
+  field line_items: exact 44.72, overall 44.72, fuzzy 44.72, label_null 0, hallucinated 0, missed 0
+  receipts 360; invalid answers 2; valid answers with 0/1/2/3+ wrong fields: 197/94/49/18; invalid answers wrong on all 7: 2
+  timing over 360: mean 2.67 s, median 2.55 s, max 6.25 s, peak memory 2.61 GB, mean output tokens 220, ms per output token 12.15, mean prompt tokens 1123, hit max tokens 0
+
+=== round 4 (360): results/test_smol_round4_ocr
+  receipts: 360
+  valid_json_pct: 97.78
+  schema_ok_pct: 97.78
+  overall_accuracy_pct (7 scalar fields, spaces and punctuation ignored): 85.71
+  macro_exact_accuracy_pct (7 scalar fields): 82.66
+  macro_fuzzy_accuracy_pct (7 scalar fields, text >= 95% similar): 88.89
+  receipts_all_fields_correct_pct: 21.67
+  avg_wrong_fields_per_receipt: 1.77
+  line_items_precision_pct: 59.48
+  line_items_recall_pct: 53.69
+  line_items_f1_pct: 56.43
+  line_items_receipt_exact_pct: 43.89
+  matched_item_description_accuracy_pct: 77.75
+  matched_item_quantity_accuracy_pct: 89.99
+  matched_item_unit_price_accuracy_pct: 84.65
+  matched_item_amount_accuracy_pct: 92.21
+  bootstrap overall_accuracy_pct: 85.71 (83.57-87.74)
+  bootstrap exact_accuracy_pct: 82.66 (80.56-84.64)
+  bootstrap resamples: 20000 (-)
+  bootstrap seed: 0 (-)
+  field company: exact 80.00, overall 82.22, fuzzy 85.83, label_null 0, hallucinated 0, missed 0
+  field date: exact 93.89, overall 93.89, fuzzy 93.89, label_null 0, hallucinated 0, missed 0
+  field address: exact 45.56, overall 64.72, fuzzy 80.56, label_null 0, hallucinated 0, missed 0
+  field tax_number: exact 85.28, overall 85.28, fuzzy 88.06, label_null 12, hallucinated 5, missed 1
+  field total: exact 87.78, overall 87.78, fuzzy 87.78, label_null 0, hallucinated 0, missed 0
+  field tax_amount: exact 90.00, overall 90.00, fuzzy 90.00, label_null 11, hallucinated 4, missed 1
+  field service_charge: exact 96.11, overall 96.11, fuzzy 96.11, label_null 344, hallucinated 0, missed 5
+  field line_items: exact 43.89, overall 43.89, fuzzy 43.89, label_null 0, hallucinated 0, missed 0
+  receipts 360; invalid answers 8; valid answers with 0/1/2/3+ wrong fields: 179/89/52/32; invalid answers wrong on all 7: 8
+  timing over 360: mean 2.10 s, median 2.00 s, max 7.27 s, peak memory 2.67 GB, mean output tokens 216, ms per output token 9.71, mean prompt tokens 2443, hit max tokens 3
+
+=== round 5 (360): results/test_smol_round5_rapidocr
+  receipts: 360
+  valid_json_pct: 99.17
+  schema_ok_pct: 99.17
+  overall_accuracy_pct (7 scalar fields, spaces and punctuation ignored): 90.36
+  macro_exact_accuracy_pct (7 scalar fields): 86.83
+  macro_fuzzy_accuracy_pct (7 scalar fields, text >= 95% similar): 92.54
+  receipts_all_fields_correct_pct: 24.72
+  avg_wrong_fields_per_receipt: 1.49
+  line_items_precision_pct: 58.74
+  line_items_recall_pct: 54.63
+  line_items_f1_pct: 56.61
+  line_items_receipt_exact_pct: 43.06
+  matched_item_description_accuracy_pct: 79.07
+  matched_item_quantity_accuracy_pct: 90.38
+  matched_item_unit_price_accuracy_pct: 85.94
+  matched_item_amount_accuracy_pct: 89.85
+  bootstrap overall_accuracy_pct: 90.36 (88.77-91.87)
+  bootstrap exact_accuracy_pct: 86.83 (85.24-88.37)
+  bootstrap resamples: 20000 (-)
+  bootstrap seed: 0 (-)
+  field company: exact 81.39, overall 84.72, fuzzy 88.06, label_null 0, hallucinated 0, missed 0
+  field date: exact 95.28, overall 95.28, fuzzy 95.28, label_null 0, hallucinated 0, missed 0
+  field address: exact 51.94, overall 73.33, fuzzy 85.00, label_null 0, hallucinated 0, missed 0
+  field tax_number: exact 95.28, overall 95.28, fuzzy 95.56, label_null 12, hallucinated 2, missed 4
+  field total: exact 91.94, overall 91.94, fuzzy 91.94, label_null 0, hallucinated 0, missed 0
+  field tax_amount: exact 93.61, overall 93.61, fuzzy 93.61, label_null 11, hallucinated 3, missed 0
+  field service_charge: exact 98.33, overall 98.33, fuzzy 98.33, label_null 344, hallucinated 0, missed 3
+  field line_items: exact 43.06, overall 43.06, fuzzy 43.06, label_null 0, hallucinated 0, missed 0
+  receipts 360; invalid answers 3; valid answers with 0/1/2/3+ wrong fields: 207/97/38/15; invalid answers wrong on all 7: 3
+  timing over 360: mean 1.88 s, median 1.81 s, max 5.14 s, peak memory 2.67 GB, mean output tokens 216, ms per output token 8.73, mean prompt tokens 1568, hit max tokens 1
+  invalid receipt105: error "json_error: Expecting ',' delimiter at char 1021"; output tokens 641
+    model text around the error: '"quantity":1,"unit_price":"19.90","amount":"21.09"},{"description":"M\'MAN RULE TIMBANG 1E"","quantity":1,"unit_price":"100.00","am'
+  invalid receipt634: error "json_error: Expecting ',' delimiter at char 556"; output tokens 239
+    model text around the error: 'it_price":null,"amount":"1];","total":"53.00","tax_amount":"3.00","service_charge":"4.00"}'
+  invalid receipt737: error 'hit max_tokens; json_error: Unterminated string starting at at char 2144'; output tokens 934
+    model text around the error: '"IQF SQUID TUBE 1KG+-","quantity":1,"unit_price":"10.90","amount":"10.90"},{"description":"IQF SQUID'
+    hit the token limit: 22 item descriptions, 4 different
+compare_with_round4: metric=overall_accuracy_pct, a_test_smol_round4_ocr=85.71, b_test_smol_round5_rapidocr=90.36, difference_points=+4.64, low_2.5pct=+2.98, high_97.5pct=+6.35, receipts_b_higher=103, receipts_b_lower=35, receipts_same=222
+compare_with_round4: metric=exact_accuracy_pct, a_test_smol_round4_ocr=82.66, b_test_smol_round5_rapidocr=86.83, difference_points=+4.17, low_2.5pct=+2.50, high_97.5pct=+5.87, receipts_b_higher=103, receipts_b_lower=45, receipts_same=212
+compare_with_round4: metric=resamples, a_test_smol_round4_ocr=20000
+compare_with_round4: metric=seed, a_test_smol_round4_ocr=0
+compare_with_round2: metric=overall_accuracy_pct, a_test_smol_round4_ocr/same360_test_smol_round2_vision=86.35, b_test_smol_round5_rapidocr=90.36, difference_points=+4.01, low_2.5pct=+2.26, high_97.5pct=+5.83, receipts_b_higher=109, receipts_b_lower=48, receipts_same=203
+compare_with_round2: metric=exact_accuracy_pct, a_test_smol_round4_ocr/same360_test_smol_round2_vision=83.53, b_test_smol_round5_rapidocr=86.83, difference_points=+3.29, low_2.5pct=+1.47, high_97.5pct=+5.16, receipts_b_higher=106, receipts_b_lower=62, receipts_same=192
+compare_with_round2: metric=resamples, a_test_smol_round4_ocr/same360_test_smol_round2_vision=20000
+compare_with_round2: metric=seed, a_test_smol_round4_ocr/same360_test_smol_round2_vision=0
+compare_with_round3: metric=overall_accuracy_pct, a_test_smol_round4_ocr/same360_test_smol_round3_500m=89.33, b_test_smol_round5_rapidocr=90.36, difference_points=+1.03, low_2.5pct=-0.60, high_97.5pct=+2.62, receipts_b_higher=81, receipts_b_lower=55, receipts_same=224
+compare_with_round3: metric=exact_accuracy_pct, a_test_smol_round4_ocr/same360_test_smol_round3_500m=86.07, b_test_smol_round5_rapidocr=86.83, difference_points=+0.75, low_2.5pct=-0.91, high_97.5pct=+2.34, receipts_b_higher=88, receipts_b_lower=70, receipts_same=202
+compare_with_round3: metric=resamples, a_test_smol_round4_ocr/same360_test_smol_round3_500m=20000
+compare_with_round3: metric=seed, a_test_smol_round4_ocr/same360_test_smol_round3_500m=0
+compare_with_round1: metric=overall_accuracy_pct, a_test_smol_round4_ocr/same360_test_smol_full_2560=79.33, b_test_smol_round5_rapidocr=90.36, difference_points=+11.03, low_2.5pct=+8.97, high_97.5pct=+13.10, receipts_b_higher=182, receipts_b_lower=21, receipts_same=157
+compare_with_round1: metric=exact_accuracy_pct, a_test_smol_round4_ocr/same360_test_smol_full_2560=77.06, b_test_smol_round5_rapidocr=86.83, difference_points=+9.76, low_2.5pct=+7.70, high_97.5pct=+11.87, receipts_b_higher=171, receipts_b_lower=33, receipts_same=156
+compare_with_round1: metric=resamples, a_test_smol_round4_ocr/same360_test_smol_full_2560=20000
+compare_with_round1: metric=seed, a_test_smol_round4_ocr/same360_test_smol_full_2560=0

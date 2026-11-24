@@ -1,0 +1,41 @@
+{
+    "company": "ECO-SHOP MARKETING SDN BHD",
+    "date": "26/02/2018",
+    "address": "LOT F1-01, 6, JALAN &/27A, SEKSYEN 5 WANGSA MAJU, 53300 KUALA LUMPUR, WILAYAH PERKUTAN KUALA LUMPUR, MALAYSIA.",
+    "tax_number": "000313901056",
+    "line_items": [
+        {
+            "description": "CHOPSTICK HOLDER",
+            "quantity": 1,
+            "unit_price": null,
+            "amount": "2.33"
+        },
+        {
+            "description": "PLIERS 6\"110G 12OPCS(PELAYAR",
+            "quantity": 1,
+            "unit_price": null,
+            "amount": "2.33"
+        },
+        {
+            "description": "MULTI PURPOSE FOOD TONGS",
+            "quantity": 1,
+            "unit_price": null,
+            "amount": "2.33"
+        },
+        {
+            "description": "TONGTS",
+            "quantity": 3,
+            "unit_price": null,
+            "amount": "6.99"
+        },
+        {
+            "description": "LS301 SCALE SCRAPER -LARGE 360",
+            "quantity": 1,
+            "unit_price": null,
+            "amount": "6.99"
+        }
+    ],
+    "total": "16.30",
+    "tax_amount": "0.91",
+    "service_charge": null
+}

@@ -1,0 +1,135 @@
+2026-11-23 21:33:07 chain started (pid 42405)
+finetune_ocr5/train.jsonl: 498 examples
+finetune_ocr5/val.jsonl: 99 examples
+2026-11-23 21:33:09 models/ft/full256_rapidocr_2560_5ep not running: launch 1, fresh
+2026-11-24 02:46:26 training models/ft/full256_rapidocr_2560_5ep () exited with 0
+2026-11-24 02:47:22 training finished: 0,0.90403 1,0.08752 2,0.06998 3,0.06392 4,0.06361 5,0.06550 
+2026-11-24 02:47:22 scoring epochs 3-5 on dev100
+=== dev100_ft_full256_rapidocr_2560_5ep_ep3 02:47:22
+[100/100] receipt960 1.8s out=214 valid=True 
+run=dev100_ft_full256_rapidocr_2560_5ep_ep3 split=train receipts=100
+  receipts                                      100
+  valid_json_pct                                98.00
+  schema_ok_pct                                 98.00
+  overall_accuracy_pct (7 scalar fields, spaces and punctuation ignored) 89.57
+  macro_exact_accuracy_pct (7 scalar fields)    86.57
+  macro_fuzzy_accuracy_pct (7 scalar fields, text >= 95% similar) 92.00
+  receipts_all_fields_correct_pct               27.00
+  avg_wrong_fields_per_receipt                  1.47
+  line_items_precision_pct                      64.77
+  line_items_recall_pct                         62.12
+  line_items_f1_pct                             63.41
+  line_items_receipt_exact_pct                  47.00
+  matched_item_description_accuracy_pct         82.66
+  matched_item_quantity_accuracy_pct            91.14
+  matched_item_unit_price_accuracy_pct          87.82
+  matched_item_amount_accuracy_pct              88.19
+  per field exact%: company=84.0, date=92.0, address=57.0, tax_number=91.0, total=91.0, tax_amount=94.0, service_charge=97.0, line_items=47.0
+  per field overall%: company=85.0, date=92.0, address=77.0, tax_number=91.0, total=91.0, tax_amount=94.0, service_charge=97.0
+results written to /Users/mohitpatle/Downloads/Project-Receipt Data Extraction Project - SmolVLM/results/dev100_ft_full256_rapidocr_2560_5ep_ep3
+run=dev100_ft_full256_rapidocr_2560_5ep_ep3, what_changed=round 5: SmolVLM-256M + the user's RapidOCR row text in the prompt, full fine-tune incl. vision encoder (vision chunk 8), AdamW lr 2e-5, longest edge 2560, 5-epoch schedule, epoch 3 of 5, overall_pct=89.57, exact_pct=86.57, line_item_f1_pct=63.41, valid_json_pct=98.00, mean_seconds_per_receipt=1.82, peak_memory_gb=2.61, hit_max_tokens=1, looped=1, receipts=100
+=== dev100_ft_full256_rapidocr_2560_5ep_ep4 02:50:28
+[100/100] receipt960 1.8s out=214 valid=True 
+run=dev100_ft_full256_rapidocr_2560_5ep_ep4 split=train receipts=100
+  receipts                                      100
+  valid_json_pct                                99.00
+  schema_ok_pct                                 99.00
+  overall_accuracy_pct (7 scalar fields, spaces and punctuation ignored) 92.00
+  macro_exact_accuracy_pct (7 scalar fields)    88.14
+  macro_fuzzy_accuracy_pct (7 scalar fields, text >= 95% similar) 94.43
+  receipts_all_fields_correct_pct               23.00
+  avg_wrong_fields_per_receipt                  1.33
+  line_items_precision_pct                      65.34
+  line_items_recall_pct                         61.77
+  line_items_f1_pct                             63.51
+  line_items_receipt_exact_pct                  50.00
+  matched_item_description_accuracy_pct         82.96
+  matched_item_quantity_accuracy_pct            90.37
+  matched_item_unit_price_accuracy_pct          88.52
+  matched_item_amount_accuracy_pct              90.37
+  per field exact%: company=86.0, date=97.0, address=53.0, tax_number=92.0, total=93.0, tax_amount=98.0, service_charge=98.0, line_items=50.0
+  per field overall%: company=87.0, date=97.0, address=79.0, tax_number=92.0, total=93.0, tax_amount=98.0, service_charge=98.0
+results written to /Users/mohitpatle/Downloads/Project-Receipt Data Extraction Project - SmolVLM/results/dev100_ft_full256_rapidocr_2560_5ep_ep4
+run=dev100_ft_full256_rapidocr_2560_5ep_ep4, what_changed=round 5: SmolVLM-256M + the user's RapidOCR row text in the prompt, full fine-tune incl. vision encoder (vision chunk 8), AdamW lr 2e-5, longest edge 2560, 5-epoch schedule, epoch 4 of 5, overall_pct=92.00, exact_pct=88.14, line_item_f1_pct=63.51, valid_json_pct=99.00, mean_seconds_per_receipt=1.91, peak_memory_gb=2.61, hit_max_tokens=0, looped=0, receipts=100
+=== dev100_ft_full256_rapidocr_2560_5ep_ep5 02:53:41
+[100/100] receipt960 1.8s out=214 valid=True 
+run=dev100_ft_full256_rapidocr_2560_5ep_ep5 split=train receipts=100
+  receipts                                      100
+  valid_json_pct                                98.00
+  schema_ok_pct                                 98.00
+  overall_accuracy_pct (7 scalar fields, spaces and punctuation ignored) 90.29
+  macro_exact_accuracy_pct (7 scalar fields)    87.29
+  macro_fuzzy_accuracy_pct (7 scalar fields, text >= 95% similar) 92.43
+  receipts_all_fields_correct_pct               29.00
+  avg_wrong_fields_per_receipt                  1.38
+  line_items_precision_pct                      66.32
+  line_items_recall_pct                         64.51
+  line_items_f1_pct                             65.40
+  line_items_receipt_exact_pct                  51.00
+  matched_item_description_accuracy_pct         84.98
+  matched_item_quantity_accuracy_pct            90.84
+  matched_item_unit_price_accuracy_pct          89.01
+  matched_item_amount_accuracy_pct              89.01
+  per field exact%: company=86.0, date=94.0, address=57.0, tax_number=90.0, total=91.0, tax_amount=96.0, service_charge=97.0, line_items=51.0
+  per field overall%: company=87.0, date=94.0, address=77.0, tax_number=90.0, total=91.0, tax_amount=96.0, service_charge=97.0
+results written to /Users/mohitpatle/Downloads/Project-Receipt Data Extraction Project - SmolVLM/results/dev100_ft_full256_rapidocr_2560_5ep_ep5
+run=dev100_ft_full256_rapidocr_2560_5ep_ep5, what_changed=round 5: SmolVLM-256M + the user's RapidOCR row text in the prompt, full fine-tune incl. vision encoder (vision chunk 8), AdamW lr 2e-5, longest edge 2560, 5-epoch schedule, epoch 5 of 5, overall_pct=90.29, exact_pct=87.29, line_item_f1_pct=65.40, valid_json_pct=98.00, mean_seconds_per_receipt=1.94, peak_memory_gb=2.61, hit_max_tokens=0, looped=0, receipts=100
+=== done 02:56:58
+dev100_ft_full256_rapidocr_2560_5ep_ep3,"round 5: SmolVLM-256M + the user's RapidOCR row text in the prompt, full fine-tune incl. vision encoder (vision chunk 8), AdamW lr 2e-5, longest edge 2560, 5-epoch schedule, epoch 3 of 5",89.57,86.57,63.41,98.00,1.82,2.61,1,1,100
+dev100_ft_full256_rapidocr_2560_5ep_ep4,"round 5: SmolVLM-256M + the user's RapidOCR row text in the prompt, full fine-tune incl. vision encoder (vision chunk 8), AdamW lr 2e-5, longest edge 2560, 5-epoch schedule, epoch 4 of 5",92.00,88.14,63.51,99.00,1.91,2.61,0,0,100
+dev100_ft_full256_rapidocr_2560_5ep_ep5,"round 5: SmolVLM-256M + the user's RapidOCR row text in the prompt, full fine-tune incl. vision encoder (vision chunk 8), AdamW lr 2e-5, longest edge 2560, 5-epoch schedule, epoch 5 of 5",90.29,87.29,65.40,98.00,1.94,2.61,0,0,100
+2026-11-24 02:56:58 selection, freeze and test
+epoch 3: {'overall': 89.57, 'exact': 86.57, 'fuzzy': 92.0, 'f1': 63.41, 'all8': 27.0, 'valid': 98.0, 'val': 0.06392}
+epoch 4: {'overall': 92.0, 'exact': 88.14, 'fuzzy': 94.43, 'f1': 63.51, 'all8': 23.0, 'valid': 99.0, 'val': 0.06361}
+epoch 5: {'overall': 90.29, 'exact': 87.29, 'fuzzy': 92.43, 'f1': 65.4, 'all8': 29.0, 'valid': 98.0, 'val': 0.0655}
+best epoch by the rule: 4 (92.00% overall)
+$ git add FINAL_CONFIG_ROUND5.md
+$ git commit -q -m Round 5 freeze: SmolVLM-256M + the user's RapidOCR text, epoch 4 (dev100 92.00%), before the fifth test run
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+frozen and committed; test run starts 02:56:58
+$ caffeinate -i -s .venv/bin/python src/run_model.py --split test --names-file splits/test360.txt --run test_smol_round5_rapidocr --model models/ft/full256_rapidocr_2560_5ep/epoch4 --longest-edge 2560 --ocr-txt-dir ocr_dataset/test
+$ .venv/bin/python src/evaluate.py --split test --names-file splits/test360.txt --run test_smol_round5_rapidocr
+run=test_smol_round5_rapidocr split=test receipts=360
+  receipts                                      360
+  valid_json_pct                                99.17
+  schema_ok_pct                                 99.17
+  overall_accuracy_pct (7 scalar fields, spaces and punctuation ignored) 90.36
+  macro_exact_accuracy_pct (7 scalar fields)    86.83
+  macro_fuzzy_accuracy_pct (7 scalar fields, text >= 95% similar) 92.54
+  receipts_all_fields_correct_pct               24.72
+  avg_wrong_fields_per_receipt                  1.49
+  line_items_precision_pct                      58.74
+  line_items_recall_pct                         54.63
+  line_items_f1_pct                             56.61
+  line_items_receipt_exact_pct                  43.06
+  matched_item_description_accuracy_pct         79.07
+  matched_item_quantity_accuracy_pct            90.38
+  matched_item_unit_price_accuracy_pct          85.94
+  matched_item_amount_accuracy_pct              89.85
+  per field exact%: company=81.4, date=95.3, address=51.9, tax_number=95.3, total=91.9, tax_amount=93.6, service_charge=98.3, line_items=43.1
+  per field overall%: company=84.7, date=95.3, address=73.3, tax_number=95.3, total=91.9, tax_amount=93.6, service_charge=98.3
+results written to /Users/mohitpatle/Downloads/Project-Receipt Data Extraction Project - SmolVLM/results/test_smol_round5_rapidocr
+$ .venv/bin/python src/bootstrap.py --run test_smol_round5_rapidocr
+overall accuracy 90.36% (95% range 88.77-91.87%), 360 receipts
+exact accuracy 86.83% (95% range 85.24-88.37%), 360 receipts
+$ .venv/bin/python src/compare_runs.py --a test_smol_round4_ocr --b test_smol_round5_rapidocr --out results/test_smol_round5_rapidocr/compare_with_round4.csv
+overall accuracy: test_smol_round4_ocr 85.71%, test_smol_round5_rapidocr 90.36%, difference +4.64 points (95% range +2.98 to +6.35); B higher on 103 receipts, lower on 35, same on 222 (360 receipts)
+exact accuracy: test_smol_round4_ocr 82.66%, test_smol_round5_rapidocr 86.83%, difference +4.17 points (95% range +2.50 to +5.87); B higher on 103 receipts, lower on 45, same on 212 (360 receipts)
+$ .venv/bin/python src/compare_runs.py --a test_smol_round4_ocr/same360_test_smol_round2_vision --b test_smol_round5_rapidocr --out results/test_smol_round5_rapidocr/compare_with_round2.csv
+overall accuracy: test_smol_round4_ocr/same360_test_smol_round2_vision 86.35%, test_smol_round5_rapidocr 90.36%, difference +4.01 points (95% range +2.26 to +5.83); B higher on 109 receipts, lower on 48, same on 203 (360 receipts)
+exact accuracy: test_smol_round4_ocr/same360_test_smol_round2_vision 83.53%, test_smol_round5_rapidocr 86.83%, difference +3.29 points (95% range +1.47 to +5.16); B higher on 106 receipts, lower on 62, same on 192 (360 receipts)
+$ .venv/bin/python src/compare_runs.py --a test_smol_round4_ocr/same360_test_smol_round3_500m --b test_smol_round5_rapidocr --out results/test_smol_round5_rapidocr/compare_with_round3.csv
+overall accuracy: test_smol_round4_ocr/same360_test_smol_round3_500m 89.33%, test_smol_round5_rapidocr 90.36%, difference +1.03 points (95% range -0.60 to +2.62); B higher on 81 receipts, lower on 55, same on 224 (360 receipts)
+exact accuracy: test_smol_round4_ocr/same360_test_smol_round3_500m 86.07%, test_smol_round5_rapidocr 86.83%, difference +0.75 points (95% range -0.91 to +2.34); B higher on 88 receipts, lower on 70, same on 202 (360 receipts)
+$ .venv/bin/python src/compare_runs.py --a test_smol_round4_ocr/same360_test_smol_full_2560 --b test_smol_round5_rapidocr --out results/test_smol_round5_rapidocr/compare_with_round1.csv
+overall accuracy: test_smol_round4_ocr/same360_test_smol_full_2560 79.33%, test_smol_round5_rapidocr 90.36%, difference +11.03 points (95% range +8.97 to +13.10); B higher on 182 receipts, lower on 21, same on 157 (360 receipts)
+exact accuracy: test_smol_round4_ocr/same360_test_smol_full_2560 77.06%, test_smol_round5_rapidocr 86.83%, difference +9.76 points (95% range +7.70 to +11.87); B higher on 171 receipts, lower on 33, same on 156 (360 receipts)
+$ git add outputs/test_smol_round5_rapidocr results/test_smol_round5_rapidocr
+$ git commit -q -m Round 5 test run: 90.36% overall (88.77-91.87%), line-item F1 56.61%
+
+SmolVLM-256M + the user's RapidOCR text (FINAL_CONFIG_ROUND5.md), run once on the 360 test receipts of round 4 (splits/test_manual10.txt kept aside), scored, bootstrapped and compared (paired, same 360) with the round-4, round-2, round-3 and round-1 test runs. README to follow.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+TEST DONE 03:08:20: overall 90.36% (88.77-91.87%), exact 86.83%, F1 56.61%, all 8 24.72%, valid 99.17%
+2026-11-24 03:08:20 chain finished

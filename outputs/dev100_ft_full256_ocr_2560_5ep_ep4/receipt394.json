@@ -1,0 +1,23 @@
+{
+    "company": "FOUR QUARTERS SDN BHD",
+    "date": "06/07/16",
+    "address": "NO. 128G JLN SS21/35 DAMANSARA UTAMA PETALING JAYA DAMANSARA UTAMA PETALING JAYA",
+    "tax_number": "001716617216",
+    "line_items": [
+        {
+            "description": "SMORES PIE",
+            "quantity": 1,
+            "unit_price": null,
+            "amount": "10.50"
+        },
+        {
+            "description": "CHOCOLATE MINT PIE",
+            "quantity": 1,
+            "unit_price": null,
+            "amount": "12.50"
+        }
+    ],
+    "total": "43.90",
+    "tax_amount": "2.48",
+    "service_charge": null
+}

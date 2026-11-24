@@ -1,0 +1,5 @@
+metric,value,low_2.5pct,high_97.5pct
+overall_accuracy_pct,96.27,95.32,97.10
+exact_accuracy_pct,92.54,91.47,93.57
+resamples,20000,,
+seed,0,,

@@ -1,0 +1,58 @@
+[32m[INFO] 2026-11-23 09:50:05,671 [RapidOCR] base.py:23: Using engine_name: onnxruntime[0m
+[32m[INFO] 2026-11-23 09:50:05,700 [RapidOCR] download_file.py:60: File exists and is valid: /tmp/claude-1001/-home-mohit132-Downloads-ccp-main/f62f71f1-43e3-47f9-93e4-cb7042792cc5/scratchpad/ocrenv/lib/python3.12/site-packages/rapidocr/models/PP-OCRv6_det_small.onnx[0m
+[32m[INFO] 2026-11-23 09:50:05,700 [RapidOCR] main.py:63: Using /tmp/claude-1001/-home-mohit132-Downloads-ccp-main/f62f71f1-43e3-47f9-93e4-cb7042792cc5/scratchpad/ocrenv/lib/python3.12/site-packages/rapidocr/models/PP-OCRv6_det_small.onnx[0m
+[32m[INFO] 2026-11-23 09:50:06,847 [RapidOCR] base.py:23: Using engine_name: onnxruntime[0m
+[32m[INFO] 2026-11-23 09:50:06,849 [RapidOCR] download_file.py:60: File exists and is valid: /tmp/claude-1001/-home-mohit132-Downloads-ccp-main/f62f71f1-43e3-47f9-93e4-cb7042792cc5/scratchpad/ocrenv/lib/python3.12/site-packages/rapidocr/models/ch_ppocr_mobile_v2.0_cls_mobile.onnx[0m
+[32m[INFO] 2026-11-23 09:50:06,849 [RapidOCR] main.py:63: Using /tmp/claude-1001/-home-mohit132-Downloads-ccp-main/f62f71f1-43e3-47f9-93e4-cb7042792cc5/scratchpad/ocrenv/lib/python3.12/site-packages/rapidocr/models/ch_ppocr_mobile_v2.0_cls_mobile.onnx[0m
+[32m[INFO] 2026-11-23 09:50:06,954 [RapidOCR] base.py:23: Using engine_name: onnxruntime[0m
+[32m[INFO] 2026-11-23 09:50:06,969 [RapidOCR] download_file.py:60: File exists and is valid: /tmp/claude-1001/-home-mohit132-Downloads-ccp-main/f62f71f1-43e3-47f9-93e4-cb7042792cc5/scratchpad/ocrenv/lib/python3.12/site-packages/rapidocr/models/PP-OCRv6_rec_small.onnx[0m
+[32m[INFO] 2026-11-23 09:50:06,969 [RapidOCR] main.py:63: Using /tmp/claude-1001/-home-mohit132-Downloads-ccp-main/f62f71f1-43e3-47f9-93e4-cb7042792cc5/scratchpad/ocrenv/lib/python3.12/site-packages/rapidocr/models/PP-OCRv6_rec_small.onnx[0m
+25/600  81s
+50/600  157s
+75/600  229s
+100/600  301s
+125/600  381s
+150/600  477s
+175/600  553s
+200/600  630s
+225/600  705s
+250/600  793s
+275/600  872s
+300/600  958s
+325/600  1095s
+350/600  1185s
+375/600  1261s
+400/600  1346s
+425/600  1425s
+450/600  1505s
+475/600  1577s
+500/600  1661s
+525/600  1740s
+550/600  1815s
+575/600  1899s
+600/600  1983s
+done: 600 new, 600 total in ocr/train
+[32m[INFO] 2026-11-23 10:23:09,287 [RapidOCR] base.py:23: Using engine_name: onnxruntime[0m
+[32m[INFO] 2026-11-23 10:23:09,321 [RapidOCR] download_file.py:60: File exists and is valid: /tmp/claude-1001/-home-mohit132-Downloads-ccp-main/f62f71f1-43e3-47f9-93e4-cb7042792cc5/scratchpad/ocrenv/lib/python3.12/site-packages/rapidocr/models/PP-OCRv6_det_small.onnx[0m
+[32m[INFO] 2026-11-23 10:23:09,321 [RapidOCR] main.py:63: Using /tmp/claude-1001/-home-mohit132-Downloads-ccp-main/f62f71f1-43e3-47f9-93e4-cb7042792cc5/scratchpad/ocrenv/lib/python3.12/site-packages/rapidocr/models/PP-OCRv6_det_small.onnx[0m
+[32m[INFO] 2026-11-23 10:23:10,206 [RapidOCR] base.py:23: Using engine_name: onnxruntime[0m
+[32m[INFO] 2026-11-23 10:23:10,207 [RapidOCR] download_file.py:60: File exists and is valid: /tmp/claude-1001/-home-mohit132-Downloads-ccp-main/f62f71f1-43e3-47f9-93e4-cb7042792cc5/scratchpad/ocrenv/lib/python3.12/site-packages/rapidocr/models/ch_ppocr_mobile_v2.0_cls_mobile.onnx[0m
+[32m[INFO] 2026-11-23 10:23:10,207 [RapidOCR] main.py:63: Using /tmp/claude-1001/-home-mohit132-Downloads-ccp-main/f62f71f1-43e3-47f9-93e4-cb7042792cc5/scratchpad/ocrenv/lib/python3.12/site-packages/rapidocr/models/ch_ppocr_mobile_v2.0_cls_mobile.onnx[0m
+[32m[INFO] 2026-11-23 10:23:10,319 [RapidOCR] base.py:23: Using engine_name: onnxruntime[0m
+[32m[INFO] 2026-11-23 10:23:10,334 [RapidOCR] download_file.py:60: File exists and is valid: /tmp/claude-1001/-home-mohit132-Downloads-ccp-main/f62f71f1-43e3-47f9-93e4-cb7042792cc5/scratchpad/ocrenv/lib/python3.12/site-packages/rapidocr/models/PP-OCRv6_rec_small.onnx[0m
+[32m[INFO] 2026-11-23 10:23:10,334 [RapidOCR] main.py:63: Using /tmp/claude-1001/-home-mohit132-Downloads-ccp-main/f62f71f1-43e3-47f9-93e4-cb7042792cc5/scratchpad/ocrenv/lib/python3.12/site-packages/rapidocr/models/PP-OCRv6_rec_small.onnx[0m
+25/370  117s
+50/370  232s
+75/370  317s
+100/370  400s
+125/370  476s
+150/370  554s
+175/370  635s
+200/370  709s
+225/370  783s
+250/370  862s
+275/370  939s
+300/370  1021s
+325/370  1102s
+350/370  1190s
+done: 370 new, 370 total in ocr/test

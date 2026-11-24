@@ -6,8 +6,12 @@ The user's own row script is not in this project. The grouping below (boxes in o
 joins the current row when it overlaps the previous box's bottom by more than 0.4 of its own height) rebuilds 521 of
 the 600 train .txt files exactly from their .json boxes; the others differ in how a few rows are grouped.
 
-Runs in the separate OCR environment: .venv-ocr/bin/python demo/rapidocr_rows.py IMAGE [--json BOXES_OUT]
-Prints JSON: {"text": "...", "lines": N, "seconds": S}.
+Runs in the separate OCR environment:
+    .venv-ocr/bin/python demo/rapidocr_rows.py IMAGE [--json BOXES_OUT]
+        prints JSON: {"text": "...", "lines": N, "seconds": S}
+    .venv-ocr/bin/python demo/rapidocr_rows.py --images-dir FOLDER --out-dir OCR_FOLDER
+        writes OCR_FOLDER/<name>.txt (and <name>.json) for every image, for src/run_model.py --ocr-txt-dir
+Images are read with their EXIF rotation applied, as the model reads them (src/common.py::load_image).
 """
 import argparse
 import json
@@ -32,7 +36,9 @@ def rows_text(boxes, texts):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("image")
+    ap.add_argument("image", nargs="?")
+    ap.add_argument("--images-dir", help="OCR every image in this folder ...")
+    ap.add_argument("--out-dir", help="... into this folder: <name>.txt and <name>.json")
     ap.add_argument("--json", help="also save the boxes, texts and scores here")
     ap.add_argument("--check", help="ocr_dataset/train: rebuild every .txt from its .json and count exact matches")
     args = ap.parse_args()
@@ -49,8 +55,31 @@ def main():
         return
     from rapidocr import RapidOCR
 
+    engine = RapidOCR()
+    if args.images_dir:
+        import tempfile
+        from pathlib import Path
+
+        from PIL import Image, ImageOps
+
+        out = Path(args.out_dir)
+        out.mkdir(parents=True, exist_ok=True)
+        kinds = {".jpg", ".jpeg", ".png", ".webp", ".bmp", ".tif", ".tiff"}
+        images = sorted(p for p in Path(args.images_dir).iterdir() if p.suffix.lower() in kinds)
+        for i, img_path in enumerate(images, 1):
+            with tempfile.NamedTemporaryFile(suffix=".jpg") as tmp:
+                ImageOps.exif_transpose(Image.open(img_path)).convert("RGB").save(tmp.name, quality=95)
+                result = engine(tmp.name)
+            boxes = [[[float(x), float(y)] for x, y in b] for b in (result.boxes if result.boxes is not None else [])]
+            texts = list(result.txts or [])
+            (out / f"{img_path.stem}.json").write_text(json.dumps({"boxes": boxes, "texts": texts,
+                                                                   "scores": [float(x) for x in (result.scores or [])]},
+                                                                  ensure_ascii=False))
+            (out / f"{img_path.stem}.txt").write_text(rows_text(boxes, texts) + "\n", encoding="utf-8")
+            print(f"[{i}/{len(images)}] {img_path.name}: {len(texts)} boxes", file=sys.stderr)
+        return
     t0 = time.time()
-    result = RapidOCR()(args.image)
+    result = engine(args.image)
     boxes = [[[float(x), float(y)] for x, y in b] for b in (result.boxes if result.boxes is not None else [])]
     texts = list(result.txts or [])
     scores = [float(s) for s in (result.scores or [])]

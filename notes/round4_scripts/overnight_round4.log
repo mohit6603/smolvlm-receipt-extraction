@@ -1,0 +1,215 @@
+2026-11-23 14:06:08 chain started (pid 66540)
+finetune_ocr/train.jsonl: 498 examples
+finetune_ocr/val.jsonl: 99 examples
+2026-11-23 14:06:11 models/ft/full256_ocr_2560_5ep not running: launch 1, fresh
+2026-11-23 20:42:07 training models/ft/full256_ocr_2560_5ep () exited with 0
+2026-11-23 20:42:28 training finished: 0,0.95832 1,0.10902 2,0.08743 3,0.08515 4,0.08172 5,0.08490 
+2026-11-23 20:42:28 scoring epochs 3-5 on dev100
+=== dev100_ft_full256_ocr_2560_5ep_ep3 20:42:28
+[100/100] receipt960 2.4s out=214 valid=True 
+run=dev100_ft_full256_ocr_2560_5ep_ep3 split=train receipts=100
+  receipts                                      100
+  valid_json_pct                                99.00
+  schema_ok_pct                                 99.00
+  overall_accuracy_pct (7 scalar fields, spaces and punctuation ignored) 87.71
+  macro_exact_accuracy_pct (7 scalar fields)    85.00
+  macro_fuzzy_accuracy_pct (7 scalar fields, text >= 95% similar) 90.29
+  receipts_all_fields_correct_pct               18.00
+  avg_wrong_fields_per_receipt                  1.66
+  line_items_precision_pct                      56.09
+  line_items_recall_pct                         51.88
+  line_items_f1_pct                             53.90
+  line_items_receipt_exact_pct                  39.00
+  matched_item_description_accuracy_pct         75.79
+  matched_item_quantity_accuracy_pct            88.49
+  matched_item_unit_price_accuracy_pct          83.73
+  matched_item_amount_accuracy_pct              88.10
+  per field exact%: company=82.0, date=92.0, address=49.0, tax_number=86.0, total=93.0, tax_amount=96.0, service_charge=97.0, line_items=39.0
+  per field overall%: company=83.0, date=92.0, address=67.0, tax_number=86.0, total=93.0, tax_amount=96.0, service_charge=97.0
+results written to /Users/mohitpatle/Downloads/Project-Receipt Data Extraction Project - SmolVLM/results/dev100_ft_full256_ocr_2560_5ep_ep3
+run=dev100_ft_full256_ocr_2560_5ep_ep3, what_changed=round 4: SmolVLM-256M + ML Kit OCR lines with boxes in the prompt, full fine-tune incl. vision encoder (vision chunk 8), AdamW lr 2e-5, longest edge 2560, 5-epoch schedule, epoch 3 of 5, overall_pct=87.71, exact_pct=85.00, line_item_f1_pct=53.90, valid_json_pct=99.00, mean_seconds_per_receipt=2.30, peak_memory_gb=2.67, hit_max_tokens=1, looped=0, receipts=100
+=== dev100_ft_full256_ocr_2560_5ep_ep4 20:46:22
+[100/100] receipt960 2.4s out=214 valid=True 
+run=dev100_ft_full256_ocr_2560_5ep_ep4 split=train receipts=100
+  receipts                                      100
+  valid_json_pct                                100.00
+  schema_ok_pct                                 100.00
+  overall_accuracy_pct (7 scalar fields, spaces and punctuation ignored) 90.29
+  macro_exact_accuracy_pct (7 scalar fields)    88.14
+  macro_fuzzy_accuracy_pct (7 scalar fields, text >= 95% similar) 92.57
+  receipts_all_fields_correct_pct               24.00
+  avg_wrong_fields_per_receipt                  1.38
+  line_items_precision_pct                      61.76
+  line_items_recall_pct                         57.34
+  line_items_f1_pct                             59.47
+  line_items_receipt_exact_pct                  45.00
+  matched_item_description_accuracy_pct         78.71
+  matched_item_quantity_accuracy_pct            89.35
+  matched_item_unit_price_accuracy_pct          87.45
+  matched_item_amount_accuracy_pct              90.11
+  per field exact%: company=85.0, date=96.0, address=55.0, tax_number=91.0, total=95.0, tax_amount=96.0, service_charge=99.0, line_items=45.0
+  per field overall%: company=85.0, date=96.0, address=70.0, tax_number=91.0, total=95.0, tax_amount=96.0, service_charge=99.0
+results written to /Users/mohitpatle/Downloads/Project-Receipt Data Extraction Project - SmolVLM/results/dev100_ft_full256_ocr_2560_5ep_ep4
+run=dev100_ft_full256_ocr_2560_5ep_ep4, what_changed=round 4: SmolVLM-256M + ML Kit OCR lines with boxes in the prompt, full fine-tune incl. vision encoder (vision chunk 8), AdamW lr 2e-5, longest edge 2560, 5-epoch schedule, epoch 4 of 5, overall_pct=90.29, exact_pct=88.14, line_item_f1_pct=59.47, valid_json_pct=100.00, mean_seconds_per_receipt=2.41, peak_memory_gb=2.62, hit_max_tokens=0, looped=0, receipts=100
+=== dev100_ft_full256_ocr_2560_5ep_ep5 20:50:27
+[100/100] receipt960 2.0s out=214 valid=True 
+run=dev100_ft_full256_ocr_2560_5ep_ep5 split=train receipts=100
+  receipts                                      100
+  valid_json_pct                                99.00
+  schema_ok_pct                                 99.00
+  overall_accuracy_pct (7 scalar fields, spaces and punctuation ignored) 89.86
+  macro_exact_accuracy_pct (7 scalar fields)    86.71
+  macro_fuzzy_accuracy_pct (7 scalar fields, text >= 95% similar) 91.57
+  receipts_all_fields_correct_pct               23.00
+  avg_wrong_fields_per_receipt                  1.50
+  line_items_precision_pct                      63.31
+  line_items_recall_pct                         60.07
+  line_items_f1_pct                             61.65
+  line_items_receipt_exact_pct                  43.00
+  matched_item_description_accuracy_pct         78.65
+  matched_item_quantity_accuracy_pct            89.89
+  matched_item_unit_price_accuracy_pct          89.14
+  matched_item_amount_accuracy_pct              92.88
+  per field exact%: company=85.0, date=93.0, address=50.0, tax_number=93.0, total=93.0, tax_amount=95.0, service_charge=98.0, line_items=43.0
+  per field overall%: company=85.0, date=93.0, address=72.0, tax_number=93.0, total=93.0, tax_amount=95.0, service_charge=98.0
+results written to /Users/mohitpatle/Downloads/Project-Receipt Data Extraction Project - SmolVLM/results/dev100_ft_full256_ocr_2560_5ep_ep5
+run=dev100_ft_full256_ocr_2560_5ep_ep5, what_changed=round 4: SmolVLM-256M + ML Kit OCR lines with boxes in the prompt, full fine-tune incl. vision encoder (vision chunk 8), AdamW lr 2e-5, longest edge 2560, 5-epoch schedule, epoch 5 of 5, overall_pct=89.86, exact_pct=86.71, line_item_f1_pct=61.65, valid_json_pct=99.00, mean_seconds_per_receipt=2.33, peak_memory_gb=2.62, hit_max_tokens=0, looped=0, receipts=100
+=== done 20:54:23
+run,what_changed,overall_pct,exact_pct,line_item_f1_pct,valid_json_pct,mean_seconds_per_receipt,peak_memory_gb,hit_max_tokens,looped,receipts
+dev100_ft_full256_ocr_2560_5ep_ep3,"round 4: SmolVLM-256M + ML Kit OCR lines with boxes in the prompt, full fine-tune incl. vision encoder (vision chunk 8), AdamW lr 2e-5, longest edge 2560, 5-epoch schedule, epoch 3 of 5",87.71,85.00,53.90,99.00,2.30,2.67,1,0,100
+dev100_ft_full256_ocr_2560_5ep_ep4,"round 4: SmolVLM-256M + ML Kit OCR lines with boxes in the prompt, full fine-tune incl. vision encoder (vision chunk 8), AdamW lr 2e-5, longest edge 2560, 5-epoch schedule, epoch 4 of 5",90.29,88.14,59.47,100.00,2.41,2.62,0,0,100
+dev100_ft_full256_ocr_2560_5ep_ep5,"round 4: SmolVLM-256M + ML Kit OCR lines with boxes in the prompt, full fine-tune incl. vision encoder (vision chunk 8), AdamW lr 2e-5, longest edge 2560, 5-epoch schedule, epoch 5 of 5",89.86,86.71,61.65,99.00,2.33,2.62,0,0,100
+2026-11-23 20:54:23 selection, freeze and test
+epoch 3: {'overall': 87.71, 'exact': 85.0, 'fuzzy': 90.29, 'f1': 53.9, 'all8': 18.0, 'valid': 99.0, 'val': 0.08515}
+epoch 4: {'overall': 90.29, 'exact': 88.14, 'fuzzy': 92.57, 'f1': 59.47, 'all8': 24.0, 'valid': 100.0, 'val': 0.08172}
+epoch 5: {'overall': 89.86, 'exact': 86.71, 'fuzzy': 91.57, 'f1': 61.65, 'all8': 23.0, 'valid': 99.0, 'val': 0.0849}
+best epoch by the rule: 4 (90.29% overall)
+$ git add FINAL_CONFIG_ROUND4.md splits/test360.txt splits/test_manual10.txt
+$ git commit -q -m Round 4 freeze: SmolVLM-256M + OCR epoch 4 (dev100 90.29%), before the fourth test run
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+frozen and committed; test OCR starts 20:54:24
+$ caffeinate -d -u -i -s /Users/mohitpatle/flutter/bin/flutter test integration_test/ocr_lines_test.dart -d 5F6ABBBF-958D-441B-BA25-11B554EBDAA7 --dart-define=LIST=/Users/mohitpatle/Downloads/Project-Receipt Data Extraction Project - SmolVLM/notes/round4_scripts/test_images.txt  (attempt 1, 20:54:24)
+flutter test exit 0 at 20:55:17; last tool lines:
+00:00 +0: loading /Users/mohitpatle/Downloads/Project-Receipt Data Extraction Project - SmolVLM/app/receipt_scanner/integration_test/ocr_lines_test.dart
+Running Xcode build...                                          
+Xcode build done.                                           13.2s
+00:00 +0: ML Kit lines with boxes
+00:18 +1: (tearDownAll)
+00:19 +1: All tests passed!
+$ .venv/bin/python src/collect_ocr.py /Users/mohitpatle/Downloads/Project-Receipt Data Extraction Project - SmolVLM/notes/round4_scripts/ocr_test.log --images-dir test/receipt_images --out ocr/mlkit/test
+370 images saved to ocr/mlkit/test, 0 errors
+$ caffeinate -i -s .venv/bin/python src/run_model.py --split test --names-file splits/test360.txt --run test_smol_round4_ocr --model models/ft/full256_ocr_2560_5ep/epoch4 --longest-edge 2560 --ocr-dir ocr/mlkit/test
+$ .venv/bin/python src/evaluate.py --split test --names-file splits/test360.txt --run test_smol_round4_ocr
+run=test_smol_round4_ocr split=test receipts=360
+  receipts                                      360
+  valid_json_pct                                97.78
+  schema_ok_pct                                 97.78
+  overall_accuracy_pct (7 scalar fields, spaces and punctuation ignored) 85.71
+  macro_exact_accuracy_pct (7 scalar fields)    82.66
+  macro_fuzzy_accuracy_pct (7 scalar fields, text >= 95% similar) 88.89
+  receipts_all_fields_correct_pct               21.67
+  avg_wrong_fields_per_receipt                  1.77
+  line_items_precision_pct                      59.48
+  line_items_recall_pct                         53.69
+  line_items_f1_pct                             56.43
+  line_items_receipt_exact_pct                  43.89
+  matched_item_description_accuracy_pct         77.75
+  matched_item_quantity_accuracy_pct            89.99
+  matched_item_unit_price_accuracy_pct          84.65
+  matched_item_amount_accuracy_pct              92.21
+  per field exact%: company=80.0, date=93.9, address=45.6, tax_number=85.3, total=87.8, tax_amount=90.0, service_charge=96.1, line_items=43.9
+  per field overall%: company=82.2, date=93.9, address=64.7, tax_number=85.3, total=87.8, tax_amount=90.0, service_charge=96.1
+results written to /Users/mohitpatle/Downloads/Project-Receipt Data Extraction Project - SmolVLM/results/test_smol_round4_ocr
+$ .venv/bin/python src/bootstrap.py --run test_smol_round4_ocr
+overall accuracy 85.71% (95% range 83.57-87.74%), 360 receipts
+exact accuracy 82.66% (95% range 80.56-84.64%), 360 receipts
+$ .venv/bin/python src/evaluate.py --split test --names-file splits/test360.txt --run test_smol_round2_vision --res-dir results/test_smol_round4_ocr/same360_test_smol_round2_vision
+run=test_smol_round2_vision split=test receipts=360
+  receipts                                      360
+  valid_json_pct                                98.33
+  schema_ok_pct                                 98.33
+  overall_accuracy_pct (7 scalar fields, spaces and punctuation ignored) 86.35
+  macro_exact_accuracy_pct (7 scalar fields)    83.53
+  macro_fuzzy_accuracy_pct (7 scalar fields, text >= 95% similar) 89.76
+  receipts_all_fields_correct_pct               19.72
+  avg_wrong_fields_per_receipt                  1.76
+  line_items_precision_pct                      57.01
+  line_items_recall_pct                         53.78
+  line_items_f1_pct                             55.35
+  line_items_receipt_exact_pct                  39.72
+  matched_item_description_accuracy_pct         74.65
+  matched_item_quantity_accuracy_pct            90.70
+  matched_item_unit_price_accuracy_pct          85.56
+  matched_item_amount_accuracy_pct              90.27
+  per field exact%: company=80.0, date=94.4, address=46.1, tax_number=84.7, total=90.6, tax_amount=91.9, service_charge=96.9, line_items=39.7
+  per field overall%: company=82.8, date=94.4, address=63.1, tax_number=84.7, total=90.6, tax_amount=91.9, service_charge=96.9
+results written to results/test_smol_round4_ocr/same360_test_smol_round2_vision
+$ .venv/bin/python src/bootstrap.py --run test_smol_round4_ocr/same360_test_smol_round2_vision
+overall accuracy 86.35% (95% range 84.40-88.21%), 360 receipts
+exact accuracy 83.53% (95% range 81.59-85.40%), 360 receipts
+$ .venv/bin/python src/compare_runs.py --a test_smol_round4_ocr/same360_test_smol_round2_vision --b test_smol_round4_ocr --out results/test_smol_round4_ocr/compare_with_round2.csv
+overall accuracy: test_smol_round4_ocr/same360_test_smol_round2_vision 86.35%, test_smol_round4_ocr 85.71%, difference -0.63 points (95% range -2.66 to +1.35); B higher on 78 receipts, lower on 82, same on 200 (360 receipts)
+exact accuracy: test_smol_round4_ocr/same360_test_smol_round2_vision 83.53%, test_smol_round4_ocr 82.66%, difference -0.87 points (95% range -2.90 to +1.11); B higher on 82 receipts, lower on 92, same on 186 (360 receipts)
+$ .venv/bin/python src/evaluate.py --split test --names-file splits/test360.txt --run test_smol_round3_500m --res-dir results/test_smol_round4_ocr/same360_test_smol_round3_500m
+run=test_smol_round3_500m split=test receipts=360
+  receipts                                      360
+  valid_json_pct                                99.44
+  schema_ok_pct                                 99.44
+  overall_accuracy_pct (7 scalar fields, spaces and punctuation ignored) 89.33
+  macro_exact_accuracy_pct (7 scalar fields)    86.07
+  macro_fuzzy_accuracy_pct (7 scalar fields, text >= 95% similar) 92.70
+  receipts_all_fields_correct_pct               22.50
+  avg_wrong_fields_per_receipt                  1.53
+  line_items_precision_pct                      60.69
+  line_items_recall_pct                         61.15
+  line_items_f1_pct                             60.92
+  line_items_receipt_exact_pct                  44.72
+  matched_item_description_accuracy_pct         79.52
+  matched_item_quantity_accuracy_pct            91.95
+  matched_item_unit_price_accuracy_pct          85.59
+  matched_item_amount_accuracy_pct              92.35
+  per field exact%: company=83.1, date=93.9, address=49.2, tax_number=89.4, total=91.4, tax_amount=96.9, service_charge=98.6, line_items=44.7
+  per field overall%: company=85.3, date=93.9, address=69.7, tax_number=89.4, total=91.4, tax_amount=96.9, service_charge=98.6
+results written to results/test_smol_round4_ocr/same360_test_smol_round3_500m
+$ .venv/bin/python src/bootstrap.py --run test_smol_round4_ocr/same360_test_smol_round3_500m
+overall accuracy 89.33% (95% range 87.70-90.83%), 360 receipts
+exact accuracy 86.07% (95% range 84.44-87.66%), 360 receipts
+$ .venv/bin/python src/compare_runs.py --a test_smol_round4_ocr/same360_test_smol_round3_500m --b test_smol_round4_ocr --out results/test_smol_round4_ocr/compare_with_round3.csv
+overall accuracy: test_smol_round4_ocr/same360_test_smol_round3_500m 89.33%, test_smol_round4_ocr 85.71%, difference -3.61 points (95% range -5.56 to -1.75); B higher on 49 receipts, lower on 92, same on 219 (360 receipts)
+exact accuracy: test_smol_round4_ocr/same360_test_smol_round3_500m 86.07%, test_smol_round4_ocr 82.66%, difference -3.41 points (95% range -5.28 to -1.59); B higher on 58 receipts, lower on 103, same on 199 (360 receipts)
+$ .venv/bin/python src/evaluate.py --split test --names-file splits/test360.txt --run test_smol_full_2560 --res-dir results/test_smol_round4_ocr/same360_test_smol_full_2560
+run=test_smol_full_2560 split=test receipts=360
+  receipts                                      360
+  valid_json_pct                                97.50
+  schema_ok_pct                                 97.50
+  overall_accuracy_pct (7 scalar fields, spaces and punctuation ignored) 79.33
+  macro_exact_accuracy_pct (7 scalar fields)    77.06
+  macro_fuzzy_accuracy_pct (7 scalar fields, text >= 95% similar) 83.93
+  receipts_all_fields_correct_pct               11.39
+  avg_wrong_fields_per_receipt                  2.37
+  line_items_precision_pct                      40.67
+  line_items_recall_pct                         36.67
+  line_items_f1_pct                             38.57
+  line_items_receipt_exact_pct                  23.33
+  matched_item_description_accuracy_pct         67.80
+  matched_item_quantity_accuracy_pct            82.14
+  matched_item_unit_price_accuracy_pct          74.85
+  matched_item_amount_accuracy_pct              85.55
+  per field exact%: company=73.6, date=89.7, address=35.0, tax_number=77.2, total=80.3, tax_amount=88.6, service_charge=95.0, line_items=23.3
+  per field overall%: company=75.6, date=89.7, address=48.6, tax_number=77.5, total=80.3, tax_amount=88.6, service_charge=95.0
+results written to results/test_smol_round4_ocr/same360_test_smol_full_2560
+$ .venv/bin/python src/bootstrap.py --run test_smol_round4_ocr/same360_test_smol_full_2560
+overall accuracy 79.33% (95% range 77.06-81.55%), 360 receipts
+exact accuracy 77.06% (95% range 74.80-79.25%), 360 receipts
+$ .venv/bin/python src/compare_runs.py --a test_smol_round4_ocr/same360_test_smol_full_2560 --b test_smol_round4_ocr --out results/test_smol_round4_ocr/compare_with_round1.csv
+overall accuracy: test_smol_round4_ocr/same360_test_smol_full_2560 79.33%, test_smol_round4_ocr 85.71%, difference +6.39 points (95% range +4.21 to +8.57); B higher on 148 receipts, lower on 45, same on 167 (360 receipts)
+exact accuracy: test_smol_round4_ocr/same360_test_smol_full_2560 77.06%, test_smol_round4_ocr 82.66%, difference +5.60 points (95% range +3.45 to +7.74); B higher on 140 receipts, lower on 53, same on 167 (360 receipts)
+$ git add outputs/test_smol_round4_ocr results/test_smol_round4_ocr ocr/mlkit/test
+$ git commit -q -m Round 4 test run: 85.71% overall (83.57-87.74%), line-item F1 56.43%
+
+SmolVLM-256M + ML Kit OCR (FINAL_CONFIG_ROUND4.md), run once on 360 of the 370 test receipts (10 kept aside for the user's manual testing: splits/test_manual10.txt), scored, bootstrapped and compared (paired, on the same 360) with the round-2, round-3 and round-1 test runs. README to follow.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+TEST DONE 21:08:01: overall 85.71% (83.57-87.74%), exact 82.66%, F1 56.43%, all 8 21.67%, valid 97.78%
+2026-11-23 21:08:01 chain finished

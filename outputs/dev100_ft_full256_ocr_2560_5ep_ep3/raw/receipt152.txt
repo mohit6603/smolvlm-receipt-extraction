@@ -1,0 +1,1 @@
+ {"company":"POPULAR BOOK CO. (M) SDN BHD","date":"06/02/18","address":"NO 8, JALAN 7/118B, JALAN 7/118B, MALAYSIA KSL CITY","tax_number":null,"line_items":[{"description":"CHOEA PELI NI","quantity":null,"unit_price":null,"amount":"14.65"}],"total":"14.85","tax_amount":"0.83","service_charge":null}

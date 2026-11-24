@@ -1,0 +1,17 @@
+{
+    "company": "SEKSYEN U5, 40150 SNAH ALAM, SELANGOR DARUL ENSAN, MALAYSIA",
+    "date": "19/05/16",
+    "address": "KPBO2201605190112",
+    "tax_number": "001532760064",
+    "line_items": [
+        {
+            "description": "SIEW PAK CHOY +/- ikat",
+            "quantity": 1,
+            "unit_price": "3.05",
+            "amount": "3.78"
+        }
+    ],
+    "total": "6.85",
+    "tax_amount": "0.17",
+    "service_charge": null
+}

@@ -1,0 +1,17 @@
+{
+    "company": "TAMAN PERINDUSTRIAN BUKIT SERDANG,",
+    "date": "07/12/2017",
+    "address": "NO. 42, JALAN PRS 14/11, TAMAN PERINDUSTRIAN BUKIT SERDANG, 43300 SERIEM KEMBANGAN, SELANGAN NO. 000163143146",
+    "tax_number": "000163143146",
+    "line_items": [
+        {
+            "description": "500ML PAINT REMOVER(M.TE)-KTH",
+            "quantity": 1,
+            "unit_price": "10.00",
+            "amount": "10.00"
+        }
+    ],
+    "total": "10.00",
+    "tax_amount": "0.57",
+    "service_charge": null
+}

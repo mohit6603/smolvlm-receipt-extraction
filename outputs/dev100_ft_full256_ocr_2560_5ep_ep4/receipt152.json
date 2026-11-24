@@ -1,0 +1,23 @@
+{
+    "company": "POPULAR BOOK CO. (M) SDN BHD",
+    "date": "06/02/18",
+    "address": "NO 8, JALAN 7/118B, JASSA TON RAZAK 56000 KULAH LUMPUR. MAHYA SI EA THOMAS",
+    "tax_number": "00149290200U",
+    "line_items": [
+        {
+            "description": "CORR. PEN XL-W",
+            "quantity": null,
+            "unit_price": null,
+            "amount": "7.65"
+        },
+        {
+            "description": "PB F/ RING FILE W/CLI",
+            "quantity": null,
+            "unit_price": null,
+            "amount": "0.99"
+        }
+    ],
+    "total": "14.65",
+    "tax_amount": "0.83",
+    "service_charge": null
+}

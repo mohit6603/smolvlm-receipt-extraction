@@ -1,3 +1,0 @@
-name,seconds,image_size,image_tokens,prompt_tokens,output_tokens,hit_max_tokens,peak_memory_gb,valid,error
-receipt5,2.10,463x1026,576,644,197,False,1.40,False,"schema_error: unknown keys ['service_price', 'service_price_tax_amount', 'service_price_tax_price', 'service_price_tax_price_tax_price', 'service_price_tax_price_tax_price_tax_price']"
-receipt10,2.18,604x1716,576,644,208,False,1.40,False,"json_error: Expecting ',' delimiter at char 500"

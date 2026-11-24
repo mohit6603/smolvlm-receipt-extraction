@@ -1,0 +1,1 @@
+ {"company":"SLF CASH & CARRY","date":"03/07/2018","address":"NO.15 JLN TSJ2,TMN SUBANG JAYA, OFF JLN BT 3 SUBANG, 40000 SHAH AIAM.SEL.","tax_number":"001169362944","line_items":[{"description":"CRISPO MINYAK SA1 800G","quantity":1,"unit_price":"21.20","amount":"21.20"}],"total":"21.20","tax_amount":"1.20","service_charge":null}

@@ -1,0 +1,23 @@
+{
+    "company": "POTTERS GARDEN SDN BHD",
+    "date": "04/01/2018",
+    "address": "BATU 11, SG BULOH, 47000 SELANGOR.",
+    "tax_number": "000392024064",
+    "line_items": [
+        {
+            "description": "PLASTIC PLATE",
+            "quantity": 2,
+            "unit_price": "7.90",
+            "amount": "15.80"
+        },
+        {
+            "description": "PLANT",
+            "quantity": 2,
+            "unit_price": "7.00",
+            "amount": "7.00"
+        }
+    ],
+    "total": "39.80",
+    "tax_amount": "2.26",
+    "service_charge": null
+}
