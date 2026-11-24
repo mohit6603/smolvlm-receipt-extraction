@@ -92,7 +92,8 @@ The final model (round 5):
   - Against round 4 (ML Kit OCR) it is +4.64 points (+2.98 to +6.35; better on 103, worse on 35). Against round 1 it
     is +11.03 (+8.97 to +13.10).
 - **Level with the 500M at half the size.** Against round 3 the difference is +1.03 points (95% range −0.60 to
-  \1 Round 3 also used a different optimizer, so this is\n  not a pure size comparison.
+  +2.62; better on 81 receipts, worse on 55), so neither is clearly ahead. Round 3 also used a different optimizer
+  (Adafactor), so this is not a pure size comparison.
 - **What the OCR text changed, against round 2 on the same 360.**
   - All seven single-value fields went up, most of all tax_number (84.72% → 95.28%) and address (63.06% → 73.33%;
     exact 46.11% → 51.94%). Company rose from 82.78% to 84.72% and total from 90.56% to 91.94%.
@@ -373,7 +374,8 @@ Recommendation:
 - **Use SmolVLM-256M with the OCR text (round 5) for the phone app the user plans.** It is the only model that reached
   90% on the test split within the 256M limit, and it is fast. Keep the editable review screen: about 4 in 10
   receipts still have at least one wrong single-value field.
-- **Use Qwen3-VL-4B when the answers must be right without a person checking.** It is still clearly ahead.
+- **Use Qwen3-VL-4B when accuracy matters most.** It is still clearly ahead, though about 1 in 5 of its receipts
+  still has a wrong single-value field (283 of 360 fully right).
 - The 500M (round 3) is no longer needed: round 5 is level with it on the same receipts at half the size.
 
 ## Where everything is
