@@ -17,10 +17,11 @@ by the user. The model is 16 times smaller than the Qwen3-VL-4B model used in th
 (SmolVLM-256M without OCR, SmolVLM-500M, and SmolVLM-256M with Google ML Kit OCR) are kept below. This README compares
 the models honestly.
 
-Everything runs locally on a MacBook Air (Apple M5, 16 GB) with PyTorch on the Apple GPU. No receipt image or label
-was sent to an online model or API. The pipeline's only downloads were Python packages and the official model weights.
-The OCR of rounds 4 and 5 is described under [Data handling](#data-handling): ML Kit came with the Flutter app's
-packages, and the RapidOCR text was made by the user on their own machine.
+Everything runs locally on a MacBook Air (Apple M5, 16 GB) with PyTorch on the Apple GPU. This project's pipeline sent no receipt image
+or label to an online model or API. It downloaded Python packages, the official model weights and, for round 4's
+OCR, the Flutter app's packages (Google ML Kit with its bundled OCR model). The round-5 OCR text was made by the user
+on their own machine. Details and caveats are under [Data handling](#data-handling) and
+[Known limitations](#known-limitations).
 
 ## Result
 
@@ -35,7 +36,8 @@ and frozen before the run:
   receipts).
 - **Round 2** (`FINAL_CONFIG_ROUND2.md`): SmolVLM-256M, the vision encoder trained too.
   86.25% (370).
-- **Round 3** (`FINAL_CONFIG_ROUND3.md`): SmolVLM-500M, trained the same way. 89.31% (370).
+- **Round 3** (`FINAL_CONFIG_ROUND3.md`): SmolVLM-500M, the vision encoder trained too, with Adafactor (lr 3e-4)
+  instead of AdamW. 89.31% (370).
   After this run the user ruled out the 500M: their phone app needs the 256M.
 - **Round 4** (`FINAL_CONFIG_ROUND4.md`): SmolVLM-256M with Google ML Kit OCR lines and their
   boxes in the prompt. 85.71% (360).
@@ -44,8 +46,10 @@ and frozen before the run:
 
 **Why there are five test runs.**
 - The brief asked for one test run. After each result, the user asked to keep improving the model.
-- Each round's plan was committed before any score of that round, and so was its rule for picking the epoch and for
-  whether to run the test at all (`notes/round2_plan.md` to `notes/round5_plan.md`).
+- Round 1 followed the brief's phases and froze `FINAL_CONFIG.md` before its test run. Rounds 2–5 each had a plan
+  committed before any score of that round, with the rule for picking the epoch and for whether to run the test at all
+  (`notes/round2_plan.md` to `notes/round5_plan.md`). These files were removed from the folder after the last test
+  run and are kept in git (see [Where everything is](#where-everything-is)).
 - Round 5 exists because the user said round 4 had not used the OCR the way they meant, and gave their own OCR text
   (`ocr_dataset/`).
 - Rounds 4 and 5 ran on 360 of the 370 test receipts. Before any round-4 test output existed, the user kept 10 aside
@@ -88,12 +92,14 @@ The final model (round 5):
   - Against round 4 (ML Kit OCR) it is +4.64 points (+2.98 to +6.35; better on 103, worse on 35). Against round 1 it
     is +11.03 (+8.97 to +13.10).
 - **Level with the 500M at half the size.** Against round 3 the difference is +1.03 points (95% range −0.60 to
-  +2.62; better on 81 receipts, worse on 55), so neither is clearly ahead.
+  \1 Round 3 also used a different optimizer, so this is\n  not a pure size comparison.
 - **What the OCR text changed, against round 2 on the same 360.**
   - All seven single-value fields went up, most of all tax_number (84.72% → 95.28%) and address (63.06% → 73.33%;
     exact 46.11% → 51.94%). Company rose from 82.78% to 84.72% and total from 90.56% to 91.94%.
-  - Line items barely moved: F1 55.35% → 56.61%, receipts with every line item right 39.72% → 43.06%.
-- **dev100 vs test.** 92.00% on dev100 and 90.36% on test, 1.6 points lower (rounds 1–4: 3.2, 1.6, 1.0 and 4.6).
+  - Line-item F1 rose only 1.26 points (55.35% → 56.61%); receipts with every line item right rose 3.34 points
+    (39.72% → 43.06%).
+- **dev100 vs test.** 92.00% on dev100 and 90.36% on test, 1.6 points lower (rounds 1–3 on all 370 receipts, as first reported: 3.2, 1.6
+  and 1.0; round 4 on the 360: 4.6).
   The guess written in `FINAL_CONFIG_ROUND5.md` before the test was 1 to 5 points below dev100.
 - **Per receipt, under the overall rule:**
   - 207 of 360 test receipts (57.5%) have all 7 single-value fields right.
@@ -111,8 +117,8 @@ The final model (round 5):
 
 All round-5 numbers come from `results/test_smol_round5_rapidocr/` (`summary.csv`, `per_field.csv`, `bootstrap.csv`,
 `compare_with_round1.csv` to `compare_with_round4.csv`, and the per-receipt match flags in `per_receipt.csv`) and
-`outputs/test_smol_round5_rapidocr/timing.csv`; `notes/round5_scripts/round5_numbers.py` prints them
-(`round5_numbers.txt`).
+`outputs/test_smol_round5_rapidocr/` (`timing.csv`, and `raw/` for the 3 invalid answers);
+`notes/round5_scripts/round5_numbers.py` prints them (`round5_numbers.txt`).
 
 ### Round 4 (fourth test run): SmolVLM-256M with ML Kit OCR lines in the prompt
 
@@ -169,8 +175,8 @@ answers that hit the token limit (counted in their `raw/` text) and the OCR time
 
 ### Round 3 (third test run), as reported before round 4
 
-`FINAL_CONFIG_ROUND3.md`. SmolVLM-500M, trained like round 2 (Adafactor, vision encoder run
-8 tiles at a time). As reported then: **89.31% overall on all 370 test receipts** (95% range 87.72–90.81%), and
+`FINAL_CONFIG_ROUND3.md`. SmolVLM-500M, trained like round 2 but with Adafactor (lr 3e-4) instead of
+AdamW, and the vision encoder run 8 tiles at a time. As reported then: **89.31% overall on all 370 test receipts** (95% range 87.72–90.81%), and
 90.29% on dev100; the 90% target was not reached. After this run the user ruled out the 500M (their phone app needs
 the 256M). The tables below are on all 370 receipts, as first reported; rounds 1–3 on the same 360 receipts as
 rounds 4 and 5 are in the table at the top of this section.
@@ -352,7 +358,7 @@ Why the OCR text helped this time and not in round 4:
   held 409 (`notes/round5_plan.md`). It also keeps each receipt row on one line (`TOTAL AMT.  RM  60.31`), while
   round 4 split rows into separate lines with box numbers in between.
 - The gain is in the fields that are copied from the receipt: tax number +10.6 points and address +10.3 against
-  round 2 on the same receipts. Line items barely moved (F1 +1.3).
+  round 2 on the same receipts. Line-item F1 rose only 1.3 points.
 
 What still limits it:
 - Company (84.72%) and address (73.33%; exact 51.94%) are the weakest single-value fields: the model has to pick the
@@ -441,7 +447,7 @@ only Markdown file in the project, so these files were removed from the folder. 
 | `FINAL_CONFIG_ROUND3.md` | round 3 (500M): before the third test run | `git show eec0669:FINAL_CONFIG_ROUND3.md` |
 | `FINAL_CONFIG_ROUND4.md` | round 4 (256M + ML Kit OCR): before the fourth test run | `git show fed7ddb:FINAL_CONFIG_ROUND4.md` |
 | `FINAL_CONFIG_ROUND5.md` | round 5 (the final model): before the fifth test run | `git show f6fdcd8:FINAL_CONFIG_ROUND5.md` |
-| `notes/round2_plan.md` to `notes/round5_plan.md` | each round's plan and selection rule, written before its training | `git show b58ede2:notes/round2_plan.md`, `0381d84:notes/round3_plan.md`, `d2fe21c:notes/round4_plan.md`, `3c81455:notes/round5_plan.md` |
+| `notes/round2_plan.md` to `notes/round5_plan.md` | each round's plan and selection rule, written before its training | `git show b58ede2:notes/round2_plan.md`, `82ec09e:notes/round3_plan.md` (as fixed before training; `0381d84` adds the memory, chunking and learning-rate results), `d2fe21c:notes/round4_plan.md`, `3c81455:notes/round5_plan.md` |
 | `notes/runtime_decision.md` | why PyTorch and not mlx-vlm (see [Known limitations](#known-limitations)) | `git show 237dacb:notes/runtime_decision.md` |
 
 ## Setup
@@ -473,7 +479,7 @@ The fine-tuned models are not in git (saved in fp32):
 Keep these folders, or rebuild them with the training commands below. Retraining on the same Mac and versions should
 give a very similar model, but GPU arithmetic is not guaranteed to be bit-identical. Only these chosen checkpoints are
 kept: the weights of the other epochs and runs (their dev100 scores are in `results/`) were deleted on 2026-11-24 to
-keep the folder small (about 50 GB).
+free about 50 GB; the project folder is now about 10 GB, Python environments and git included.
 
 New photos need RapidOCR first. It goes in its own environment, so the project's `.venv` stays exactly as listed in
 `requirements.txt`; its PP-OCRv6 small models come inside the Python package:
@@ -519,8 +525,8 @@ caffeinate -i -s .venv/bin/python demo/server.py --model models/ft/full256_rapid
 
 - **Web page.** Pick one of the 10 test receipts kept aside for manual testing (`splits/test_manual10.txt`; they use
   their OCR text from `ocr_dataset/test/`, exactly as in the test run), or **Upload / take photo**: RapidOCR reads
-  the photo on this Mac first (`demo/rapidocr_rows.py`, about 1–3 s). The model takes about 1.2–1.7 s on the Apple
-  GPU. Every field can be edited, edited fields are outlined, and "Copy JSON" gives the 8-key JSON with the edits.
+  the photo on this Mac first (`demo/rapidocr_rows.py`, about 1–3 s). The model takes about 2 s per receipt on the Apple GPU
+  (round-5 test run: 1.88 s mean, see [Speed](#speed)). Every field can be edited, edited fields are outlined, and "Copy JSON" gives the 8-key JSON with the edits.
 - **Flutter app.** The app can use the same server (see [The Flutter app](#the-flutter-app)).
 - `--host 0.0.0.0` also lets a phone on the same Wi-Fi open `http://<this Mac's IP>:8000` and use its camera. Office
   Wi-Fi often blocks this; the app's USB route avoids it.
@@ -801,12 +807,14 @@ These are the earlier project's rules, unchanged (`src/evaluate.py`):
 - **Test labels**: opened for the first time by `check_data.py --test-labels`, after the test answers were written.
 - **Labels are never changed to raise a score.** Suspected label errors found while reading dev100 errors are listed
   in `notes/suspected_label_errors.csv` and left as they are.
-- **10 train labels differ from git.** When this project started, 10 train label files already had small changes
-  that are not in git: receipt9, 43, 131, 133, 192, 222, 228, 420, 660 and 661 (for example, "81760" → "81750" in
-  receipt9's address). The files were last changed on 2026-11-03, before this project started (2026-11-13). The
-  changes are not in any commit and not in the earlier project's `metadata/label_fix_log.csv`, so where they came
-  from is not known. This project did not make them and used the files as they were. 9 of them are fine-tuning
-  receipts; receipt420 is in dev100. The test labels match git.
+- **10 train labels were edited before this project.** When this project started, 10 train label files had small
+  changes that were not in git: receipt9, 43, 131, 133, 192, 222, 228, 420, 660 and 661 (for example, "81760" →
+  "81750" in receipt9's address). The files were last changed on 2026-11-03, before this project started
+  (2026-11-13), and the changes are not in the earlier project's `metadata/label_fix_log.csv` (removed from the
+  folder; `git show 75c9d2c:metadata/label_fix_log.csv`), so where they came from is not known. This project did not
+  make them and used the files as they were. They were committed unchanged on 2026-11-15 (b24ad6c), so git now
+  matches what every model was trained and scored on. 9 of them are fine-tuning receipts; receipt420 is in dev100.
+  The test labels match git.
 - **10 test receipts kept aside from round 4 on.** The user asked for 10 test images for their own manual testing
   before any round-4 test output existed (`splits/test_manual10.txt`, see Round 4 under [Result](#result)). Rounds
   4 and 5 were scored on the other 360 (`splits/test360.txt`), and rounds 1–3 and Qwen's earlier test answers were
@@ -816,7 +824,9 @@ These are the earlier project's rules, unchanged (`src/evaluate.py`):
     this Mac (`app/receipt_scanner/integration_test/ocr_lines_test.dart`, `src/collect_ocr.py`). The train images
     were OCR'd before round-4 training, the test images only after `FINAL_CONFIG_ROUND4.md` was committed.
   - Round 5: the user's own OCR, `ocr_dataset/`, made with RapidOCR on onnxruntime (PP-OCRv6 small detection and
-    recognition models, and the PP-OCR v2.0 mobile text-direction classifier) on their Linux machine and added to this folder on 2026-11-23 (`ocr_dataset/ocr_run.log`). It covers all 600 train and
+    recognition models, and the PP-OCR v2.0 mobile text-direction classifier) on their Linux machine, in a Claude Code session there
+    (see the paths in `ocr_dataset/ocr_run.log`), and added to this folder on 2026-11-23. RapidOCR runs locally; what
+    else that session read or sent is not recorded in this project. It covers all 600 train and
     370 test images. The assistant read only the train files' text; of the test files only the names were checked.
   - Neither OCR reads labels.
 - **One test label has a different number format.** `check_data.py --test-labels` found that receipt348's total is
@@ -1005,16 +1015,16 @@ fifth item "LSG TWIST DRILL 10/400" with the previous item's price.
 | 5. receipt309 and receipt230 total | right | right | receipt230 right. receipt309 "122.78" for "122.80" |
 | 6. receipt488 and receipt658 (invalid JSON) | valid now; 7 of 7 and 6 of 7 fields right. The only invalid dev100 answer is now receipt539 | valid; 7 of 7 fields right on both. No invalid answer in dev100 | valid; 7 of 7 and 6 of 7 fields right. The only invalid dev100 answer is receipt539 again |
 | 7. receipt341 line items | all right | all right | all right |
-| 8. receipt85 line items | still wrong | still wrong: the 4 items are right, but a fifth, "LG32-42 - 10/400", is added with the previous item's price | still wrong: the 4 descriptions are right, but each price is taken from the row above, and a fifth item, "HSS TWIST DRILL 10/400", gets the last one |
+| 8. receipt85 line items | still wrong | still wrong: the 4 items are right, but a fifth, "LG32-42 - 10/400", is added with the previous item's price | still wrong: the 4 descriptions and the first item are right, but items 2–4 each take the price of the row above, and a fifth item, "HSS TWIST DRILL 10/400", gets the last one (3.30) |
 
-The round-3 model also makes new errors on these receipts that the earlier models did not: a wrong digit in
-receipt38's tax number, a wrong letter in receipt21's company ("MINH") and receipt13's address ("U13/EG"), the date
-of receipt230 ("15-03-13" for "15-03-18"), and receipt309's company mixed with its address ("AEON CO. (M) TAMAN
-MALURI SC"). The same kinds of error as before, on different receipts. The final model's new errors on these
-receipts are of the same kinds: single misread letters or digits in addresses (receipt38 "AYTIVO", receipt230 "1351-A"
-for "1851-A", receipt341 "SHAH ALAMN", receipt13 "U13/EG" like round 3), a wrong last digit in receipt38's tax
-number, a garbled company on receipt410 ("SKCA HARDWARE & TMBERSN BHD."), and wrong totals on receipt341 and
-receipt658.
+The round-3 model also makes three new errors on these receipts: a wrong digit in receipt38's tax number, a wrong
+letter in receipt21's company ("MINH"), and receipt309's company mixed with its address ("AEON CO. (M) TAMAN MALURI
+SC"). It also repeats round 2's "U13/EG" in receipt13's address, and the date "15-03-13" for "15-03-18" on receipt230
+that rounds 1 and 2 gave. The same kinds of error as before. Of the final model's other errors on these
+receipts, four are new: receipt230 "1351-A" for "1851-A", receipt341 "SHAH ALAMN", a garbled company on receipt410
+("SKCA HARDWARE & TMBERSN BHD.") and receipt658's total ("170.00" for "1.70"). The others repeat earlier models:
+receipt341's total "32.05" (as round 1), receipt38's tax number "002108047369" (as round 3), "U13/EG" in receipt13's
+address (as rounds 2 and 3), and receipt38's address, wrong in every round.
 
 These examples were picked because round 1 got them wrong, so a new model would fix some of them by chance alone.
 The fair measure is the whole of dev100: round 2 is better than round 1 on 34 receipts and worse on 13; round 3 is
@@ -1072,7 +1082,8 @@ breakdown was not made for rounds 4 and 5; their line-item F1 on dev100 is 59.47
   Mac was on the charger with the lid open, and the slowest receipt took 6.25 s.
 - **Why it is slower than the 256M:** the language model is 2.7 times bigger. The answers are not longer (220
   output tokens on average, against 216 in round 2). Per output token the run took 12.13 ms, against 9.16 ms in the
-  round-2 test run and 7.67–7.99 ms in the other 256M runs.
+  round-2 test run and 7.67–7.99 ms in the round-1 test run and the round-1 and round-2 final
+  dev100 runs (the round-4 and round-5 test runs, with OCR text in the prompt: 9.71 and 8.73 ms).
 - Still about 8 times faster than Qwen3-VL-4B (about 21 s per receipt).
 - The CPU check was not repeated for rounds 2 to 5.
 
@@ -1083,7 +1094,8 @@ breakdown was not made for rounds 4 and 5; their line-item F1 on dev100 is 59.47
   - The model has the same size and settings, and its answers are not longer: 216 output tokens on average,
     against 223.
   - The same model took 1.69 s per receipt on dev100 a few minutes before.
-  - Per output token this run took 9.16 ms, against 7.67–7.99 ms in the other runs, so the Mac itself was slower
+  - Per output token this run took 9.16 ms, against 7.67–7.99 ms in the round-1 test run and the round-1 and round-2 final dev100 runs (all
+    without OCR text), so the Mac itself was slower
     during it. It was charging from 15% after a night on battery.
 
 **Round 1, Apple GPU and CPU.** Same model, settings and bf16 weights on both:
@@ -1116,14 +1128,15 @@ Files: `outputs/test_smol_full_2560/timing.csv` (GPU) and `outputs/test_smol_ful
   - 2 prompts without fine-tuning.
   - 24 fine-tuned checkpoints from 8 training runs: 12 in round 1, and 3 in each of rounds 2 to 5.
   - Picking the best of them on the same 100 receipts makes the dev100 score a little optimistic. In each round the
-    test score was below dev100 (by 3.2, 1.6, 1.0, 4.6 and 1.6 points).
+    test score was below dev100 (by 3.2, 1.6 and 1.0 points on all 370 receipts in rounds 1–3, and by 4.6 and 1.6 on the 360
+    in rounds 4 and 5).
   - `FINAL_CONFIG.md` says "15 fine-tuned checkpoints or settings" for round 1. That was a miscount: round 1 had 12,
     as listed in [All runs](#all-runs). The file is left as it was frozen.
 - **Resolutions above 2560 were not tried.** At 2560, training already came close to the GPU memory limit (see
   below).
 - **Runtime.** The brief preferred mlx-vlm. It runs the model correctly, but its trainer (version 0.7.11) does not
   apply the causal mask to SmolVLM, so the model learns to read the answer from its input. Every run uses PyTorch
-  instead. Details and checks: `notes/runtime_decision.md`.
+  instead. Details and checks: `notes/runtime_decision.md` (in git: `git show 237dacb:notes/runtime_decision.md`).
 - **Memory limits on a 16 GB Mac.**
   - The first try at training the vision encoder too (`full_vision_v1`, longest edge 2048, cap 0.8) ran out of GPU
     memory at step 13. The Mac had also slept for 2 hours during that run (lid closed, on battery). That run was
@@ -1139,7 +1152,8 @@ Files: `outputs/test_smol_full_2560/timing.csv` (GPU) and `outputs/test_smol_ful
     11.3–11.6 GiB. The fix was to run the vision encoder on 8 tiles at a time (`--vision-chunk 8`), which gives the
     same result up to rounding and peaked at 9.0 GiB on the same steps (9.6 GB at most over the whole run,
     `train_log.csv`). The failed attempt's log is kept
-    (`notes/round3_attempt1_oom_train_log.csv`); the measurements are in `notes/round3_plan.md`.
+    (`notes/round3_attempt1_oom_train_log.csv`); the measurements are in `notes/round3_plan.md` (in git, see
+    [Where everything is](#where-everything-is)).
 - **Files deleted during the project.** On 2026-11-13 the `notes/` folder and 4 output folders were deleted by
   something outside this project's scripts. They were restored from git (`git checkout HEAD -- ...`) and are
   unchanged.
@@ -1157,7 +1171,8 @@ Files: `outputs/test_smol_full_2560/timing.csv` (GPU) and `outputs/test_smol_ful
   packages, installed for the app the user asked for. The round-5 OCR text was made by the user on their own machine.
   For new photos, RapidOCR and onnxruntime (Python packages, with the OCR models inside) are installed in a separate
   `.venv-ocr`. No receipt image or label was sent to any online service.
-- **Assistant access.** The pipeline itself is fully local. The coding assistant that wrote the scripts read train
+- **Assistant access.** The pipeline itself is local (except that ML Kit on iOS, the round-4
+  OCR in the simulator, may send Google anonymous usage statistics, not the image or its text). The coding assistant that wrote the scripts read train
   labels and model outputs as text while debugging and for the error analysis. It never opened a test image (while
   building the Flutter app it worked with screenshots of the app showing a train receipt). This is everything it saw
   of the test split:
@@ -1173,7 +1188,7 @@ Files: `outputs/test_smol_full_2560/timing.csv` (GPU) and `outputs/test_smol_ful
   - **Round 3, after its test answers were written:** the same kinds of totals (summary, per-field, bootstrap and
     paired-comparison files, counts from the per-receipt flags, timing), and the model's own text near the error in
     the 2 invalid answers. Nothing of the test split was seen between the round-2 and round-3 runs beyond what is
-    listed above (the full list is also in `notes/round3_plan.md`).
+    listed above (the full list is also in `notes/round3_plan.md`, in git).
   - **Round 4, after its test answers were written:** the same kinds of totals for round 4 and for rounds 1–3 scored
     again on the same 360, the model's own text near the error in the 8 invalid answers, and the item counts of the
     3 that hit the token limit. Before round 4, the user copied 7 test images to `new_receipts/` to look at them, and
@@ -1182,8 +1197,8 @@ Files: `outputs/test_smol_full_2560/timing.csv` (GPU) and `outputs/test_smol_ful
     text was read in either round.
   - **Round 5, after its test answers were written:** the same kinds of totals, the model's own text near the error
     in the 3 invalid answers, and Qwen's earlier test answers scored on the same 360 (totals only).
-  - `notes/round2_plan.md` and `FINAL_CONFIG_ROUND2.md` say only the summary scores were seen between the runs.
-    That is incomplete; the list above is the full one. None of it was used for a choice in a later round.
+  - `notes/round2_plan.md` says only the summary scores were seen between the runs; `FINAL_CONFIG_ROUND2.md` adds
+    the receipt1 row printed by mistake. Both are incomplete; the list above is the full one. None of it was used for a choice in a later round.
 - **Test reruns: four more runs, each with a new model.** The test split was run five times: round 1 with
   `FINAL_CONFIG.md`, then rounds 2 to 5 with `FINAL_CONFIG_ROUND2.md` to `FINAL_CONFIG_ROUND5.md`.
   - Rounds 2 to 5 are not the same settings run again. Each is a new model, trained after the previous test result
@@ -1196,6 +1211,7 @@ Files: `outputs/test_smol_full_2560/timing.csv` (GPU) and `outputs/test_smol_ful
     round 4's 90.29% for the test to be run at all), not because of its test score.
   - The round-1 CPU speed check has 2 timings spoiled by the Mac sleeping (see [Speed](#speed)). They were left out,
     not rerun.
-- **Timing depends on what else the Mac is doing.** The 256M measured between 1.65 and 2.41 s per receipt across
-  dev100 runs (with OCR text from round 4 on), and 1.71, 1.98, 2.10 and 1.88 s in its four test runs; the 500M
-  measured 2.67–2.72 s.
+- **Timing depends on the prompt and on what else the Mac is doing.** The fully fine-tuned 256M measured between 1.65
+  and 2.41 s per receipt across dev100 runs (2.30–2.41 s for round 4, whose prompts are about 1,300 tokens longer;
+  the base-model and LoRA runs took 2.53–9.68 s, and one run was spoiled by sleep), and 1.71, 1.98, 2.10 and 1.88 s in
+  its four test runs; the 500M measured 2.67–2.72 s.
