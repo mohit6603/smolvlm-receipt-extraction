@@ -8,7 +8,7 @@ Usage (from the project folder):
     --ocr none runs a model trained without OCR text (round 2: models/ft/full_vision_2560_5ep/epoch5).
 
 What happens to a receipt (the same steps as src/run_model.py with --ocr-txt-dir):
-1. Sample receipts: the 10 test receipts the user kept aside (splits/test_manual10.txt), with their OCR text from
+1. Sample receipts: the 10 test receipts kept aside for manual testing (splits/test_manual10.txt), with their OCR text from
    ocr_dataset/test/<name>.txt, exactly as in the test run. Uploaded photos: EXIF rotation applied, saved under
    demo/uploads/ (not in git), then RapidOCR (demo/rapidocr_rows.py, in the separate .venv-ocr) builds the row text.
 2. Prompt: src/common.py::ocr_txt_prompt (OCR text, then src/prompt_short.txt), image first; longest edge 2560;

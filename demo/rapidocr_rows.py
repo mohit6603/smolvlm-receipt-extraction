@@ -2,7 +2,7 @@
 boxes grouped into receipt rows in the format of ocr_dataset/<split>/<name>.txt: one row per line, the pieces of a
 row left to right, joined by two spaces.
 
-The user's own row script is not in this project. The grouping below (boxes in order of their vertical centre; a box
+The author's own row script is not in this project. The grouping below (boxes in order of their vertical centre; a box
 joins the current row when it overlaps the previous box's bottom by more than 0.4 of its own height) rebuilds 521 of
 the 600 train .txt files exactly from their .json boxes; the others differ in how a few rows are grouped.
 

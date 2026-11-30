@@ -107,7 +107,7 @@ def ocr_prompt(prompt, doc, tokenizer=None, max_tokens=None):
     return f"{OCR_HEADER}\n{ocr_lines_text(doc, tokenizer, max_tokens)}\n\n{prompt}"
 
 
-# ---- OCR row text in the prompt (round 5: the user's RapidOCR text, ocr_dataset/<split>/<name>.txt) ----
+# ---- OCR row text in the prompt (round 5: the author's RapidOCR text, ocr_dataset/<split>/<name>.txt) ----
 OCR_TXT_FORMAT = "ocr-rows-txt-v1"
 OCR_TXT_HEADER = "Text found by OCR, one row of the receipt per line (the OCR can be wrong):"
 

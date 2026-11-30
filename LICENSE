@@ -1,0 +1,33 @@
+MIT License
+
+Copyright (c) 2026 mohit6603
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+--------------------------------------------------------------------------------
+Scope: this license covers the source code and documentation written for this
+project. It does not cover:
+  - the receipt images and labels in train/ and test/ (and the OCR text derived
+    from them in ocr_dataset/ and ocr/), which come from the ICDAR 2019 SROIE
+    dataset and remain under that dataset's original terms;
+  - the SmolVLM base models (HuggingFaceTB, Apache-2.0); fine-tuned weights
+    published with this project are derivatives of SmolVLM-256M-Instruct and
+    follow its Apache-2.0 license;
+  - third-party files vendored in app/receipt_scanner (e.g. the Google ML Kit
+    model bundle), which keep their own licenses.
