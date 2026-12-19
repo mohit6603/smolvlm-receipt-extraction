@@ -60,7 +60,7 @@
 <body>
 <header>
   <h1>Receipt Reader</h1>
-  <div class="sub" id="modelinfo">SmolVLM-256M, fine-tuned on this project's receipts. Runs on this Mac.</div>
+  <div class="sub" id="modelinfo">SmolVLM-256M, fine-tuned on this project's receipts.</div>
 </header>
 <main>
   <section class="card">
@@ -178,7 +178,7 @@ $("copy").onclick = async () => { try { await navigator.clipboard.writeText(JSON
 FIELDS.forEach((k) => $(k).oninput = refreshJson);
 
 fetch("/api/info").then((r) => r.json()).then((info) => {
-  $("modelinfo").textContent = `SmolVLM-256M fine-tuned (${info.model}), OCR: ${info.ocr === "txt" ? "RapidOCR row text" : "none"}, ${info.device.toUpperCase()}, longest edge ${info.longest_edge}. Runs on this Mac.`;
+  $("modelinfo").textContent = `SmolVLM-256M fine-tuned (${info.model}), OCR: ${info.ocr === "txt" ? "RapidOCR row text" : "none"}, ${info.device.toUpperCase()}, longest edge ${info.longest_edge}. Runs on ${info.where || "this Mac"}.`;
   info.samples.forEach((n) => { const o = document.createElement("option"); o.value = n; o.textContent = n; $("sample").appendChild(o); });
   if (!info.rapidocr && info.ocr === "txt") $("file").closest("label").title = "RapidOCR is not installed (.venv-ocr)";
 }).catch(() => setStatus(`<span class="err">The server is not reachable.</span>`));

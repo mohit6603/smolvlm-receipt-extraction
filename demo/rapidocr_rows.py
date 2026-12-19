@@ -53,9 +53,13 @@ def main():
             ok += rows_text(doc["boxes"], doc["texts"]).strip() == (d / f"{n}.txt").read_text().strip()
         print(json.dumps({"exact": ok, "files": len(names)}))
         return
+    import os
+
     from rapidocr import RapidOCR
 
-    engine = RapidOCR()
+    # RAPIDOCR_THREADS caps onnxruntime's threads (in a container it would otherwise start one per host core)
+    threads = int(os.environ.get("RAPIDOCR_THREADS") or -1)
+    engine = RapidOCR(params={"EngineConfig.onnxruntime.intra_op_num_threads": threads} if threads > 0 else None)
     if args.images_dir:
         import tempfile
         from pathlib import Path

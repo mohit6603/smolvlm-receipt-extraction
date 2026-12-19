@@ -1,0 +1,6 @@
+# The model side of demo/server.py on Linux CPU. torch (CPU wheel) is installed before this file;
+# every version is pinned by the project's requirements.txt, used as a constraints file.
+transformers
+safetensors
+pillow
+numpy

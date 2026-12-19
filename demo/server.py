@@ -7,14 +7,19 @@ Usage (from the project folder):
     --host 0.0.0.0 also lets a phone on the same Wi-Fi open http://<this Mac's IP>:8000 (and use its camera).
     --ocr none runs a model trained without OCR text (round 2: models/ft/full_vision_2560_5ep/epoch5).
 
+On a server without an Apple GPU (the Azure deployment, deploy/azure/): --device cpu --dtype fp32. On CPU, bf16 is about
+20x slower than fp32 (219 s against 11.8 s for one receipt on 2 threads of an M5 CPU), so the hosted demo runs the same weights in fp32;
+its answers can differ slightly from the bf16 MPS runs reported in the README. --upload-ttl deletes uploaded photos after
+that many minutes, and --where names the machine on the page.
+
 What happens to a receipt (the same steps as src/run_model.py with --ocr-txt-dir):
 1. Sample receipts: the 10 test receipts kept aside for manual testing (splits/test_manual10.txt), with their OCR text from
    ocr_dataset/test/<name>.txt, exactly as in the test run. Uploaded photos: EXIF rotation applied, saved under
    demo/uploads/ (not in git), then RapidOCR (demo/rapidocr_rows.py, in the separate .venv-ocr) builds the row text.
 2. Prompt: src/common.py::ocr_txt_prompt (OCR text, then src/prompt_short.txt), image first; longest edge 2560;
-   greedy decoding, at most 934 new tokens, bf16.
+   greedy decoding, at most 934 new tokens, bf16 (or --dtype fp32).
 3. The answer is checked and cleaned by src/run_model.py::parse_output (rules 1-5); nothing is repaired.
-Everything runs on this Mac. No label is read.
+Everything runs on the machine that runs this script. No label is read.
 """
 import argparse
 import json
@@ -38,12 +43,13 @@ MAX_UPLOAD = 25 * 1024 * 1024
 
 
 class Engine:
-    def __init__(self, model, device, longest_edge, ocr):
+    def __init__(self, model, device, longest_edge, ocr, dtype="bf16"):
         import torch
 
         self.torch, self.device, self.longest_edge, self.ocr = torch, device, longest_edge, ocr
+        self.dtype = {"bf16": torch.bfloat16, "fp32": torch.float32}[dtype]
         self.processor = load_processor()
-        self.model = load_model((ROOT / model).resolve(), None, device, torch.bfloat16)
+        self.model = load_model((ROOT / model).resolve(), None, device, self.dtype)
         self.prompt = (ROOT / "src/prompt_short.txt").read_text().strip()
         self.eos = self.processor.tokenizer.convert_tokens_to_ids("<end_of_utterance>")
         self.lock = threading.Lock()
@@ -54,7 +60,7 @@ class Engine:
         prompt = ocr_txt_prompt(self.prompt, ocr_text, self.processor.tokenizer, 3072) if self.ocr == "txt" else self.prompt
         chat = self.processor.apply_chat_template(messages(prompt), add_generation_prompt=True)
         inputs = self.processor(text=chat, images=[img], size={"longest_edge": self.longest_edge}, return_tensors="pt")
-        inputs["pixel_values"] = inputs["pixel_values"].to(torch.bfloat16)
+        inputs["pixel_values"] = inputs["pixel_values"].to(self.dtype)
         inputs = inputs.to(self.device)
         with self.lock, torch.inference_mode():
             t0 = time.time()
@@ -77,6 +83,19 @@ def run_rapidocr(path):
     if p.returncode != 0:
         raise RuntimeError("RapidOCR failed: " + p.stderr.strip().splitlines()[-1] if p.stderr.strip() else "RapidOCR failed")
     return json.loads(p.stdout.strip().splitlines()[-1])
+
+
+def remove_old_uploads(ttl_minutes):
+    """Delete uploaded photos (and their OCR boxes) older than ttl_minutes."""
+    if ttl_minutes <= 0 or not UPLOADS.exists():
+        return
+    cutoff = time.time() - ttl_minutes * 60
+    for f in UPLOADS.iterdir():
+        try:
+            if f.is_file() and f.stat().st_mtime < cutoff:
+                f.unlink()
+        except FileNotFoundError:
+            pass
 
 
 def make_handler(engine, info):
@@ -155,7 +174,7 @@ def make_handler(engine, info):
                     raw_path.unlink()
                     ocr = run_rapidocr(image) if engine.ocr == "txt" else {"text": "", "seconds": None}
                     out = engine.extract(image, ocr["text"])
-                    out.update(ocr_text=ocr["text"], ocr_seconds=ocr["seconds"], ocr_source="RapidOCR on this Mac",
+                    out.update(ocr_text=ocr["text"], ocr_seconds=ocr["seconds"], ocr_source=f"RapidOCR on {info['where']}",
                                image_url=f"/img/upload/{uid}.jpg", name=uid)
                     return self.send(200, out)
                 return self.send(404, {"error": "not found"})
@@ -173,12 +192,22 @@ def main():
     ap.add_argument("--port", type=int, default=8000)
     ap.add_argument("--device", default="mps", choices=["mps", "cpu"])
     ap.add_argument("--longest-edge", type=int, default=2560)
+    ap.add_argument("--dtype", default="bf16", choices=["bf16", "fp32"], help="fp32 on CPU: bf16 is ~20x slower there")
+    ap.add_argument("--where", default="this Mac", help="the machine's name shown on the page")
+    ap.add_argument("--upload-ttl", type=float, default=0, help="delete uploaded photos after this many minutes (0: keep)")
     args = ap.parse_args()
-    print(f"loading {args.model} on {args.device} ...", flush=True)
-    engine = Engine(args.model, args.device, args.longest_edge, args.ocr)
-    info = {"model": args.model, "ocr": args.ocr, "device": args.device, "longest_edge": args.longest_edge,
-            "samples": SAMPLES, "rapidocr": OCR_PY.exists()}
+    print(f"loading {args.model} on {args.device} ({args.dtype}) ...", flush=True)
+    engine = Engine(args.model, args.device, args.longest_edge, args.ocr, args.dtype)
+    info = {"model": args.model, "ocr": args.ocr, "device": args.device, "dtype": args.dtype,
+            "longest_edge": args.longest_edge, "where": args.where, "samples": SAMPLES, "rapidocr": OCR_PY.exists()}
     server = ThreadingHTTPServer((args.host, args.port), make_handler(engine, info))
+    if args.upload_ttl > 0:
+        def sweep():
+            while True:
+                remove_old_uploads(args.upload_ttl)
+                time.sleep(60)
+
+        threading.Thread(target=sweep, daemon=True).start()
     print(f"ready: http://{'127.0.0.1' if args.host == '127.0.0.1' else args.host}:{args.port}", flush=True)
     server.serve_forever()
 

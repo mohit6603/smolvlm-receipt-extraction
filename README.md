@@ -10,10 +10,11 @@
 [![Model](https://img.shields.io/badge/Base%20model-SmolVLM--256M--Instruct-8A2BE2)](https://huggingface.co/HuggingFaceTB/SmolVLM-256M-Instruct)
 [![Flutter](https://img.shields.io/badge/App-Flutter-02569B?logo=flutter&logoColor=white)](app/receipt_scanner)
 [![License](https://img.shields.io/badge/License-MIT-green)](LICENSE)
+[![Live demo](https://img.shields.io/badge/Live%20demo-Azure-0078D4?logo=microsoftazure&logoColor=white)](https://receipt-extraction.whitebeach-77a88ac6.centralindia.azurecontainerapps.io)
 
 **90.36%** field accuracy on 360 held-out test receipts · **1.9 s** per receipt · **2.7 GB** peak memory · **99.2%** valid JSON
 
-[Results](#results) · [How it works](#how-it-works) · [Demo](#demo) · [Quick start](#quick-start) · [Technical report](docs/TECHNICAL_REPORT.md)
+**[▶ Try the live demo](https://receipt-extraction.whitebeach-77a88ac6.centralindia.azurecontainerapps.io)** · [Results](#results) · [How it works](#how-it-works) · [Demo](#demo) · [Quick start](#quick-start) · [Technical report](docs/TECHNICAL_REPORT.md)
 
 </div>
 
@@ -46,9 +47,9 @@ image, and the receipt's OCR text from [RapidOCR](https://github.com/RapidAI/Rap
 
 - 🎯 **90.36% overall accuracy** on 360 held-out [SROIE](https://rrc.cvc.uab.es/?ch=13) test receipts (95% bootstrap interval 88.77–91.87%).
 - 🪶 **Small and fast.** 256M parameters, 16× smaller than the Qwen3-VL-4B baseline. About 1.9 s per receipt on an Apple M5 GPU, against about 21 s for Qwen.
-- 🔒 **Fully local.** Training, inference and OCR all run on one MacBook Air (16 GB). No receipt is sent to an external API.
+- 🔒 **Fully local.** Training, inference and OCR all run on one MacBook Air (16 GB). No receipt is sent to an external API (the hosted demo runs the same model and OCR on its own Azure server).
 - 🧪 **Careful evaluation.** Every model was frozen on a dev split before its test run. All 5 experiment rounds are reported, with bootstrap intervals and paired comparisons.
-- 📱 **End to end.** A web demo and a Flutter app (Android/iOS) with editable fields, served by a local model server.
+- 📱 **End to end.** A web demo ([live on Azure](https://receipt-extraction.whitebeach-77a88ac6.centralindia.azurecontainerapps.io)) and a Flutter app (Android/iOS) with editable fields, served by a model server.
 
 ## Results
 
@@ -228,13 +229,26 @@ round 1's answers were written. Scores use the same scorer as the earlier Qwen p
 
 ## Demo
 
-A local web page that runs the final model on a receipt and shows the 8 fields as an editable form. The screenshot
+A web page that runs the final model on a receipt and shows the 8 fields as an editable form. The screenshot
 shows a held-out test receipt. Every field, including all 4 line items, matches the label.
+
+**Live demo: [receipt-extraction.whitebeach-77a88ac6.centralindia.azurecontainerapps.io](https://receipt-extraction.whitebeach-77a88ac6.centralindia.azurecontainerapps.io)**, the same page and model on Azure Container Apps (2 vCPU, no GPU).
+
+- It scales to zero after about 5 minutes without visitors. The **first visit after that waits while the server starts
+  and loads the model**. This took 12 s when measured, and takes longer if Azure has to download the 1.5 GB image
+  again.
+- A receipt then takes about 20–35 s: 21–25 s for a sample receipt, and about 34 s for an uploaded photo, OCR included.
+- On CPU the model runs in fp32, because bf16 is about 20× slower there. Answers can differ slightly from the bf16 runs
+  scored in [Results](#results).
+- Uploaded photos are deleted after 30 minutes, or sooner when the server scales down. Please don't upload receipts
+  with personal details.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/web-demo-dark.png">
   <img alt="Web demo: receipt image on the left, the extracted fields as an editable form on the right" src="docs/assets/web-demo-light.png">
 </picture>
+
+Run it on your Mac:
 
 ```bash
 .venv/bin/python demo/server.py --model models/ft/full256_rapidocr_2560_5ep/epoch4
@@ -250,12 +264,27 @@ shows a held-out test receipt. Every field, including all 4 line items, matches 
 **Flutter app** ([`app/receipt_scanner`](app/receipt_scanner)): camera or gallery, editable fields, and a list of
 saved receipts. It works in two modes:
 - **Offline:** on-device Google ML Kit OCR and a rule-based parser.
-- **Model server:** built with `--dart-define=MODEL_SERVER=http://<mac>:8000`, it sends the photo to the server above.
+- **Model server:** built with `--dart-define=MODEL_SERVER=http://<mac>:8000`, it sends the photo to the server above
+  (`MODEL_SERVER=https://receipt-extraction.whitebeach-77a88ac6.centralindia.azurecontainerapps.io` uses the live demo).
 
 Build steps are in the [technical report](docs/TECHNICAL_REPORT.md#the-flutter-app).
 
 More examples, including a failure case, with the image, OCR text, model output and ground truth for each:
 [`examples/`](examples).
+
+**Deploy your own copy to Azure** ([`deploy/azure/`](deploy/azure)). You need the Azure CLI (logged in), Docker, an
+Azure Container Registry, and the fine-tuned weights from step 4 of the [Quick start](#quick-start). The script builds a
+`linux/amd64` image with only what the demo reads (its code, the 10 sample receipts and the weights) and pushes it to
+the registry. It then creates a Container App (2 vCPU, 4 GiB) that scales to zero:
+
+```bash
+ACR=<your registry name> deploy/azure/deploy.sh   # prints the live URL; run it again to deploy a new version
+```
+
+- `BUILD=acr` builds in the registry instead, so Docker is not needed. ACR Tasks must be allowed, which free-trial
+  subscriptions do not allow.
+- `ENV_NAME=<name> ENV_RG=<group>` puts the app in an existing Container Apps environment. Some subscriptions allow
+  only one environment per region.
 
 ## Quick start
 
@@ -331,7 +360,8 @@ The commands for every round, data check and comparison are in
 │   ├── compare_runs.py       paired comparison of two runs on the same receipts
 │   ├── make_finetune_data.py builds the JSONL training sets
 │   └── common.py             shared helpers: model loading, prompts, chat format
-├── demo/                     local model server, web page, RapidOCR row grouping
+├── demo/                     model server, web page, RapidOCR row grouping
+├── deploy/azure/             Dockerfile and deploy script for the live demo (Azure Container Apps)
 ├── app/receipt_scanner/      Flutter app (Android / iOS)
 ├── examples/                 sample receipts with OCR text, model output and ground truth
 ├── docs/
